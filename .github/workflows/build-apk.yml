@@ -74,6 +74,7 @@ jobs:
             "$ALIGNED_APK"
 
           "$BUILD_TOOLS_DIR/apksigner" verify --verbose --print-certs Bookish-Reader.apk
+          "$BUILD_TOOLS_DIR/aapt2" dump badging Bookish-Reader.apk | head -n 30
           rm -f "$KEYSTORE_FILE" "$ALIGNED_APK"
 
       - name: Upload APK artifact
