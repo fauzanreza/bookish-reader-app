@@ -2703,6 +2703,91 @@
       return c.toDataURL('image/jpeg', 0.85);
     }
 
+    let lastBuiltSize = null;
+    let lastCanvasRebuildAt = 0;
+    let recoveryTimerA = null;
+    let recoveryTimerB = null;
+
+    function isPageFlipCanvasBlank() {
+      if (!pageFlip || bookClosed || activeView !== 'reader') return false;
+      const canvas = bookEl.querySelector('canvas');
+      if (!canvas || canvas.width < 10 || canvas.height < 10) return true;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return true;
+      try {
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return true;
+        const pts = [
+          [Math.floor(canvas.width * 0.5), Math.floor(canvas.height * 0.5)],
+          [Math.floor(canvas.width * 0.35), Math.floor(canvas.height * 0.5)],
+          [Math.floor(canvas.width * 0.65), Math.floor(canvas.height * 0.5)],
+          [Math.floor(canvas.width * 0.5), Math.floor(canvas.height * 0.3)]
+        ];
+        for (const [x, y] of pts) {
+          if (ctx.getImageData(x, y, 1, 1).data[3] > 0) return false;
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function forcePageFlipRedraw() {
+      if (!pageFlip || bookClosed || activeView !== 'reader') return;
+      try {
+        if (pageFlip.getState && pageFlip.getState() !== 'read') return;
+        pageFlip.update();
+        const r = pageFlip.getRender && pageFlip.getRender();
+        if (r && typeof r.render === 'function') r.render(0);
+      } catch (e) {}
+    }
+
+    function recoverPageFlipCanvas(allowRebuild = true) {
+      if (activeView !== 'reader' || bookClosed || !currentAR || flipPageMap.length === 0 || isTransitioning) return;
+      if (!pageFlip) {
+        buildPageFlip(currentAR, lastReadPageIndex, false);
+        return;
+      }
+      try {
+        if (pageFlip.getState && pageFlip.getState() !== 'read') return;
+      } catch (e) {}
+
+      forcePageFlipRedraw();
+
+      requestAnimationFrame(() => {
+        if (activeView !== 'reader' || bookClosed || isTransitioning) return;
+        if (!isPageFlipCanvasBlank()) return;
+
+        // Canvas masih kosong (mis. WebView GPU surface ter-reset saat screen record / switch app)
+        try {
+          const curIdx = pageFlip.getCurrentPageIndex();
+          const keepIdx = (curIdx >= 1 && curIdx <= flipPageCount - 2) ? curIdx : lastReadPageIndex;
+          pageFlip.updateFromImages(buildFlipImageUrls());
+          pageFlip.turnToPage(keepIdx);
+          forcePageFlipRedraw();
+        } catch (e) {}
+
+        if (!allowRebuild) return;
+        setTimeout(() => {
+          if (activeView !== 'reader' || bookClosed || isTransitioning) return;
+          if (!isPageFlipCanvasBlank()) return;
+          const now = Date.now();
+          if (now - lastCanvasRebuildAt < 1200) return;
+          lastCanvasRebuildAt = now;
+          const curIdx = pageFlip ? pageFlip.getCurrentPageIndex() : lastReadPageIndex;
+          const keepIdx = (curIdx >= 1 && curIdx <= flipPageCount - 2) ? curIdx : lastReadPageIndex;
+          buildPageFlip(currentAR, keepIdx, false);
+        }, 180);
+      });
+    }
+
+    function scheduleCanvasRecovery() {
+      clearTimeout(recoveryTimerA);
+      clearTimeout(recoveryTimerB);
+      recoveryTimerA = setTimeout(() => recoverPageFlipCanvas(false), 90);
+      recoveryTimerB = setTimeout(() => recoverPageFlipCanvas(true), 340);
+    }
+
     function buildPageFlip(ar, initialLastReadIdx = 1, startClosed = true) {
       if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
       if (pageFlip) { try { pageFlip.destroy(); } catch (e) {} pageFlip = null; }
@@ -2712,6 +2797,7 @@
       applyClosedSize(ar);
       const { single, pageW, pageH, wrapW, wrapH } = computeOpenSize(ar);
       isSingleModeNow = single;
+      lastBuiltSize = { wrapW, wrapH, single };
       bookWrap.style.width = wrapW + 'px';
       bookWrap.style.height = wrapH + 'px';
       bookWrap.classList.toggle('single-mode', single);
@@ -2756,7 +2842,10 @@
       });
 
       if (startClosed) setClosedState(true, 'front', false);
-      else openBookToIndex(lastReadPageIndex);
+      else {
+        openBookToIndex(lastReadPageIndex);
+        scheduleCanvasRecovery();
+      }
     }
 
     /* =========================================================
@@ -2877,11 +2966,16 @@
       resetZoom(false);
       try { pageFlip.turnToPage(clampedIdx); } catch (e) {}
       if (bookClosed) setClosedState(false, 'front', true);
+      else requestAnimationFrame(() => forcePageFlipRedraw());
       updateOpenEdgeThickness();
       updateBookmarkRibbonUI();
       saveCurrentReadingProgress();
 
-      setTimeout(() => { isTransitioning = false; updateUI(); }, 120);
+      setTimeout(() => {
+        isTransitioning = false;
+        updateUI();
+        if (isPageFlipCanvasBlank()) recoverPageFlipCanvas(false);
+      }, 150);
     }
 
     function openBookToSide(side) { openBookToIndex(side === 'back' ? Math.max(1, flipPageCount - 2) : 1); }
@@ -2963,6 +3057,7 @@
 
     zoomViewport.addEventListener('touchstart', (e) => {
       if (bookClosed || e.target.closest('#bookmarkRibbon')) return;
+      if (isPageFlipCanvasBlank()) recoverPageFlipCanvas(true);
       stopInertia();
       if (e.touches.length === 2) {
         e.preventDefault();
@@ -3244,12 +3339,35 @@
       resizeTimer = setTimeout(() => {
         if (activeView === 'library') { renderBookshelf(); return; }
         if (!currentAR || flipPageMap.length === 0) return;
+        const nextSize = computeOpenSize(currentAR);
+        // Hindari destroy/rebuild PageFlip saat resize kecil (mis. overlay perekam layar / status bar)
+        if (lastBuiltSize &&
+            lastBuiltSize.single === nextSize.single &&
+            Math.abs(lastBuiltSize.wrapW - nextSize.wrapW) <= 10 &&
+            Math.abs(lastBuiltSize.wrapH - nextSize.wrapH) <= 10) {
+          scheduleCanvasRecovery();
+          return;
+        }
         const wasClosed = bookClosed;
         const curIdx = pageFlip ? pageFlip.getCurrentPageIndex() : lastReadPageIndex;
         const keepIdx = (curIdx >= 1 && curIdx <= flipPageCount - 2) ? curIdx : lastReadPageIndex;
         buildPageFlip(currentAR, keepIdx, wasClosed);
       }, 220);
     });
+
+    // Pemulihan otomatis canvas WebView saat kembali dari screen recorder / switch app / overlay
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) scheduleCanvasRecovery();
+    });
+    window.addEventListener('focus', () => scheduleCanvasRecovery());
+    window.addEventListener('pageshow', () => scheduleCanvasRecovery());
+    document.addEventListener('resume', () => scheduleCanvasRecovery());
+    window.onAndroidAppResume = () => scheduleCanvasRecovery();
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', () => {
+        if (activeView === 'reader' && !bookClosed) scheduleCanvasRecovery();
+      });
+    }
 
     (async function boot() {
       await loadReadingStats();
