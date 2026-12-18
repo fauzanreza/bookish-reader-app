@@ -258,9 +258,76 @@
       display: flex; align-items: center; gap: 10px;
       margin-top: 10px; font-size: 11.5px; color: rgba(255, 240, 220, 0.72);
     }
-    .slider-row input[type="range"] {
-      flex: 1; accent-color: #f5b450; cursor: pointer;
+    .slider-row input[type="range"] { flex: 1; accent-color: #f5b450; cursor: pointer; }
+
+    #moodPanel {
+      width: min(334px, calc(100vw - 20px));
+      max-height: 76vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
+    #moodPanel::-webkit-scrollbar { width: 4px; }
+    #moodPanel::-webkit-scrollbar-thumb { background: rgba(255,235,210,0.20); border-radius: 99px; }
+
+    .mix-presets {
+      display: flex; flex-wrap: wrap; gap: 5px;
+      margin-bottom: 4px;
+    }
+    .mix-preset-btn {
+      padding: 5px 10px; border-radius: 999px;
+      border: 1px solid rgba(255, 245, 232, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 245, 232, 0.85);
+      font-size: 11px; font-weight: 500; cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .mix-preset-btn:hover { background: rgba(245, 174, 72, 0.22); border-color: rgba(245, 186, 98, 0.45); color: #fde8c4; }
+    .mix-preset-btn.mute-all { color: rgba(255, 170, 170, 0.88); border-color: rgba(255, 120, 120, 0.22); }
+    .mix-preset-btn.mute-all:hover { background: rgba(200, 45, 45, 0.28); color: #fff; }
+
+    .sound-cat-label {
+      font-size: 10px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.10em; color: rgba(245, 200, 130, 0.72);
+      margin: 10px 0 6px 2px;
+    }
+    .sound-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+    }
+    .sound-card {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 8px 9px; border-radius: 12px;
+      border: 1px solid rgba(255, 245, 232, 0.09);
+      background: rgba(255, 255, 255, 0.04);
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .sound-card.active {
+      border-color: rgba(245, 180, 80, 0.65);
+      background: rgba(245, 174, 72, 0.15);
+    }
+    .sound-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      cursor: pointer; user-select: none;
+    }
+    .sound-name {
+      font-size: 11.5px; font-weight: 500; color: rgba(255, 246, 234, 0.90);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .sound-card.active .sound-name { color: #fde8c4; font-weight: 600; }
+    .sound-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18); flex-shrink: 0;
+      transition: background 0.18s, box-shadow 0.18s;
+    }
+    .sound-card.active .sound-dot {
+      background: #f5b450;
+      box-shadow: 0 0 8px rgba(245, 180, 80, 0.75);
+    }
+    .sound-vol {
+      width: 100%; height: 4px; accent-color: #f5b450; cursor: pointer;
+      display: none;
+    }
+    .sound-card.active .sound-vol { display: block; }
+
     .toggle-row {
       display: flex; align-items: center; justify-content: space-between;
       margin-top: 10px; font-size: 12px; color: rgba(255, 245, 232, 0.86);
@@ -803,7 +870,7 @@
     </div>
   </div>
 
-  <!-- POPOVER 2: COZY AUDIO, EYE-CARE FILTER & HAPTICS -->
+  <!-- POPOVER 2: COZY MULTI-LAYER AUDIO MIXER, EYE-CARE FILTER & HAPTICS -->
   <div class="popover" id="moodPanel">
     <div class="pop-title">Mode Kertas (Nyaman di Mata)</div>
     <div class="pill-row" id="readModeGrid">
@@ -814,17 +881,16 @@
 
     <div class="pop-sep"></div>
 
-    <div class="pop-title">Suara Latar (100% Offline)</div>
-    <div class="pill-row cols-4" id="ambientGrid">
-      <button class="opt-pill active" data-amb="off">Mati</button>
-      <button class="opt-pill" data-amb="rain">Hujan</button>
-      <button class="opt-pill" data-amb="fire">Perapian</button>
-      <button class="opt-pill" data-amb="cafe">Fokus</button>
+    <div class="pop-title">Padukan Suasana (100% Offline)</div>
+    <div class="mix-presets" id="mixPresets">
+      <button class="mix-preset-btn" data-preset="rainNight">Hujan Malam</button>
+      <button class="mix-preset-btn" data-preset="cabinFire">Kabin Api</button>
+      <button class="mix-preset-btn" data-preset="duskForest">Senja Hutan</button>
+      <button class="mix-preset-btn" data-preset="calmBeach">Pantai</button>
+      <button class="mix-preset-btn mute-all" data-preset="off">Matikan Semua</button>
     </div>
-    <div class="slider-row">
-      <span>Volume</span>
-      <input type="range" id="ambVolSlider" min="0" max="100" value="40">
-    </div>
+
+    <div id="soundMixerMount"></div>
 
     <div class="pop-sep"></div>
 
@@ -933,8 +999,9 @@
           <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
           <span class="bm-badge" id="bmBadge"></span>
         </button>
-        <button class="btn icon-only" id="moodBtn" title="Suara Latar & Mode Kertas">
+        <button class="btn icon-only btn-badge-wrap" id="moodBtn" title="Mixer Suara & Mode Kertas">
           <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span class="bm-badge" id="audioBadge" style="background:#d98a2b;"></span>
         </button>
         <button class="btn icon-only" id="readerBgBtn" title="Ubah tema latar">
           <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
@@ -1294,87 +1361,255 @@
         osc.stop(now + 0.24);
       }
 
-      function stopAmbient() {
-        if (crackleTimer) { clearInterval(crackleTimer); crackleTimer = null; }
-        if (ambientNodes) {
-          ambientNodes.forEach(n => { try { n.stop && n.stop(); n.disconnect && n.disconnect(); } catch (e) {} });
-          ambientNodes = null;
-        }
-        ambientGain = null;
+      /* Multi-layer soundscape channels: Map<id, { gain, nodes, timers, vol }> */
+      const activeLayers = new Map();
+      const cachedBuffers = {};
+      function getBuf(c, seconds, color) {
+        const key = `${seconds}_${color}`;
+        if (!cachedBuffers[key]) cachedBuffers[key] = createNoiseBuffer(c, seconds, color);
+        return cachedBuffers[key];
       }
 
-      function startAmbient(mode) {
-        stopAmbient();
-        ambientMode = mode;
-        if (mode === 'off') return;
-
-        const c = ensureCtx();
-        if (!c) return;
-
-        ambientGain = c.createGain();
-        ambientGain.gain.value = ambientVol * 0.45;
-        ambientGain.connect(c.destination);
-
+      function buildSoundLayer(c, id, outGain) {
         const nodes = [];
-        if (mode === 'rain') {
+        const timers = [];
+
+        if (id === 'rain') {
           const src = c.createBufferSource();
-          src.buffer = createNoiseBuffer(c, 4, 'pink');
-          src.loop = true;
-          const lp = c.createBiquadFilter();
-          lp.type = 'lowpass'; lp.frequency.value = 1850;
-          const hp = c.createBiquadFilter();
-          hp.type = 'highpass'; hp.frequency.value = 260;
-          src.connect(lp).connect(hp).connect(ambientGain);
+          src.buffer = getBuf(c, 4, 'pink'); src.loop = true;
+          const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1850;
+          const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 300;
+          src.connect(lp).connect(hp).connect(outGain);
           src.start();
           nodes.push(src, lp, hp);
-        } else if (mode === 'fire') {
+        } else if (id === 'heavyRain') {
           const src = c.createBufferSource();
-          src.buffer = createNoiseBuffer(c, 4, 'brown');
-          src.loop = true;
-          const lp = c.createBiquadFilter();
-          lp.type = 'lowpass'; lp.frequency.value = 280;
-          src.connect(lp).connect(ambientGain);
+          src.buffer = getBuf(c, 4, 'pink'); src.loop = true;
+          const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3400;
+          const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 170;
+          const boost = c.createGain(); boost.gain.value = 1.35;
+          src.connect(lp).connect(hp).connect(boost).connect(outGain);
+          src.start();
+          nodes.push(src, lp, hp, boost);
+        } else if (id === 'thunder') {
+          const triggerRumble = () => {
+            if (!activeLayers.has('thunder') || !ctx) return;
+            const t = ctx.currentTime;
+            const dur = 3.2 + Math.random() * 2.2;
+            const src = ctx.createBufferSource();
+            src.buffer = getBuf(ctx, 5, 'brown');
+            const lp = ctx.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(110, t);
+            lp.frequency.exponentialRampToValueAtTime(42, t + dur);
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.linearRampToValueAtTime(1.1, t + 0.55);
+            g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+            src.connect(lp).connect(g).connect(outGain);
+            src.start(t); src.stop(t + dur + 0.1);
+          };
+          setTimeout(triggerRumble, 800);
+          timers.push(setInterval(() => { if (Math.random() < 0.6) triggerRumble(); }, 9500));
+        } else if (id === 'wind') {
+          const src = c.createBufferSource();
+          src.buffer = getBuf(c, 5, 'pink'); src.loop = true;
+          const bp = c.createBiquadFilter();
+          bp.type = 'bandpass'; bp.frequency.value = 420; bp.Q.value = 3.4;
+          const lfo = c.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 0.09;
+          const lfoGain = c.createGain(); lfoGain.gain.value = 210;
+          lfo.connect(lfoGain).connect(bp.frequency);
+          src.connect(bp).connect(outGain);
+          src.start(); lfo.start();
+          nodes.push(src, bp, lfo, lfoGain);
+        } else if (id === 'fire') {
+          const src = c.createBufferSource();
+          src.buffer = getBuf(c, 4, 'brown'); src.loop = true;
+          const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 270;
+          src.connect(lp).connect(outGain);
           src.start();
           nodes.push(src, lp);
-
-          /* Percikan kayu halus */
-          crackleTimer = setInterval(() => {
-            if (!ctx || ambientMode !== 'fire' || Math.random() > 0.45) return;
+          timers.push(setInterval(() => {
+            if (!ctx || !activeLayers.has('fire') || Math.random() > 0.48) return;
             const t = ctx.currentTime;
             const pop = ctx.createBufferSource();
-            pop.buffer = createNoiseBuffer(ctx, 0.03, 'white');
-            const bp = ctx.createBiquadFilter();
-            bp.type = 'bandpass'; bp.frequency.value = 1800 + Math.random() * 2400;
+            pop.buffer = getBuf(ctx, 1, 'white');
+            const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1700 + Math.random() * 2500;
             const pg = ctx.createGain();
-            pg.gain.setValueAtTime(ambientVol * (0.08 + Math.random() * 0.12), t);
+            pg.gain.setValueAtTime(0.22 + Math.random() * 0.28, t);
             pg.gain.exponentialRampToValueAtTime(0.001, t + 0.028);
-            pop.connect(bp).connect(pg).connect(ctx.destination);
-            pop.start(t); pop.stop(t + 0.03);
-          }, 260);
-        } else if (mode === 'cafe') {
+            pop.connect(bp).connect(pg).connect(outGain);
+            pop.start(t, Math.random() * 0.5, 0.032);
+          }, 240));
+        } else if (id === 'ocean') {
           const src = c.createBufferSource();
-          src.buffer = createNoiseBuffer(c, 5, 'brown');
-          src.loop = true;
-          const lp = c.createBiquadFilter();
-          lp.type = 'lowpass'; lp.frequency.value = 620;
-          src.connect(lp).connect(ambientGain);
+          src.buffer = getBuf(c, 5, 'pink'); src.loop = true;
+          const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520;
+          const waveGain = c.createGain(); waveGain.gain.value = 0.55;
+          const lfo = c.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 0.11;
+          const lfoAmp = c.createGain(); lfoAmp.gain.value = 0.42;
+          const lfoFreq = c.createGain(); lfoFreq.gain.value = 340;
+          lfo.connect(lfoAmp).connect(waveGain.gain);
+          lfo.connect(lfoFreq).connect(lp.frequency);
+          src.connect(lp).connect(waveGain).connect(outGain);
+          src.start(); lfo.start();
+          nodes.push(src, lp, waveGain, lfo, lfoAmp, lfoFreq);
+        } else if (id === 'stream') {
+          const src = c.createBufferSource();
+          src.buffer = getBuf(c, 4, 'pink'); src.loop = true;
+          const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1150; bp.Q.value = 1.6;
+          const lfo = c.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 0.35;
+          const lg = c.createGain(); lg.gain.value = 320;
+          lfo.connect(lg).connect(bp.frequency);
+          src.connect(bp).connect(outGain);
+          src.start(); lfo.start();
+          nodes.push(src, bp, lfo, lg);
+        } else if (id === 'library') {
+          const src = c.createBufferSource();
+          src.buffer = getBuf(c, 5, 'brown'); src.loop = true;
+          const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 560;
+          src.connect(lp).connect(outGain);
           src.start();
           nodes.push(src, lp);
+        } else if (id === 'crickets') {
+          const chirpCluster = () => {
+            if (!ctx || !activeLayers.has('crickets')) return;
+            const baseT = ctx.currentTime;
+            const pulses = 3 + (Math.random() > 0.5 ? 1 : 0);
+            for (let i = 0; i < pulses; i++) {
+              const t = baseT + i * 0.068;
+              const osc = ctx.createOscillator();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(4200 + (Math.random() * 140 - 70), t);
+              const g = ctx.createGain();
+              g.gain.setValueAtTime(0.0005, t);
+              g.gain.linearRampToValueAtTime(0.11, t + 0.012);
+              g.gain.exponentialRampToValueAtTime(0.0005, t + 0.052);
+              osc.connect(g).connect(outGain);
+              osc.start(t); osc.stop(t + 0.056);
+            }
+          };
+          setTimeout(chirpCluster, 300);
+          timers.push(setInterval(() => { if (Math.random() < 0.78) chirpCluster(); }, 1350));
+        } else if (id === 'cicadas') {
+          /* Tonggeret senja tropis: getaran harmonik halus 4.9kHz + 5.3kHz */
+          const osc1 = c.createOscillator(); osc1.type = 'sine'; osc1.frequency.value = 4850;
+          const osc2 = c.createOscillator(); osc2.type = 'triangle'; osc2.frequency.value = 5280;
+          const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 5050; bp.Q.value = 3.0;
+          const amGain = c.createGain(); amGain.gain.value = 0.055;
+          const flutter = c.createOscillator(); flutter.type = 'sine'; flutter.frequency.value = 18;
+          const flGain = c.createGain(); flGain.gain.value = 0.025;
+          flutter.connect(flGain).connect(amGain.gain);
+          osc1.connect(bp); osc2.connect(bp);
+          bp.connect(amGain).connect(outGain);
+          osc1.start(); osc2.start(); flutter.start();
+          nodes.push(osc1, osc2, bp, amGain, flutter, flGain);
+        } else if (id === 'birds') {
+          const sing = () => {
+            if (!ctx || !activeLayers.has('birds')) return;
+            const t = ctx.currentTime;
+            const notes = 2 + Math.floor(Math.random() * 2);
+            for (let i = 0; i < notes; i++) {
+              const st = t + i * 0.17;
+              const f0 = 2200 + Math.random() * 900;
+              const osc = ctx.createOscillator();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(f0, st);
+              osc.frequency.exponentialRampToValueAtTime(f0 * (1.28 + Math.random() * 0.2), st + 0.07);
+              osc.frequency.exponentialRampToValueAtTime(f0 * 0.92, st + 0.14);
+              const g = ctx.createGain();
+              g.gain.setValueAtTime(0.0005, st);
+              g.gain.linearRampToValueAtTime(0.11, st + 0.025);
+              g.gain.exponentialRampToValueAtTime(0.0005, st + 0.145);
+              osc.connect(g).connect(outGain);
+              osc.start(st); osc.stop(st + 0.15);
+            }
+          };
+          setTimeout(sing, 600);
+          timers.push(setInterval(() => { if (Math.random() < 0.65) sing(); }, 4200));
+        } else if (id === 'clock') {
+          let tick = true;
+          timers.push(setInterval(() => {
+            if (!ctx || !activeLayers.has('clock')) return;
+            const t = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(tick ? 980 : 760, t);
+            osc.frequency.exponentialRampToValueAtTime(220, t + 0.022);
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.linearRampToValueAtTime(0.18, t + 0.003);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.028);
+            osc.connect(g).connect(outGain);
+            osc.start(t); osc.stop(t + 0.032);
+            tick = !tick;
+          }, 1000));
         }
 
-        ambientNodes = nodes;
+        return { nodes, timers };
       }
 
-      function setVolume(v) {
-        ambientVol = v;
-        if (ambientGain && ctx) ambientGain.gain.setTargetAtTime(v * 0.45, ctx.currentTime, 0.06);
+      function stopLayer(id) {
+        const layer = activeLayers.get(id);
+        if (!layer) return;
+        layer.timers.forEach(t => clearInterval(t));
+        layer.nodes.forEach(n => { try { n.stop && n.stop(); n.disconnect && n.disconnect(); } catch (e) {} });
+        try { layer.gain.disconnect(); } catch (e) {}
+        activeLayers.delete(id);
+      }
+
+      function startLayer(id, vol = 0.5) {
+        if (activeLayers.has(id)) {
+          setLayerVolume(id, vol);
+          return;
+        }
+        const c = ensureCtx();
+        if (!c) return;
+        const outGain = c.createGain();
+        outGain.gain.value = vol * 0.42;
+        outGain.connect(c.destination);
+        const built = buildSoundLayer(c, id, outGain);
+        activeLayers.set(id, { gain: outGain, nodes: built.nodes, timers: built.timers, vol });
+      }
+
+      function toggleLayer(id, vol = 0.5) {
+        if (activeLayers.has(id)) { stopLayer(id); return false; }
+        startLayer(id, vol);
+        return true;
+      }
+
+      function setLayerVolume(id, vol) {
+        const layer = activeLayers.get(id);
+        if (!layer) return;
+        layer.vol = vol;
+        if (ctx) layer.gain.gain.setTargetAtTime(vol * 0.42, ctx.currentTime, 0.05);
+      }
+
+      function stopAllLayers() {
+        for (const id of [...activeLayers.keys()]) stopLayer(id);
+      }
+
+      function applyMix(mixObj) {
+        stopAllLayers();
+        for (const [id, vol] of Object.entries(mixObj || {})) {
+          if (vol > 0) startLayer(id, vol);
+        }
+      }
+
+      function getMixObject() {
+        const out = {};
+        for (const [id, layer] of activeLayers.entries()) out[id] = layer.vol;
+        return out;
       }
 
       return {
-        playPageFlip, playBookThud, playBookmarkChime, startAmbient, stopAmbient, setVolume,
+        playPageFlip, playBookThud, playBookmarkChime,
+        startLayer, stopLayer, toggleLayer, setLayerVolume, stopAllLayers, applyMix, getMixObject,
+        isLayerActive: id => activeLayers.has(id),
+        getActiveCount: () => activeLayers.size,
         setSfx: v => { sfxEnabled = v; },
         setHaptic: v => { hapticEnabled = v; },
-        getState: () => ({ sfxEnabled, hapticEnabled, ambientMode, ambientVol })
+        getState: () => ({ sfxEnabled, hapticEnabled, mix: getMixObject() })
       };
     })();
 
@@ -1565,18 +1800,134 @@
           CozyAudio.setHaptic(audioPref.haptic !== false);
           $('sfxToggle').classList.toggle('on', audioPref.sfx !== false);
           $('hapticToggle').classList.toggle('on', audioPref.haptic !== false);
-          if (typeof audioPref.vol === 'number') {
-            $('ambVolSlider').value = Math.round(audioPref.vol * 100);
-            CozyAudio.setVolume(audioPref.vol);
+          if (audioPref.savedVols) {
+            Object.assign(soundVolMemory, audioPref.savedVols);
           }
         }
+        renderSoundMixerUI();
       } catch (e) {}
     })();
 
+    /* =========================================================
+       KATEGORI MIXER SUARA (BISA DIPADUKAN BEBAS)
+    ========================================================= */
+    const SOUND_CATEGORIES = [
+      {
+        title: 'Suara Cuaca',
+        items: [
+          { id: 'rain',      label: 'Hujan Gerimis', def: 0.55 },
+          { id: 'heavyRain', label: 'Hujan Deras',   def: 0.45 },
+          { id: 'thunder',   label: 'Guntur Jauh',   def: 0.50 },
+          { id: 'wind',      label: 'Angin Sepoi',   def: 0.45 }
+        ]
+      },
+      {
+        title: 'Suara Pendukung',
+        items: [
+          { id: 'fire',    label: 'Perapian',     def: 0.55 },
+          { id: 'ocean',   label: 'Ombak Laut',   def: 0.50 },
+          { id: 'stream',  label: 'Aliran Sungai',def: 0.45 },
+          { id: 'library', label: 'Fokus Perpus', def: 0.45 }
+        ]
+      },
+      {
+        title: 'Suara Tambahan',
+        items: [
+          { id: 'crickets', label: 'Jangkrik',    def: 0.40 },
+          { id: 'cicadas',  label: 'Tonggeret',   def: 0.35 },
+          { id: 'birds',    label: 'Burung Pagi', def: 0.40 },
+          { id: 'clock',    label: 'Detak Jam',   def: 0.35 }
+        ]
+      }
+    ];
+
+    const SOUND_PRESETS = {
+      rainNight:  { rain: 0.55, thunder: 0.45, crickets: 0.30 },
+      cabinFire:  { fire: 0.60, wind: 0.35, clock: 0.30 },
+      duskForest: { wind: 0.35, cicadas: 0.35, stream: 0.42 },
+      calmBeach:  { ocean: 0.55, wind: 0.32, birds: 0.30 },
+      off:        {}
+    };
+
+    const soundVolMemory = {};
+    SOUND_CATEGORIES.forEach(cat => cat.items.forEach(it => { soundVolMemory[it.id] = it.def; }));
+
     function saveAudioPref() {
       const st = CozyAudio.getState();
-      dbSetSetting('audioPref', { sfx: st.sfxEnabled, haptic: st.hapticEnabled, vol: st.ambientVol }).catch(() => {});
+      dbSetSetting('audioPref', {
+        sfx: st.sfxEnabled,
+        haptic: st.hapticEnabled,
+        savedVols: { ...soundVolMemory }
+      }).catch(() => {});
     }
+
+    function updateAudioBadgeUI() {
+      const count = CozyAudio.getActiveCount();
+      const badge = $('audioBadge');
+      if (badge) {
+        badge.textContent = count > 0 ? String(count) : '';
+        badge.classList.toggle('show', count > 0);
+      }
+      moodBtn.classList.toggle('active-dot', count > 0);
+    }
+
+    function renderSoundMixerUI() {
+      const mount = $('soundMixerMount');
+      if (!mount) return;
+      mount.innerHTML = '';
+
+      SOUND_CATEGORIES.forEach((cat) => {
+        const titleEl = document.createElement('div');
+        titleEl.className = 'sound-cat-label';
+        titleEl.textContent = cat.title;
+        mount.appendChild(titleEl);
+
+        const grid = document.createElement('div');
+        grid.className = 'sound-grid';
+
+        cat.items.forEach((it) => {
+          const isOn = CozyAudio.isLayerActive(it.id);
+          const volVal = Math.round((soundVolMemory[it.id] ?? it.def) * 100);
+
+          const card = document.createElement('div');
+          card.className = 'sound-card' + (isOn ? ' active' : '');
+          card.dataset.soundId = it.id;
+
+          card.innerHTML = `
+            <div class="sound-card-head">
+              <span class="sound-name">${it.label}</span>
+              <span class="sound-dot"></span>
+            </div>
+            <input type="range" class="sound-vol" min="5" max="100" value="${volVal}" aria-label="Volume ${it.label}">
+          `;
+
+          card.querySelector('.sound-card-head').addEventListener('click', () => {
+            const v = soundVolMemory[it.id] ?? it.def;
+            const nowOn = CozyAudio.toggleLayer(it.id, v);
+            card.classList.toggle('active', nowOn);
+            updateAudioBadgeUI();
+            saveAudioPref();
+          });
+
+          const slider = card.querySelector('.sound-vol');
+          slider.addEventListener('input', (e) => {
+            e.stopPropagation();
+            const v = Number(e.target.value) / 100;
+            soundVolMemory[it.id] = v;
+            CozyAudio.setLayerVolume(it.id, v);
+            saveAudioPref();
+          });
+
+          grid.appendChild(card);
+        });
+
+        mount.appendChild(grid);
+      });
+
+      updateAudioBadgeUI();
+    }
+
+    renderSoundMixerUI();
 
     $('libBgBtn').addEventListener('click', (e) => { e.stopPropagation(); moodPanel.classList.remove('open'); bgPanel.classList.toggle('open'); });
     $('readerBgBtn').addEventListener('click', (e) => { e.stopPropagation(); moodPanel.classList.remove('open'); bgPanel.classList.toggle('open'); });
@@ -1600,18 +1951,17 @@
       const btn = e.target.closest('.opt-pill');
       if (btn) applyReadMode(btn.dataset.mode, true);
     });
-    $('ambientGrid').addEventListener('click', (e) => {
-      const btn = e.target.closest('.opt-pill');
+
+    $('mixPresets').addEventListener('click', (e) => {
+      const btn = e.target.closest('.mix-preset-btn');
       if (!btn) return;
-      const amb = btn.dataset.amb;
-      $('ambientGrid').querySelectorAll('.opt-pill').forEach(b => b.classList.toggle('active', b === btn));
-      CozyAudio.startAmbient(amb);
-      moodBtn.classList.toggle('active-dot', amb !== 'off');
-    });
-    $('ambVolSlider').addEventListener('input', (e) => {
-      CozyAudio.setVolume(Number(e.target.value) / 100);
+      const preset = SOUND_PRESETS[btn.dataset.preset] || {};
+      Object.entries(preset).forEach(([id, v]) => { soundVolMemory[id] = v; });
+      CozyAudio.applyMix(preset);
+      renderSoundMixerUI();
       saveAudioPref();
     });
+
     $('sfxToggle').addEventListener('click', (e) => {
       const on = !e.currentTarget.classList.contains('on');
       e.currentTarget.classList.toggle('on', on);
