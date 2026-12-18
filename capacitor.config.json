@@ -1,0 +1,9 @@
+{
+  "appId": "com.fauzan.bookishreader",
+  "appName": "Bookish Reader",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#24160d",
+    "allowMixedContent": false
+  }
+}
