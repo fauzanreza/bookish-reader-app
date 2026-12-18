@@ -1035,10 +1035,11 @@
        INDEXEDDB v2: BOOKS + PERSISTENT PAGE IMAGE CACHE
        (Halaman yang sudah dirender disimpan permanen di HP!)
     ========================================================= */
-    const DB_NAME     = 'BookishLibraryDB';
-    const DB_VERSION  = 2;
-    const STORE_BOOKS = 'books';
-    const STORE_PAGES = 'pageCache';
+    const DB_NAME        = 'BookishLibraryDB';
+    const DB_VERSION     = 3;
+    const STORE_BOOKS    = 'books';
+    const STORE_PAGES    = 'pageCache';
+    const STORE_SETTINGS = 'settings';
 
     let dbPromise = null;
     function openDB() {
@@ -1054,11 +1055,34 @@
             const pStore = db.createObjectStore(STORE_PAGES, { keyPath: 'key' });
             pStore.createIndex('by_book', 'bookId', { unique: false });
           }
+          if (!db.objectStoreNames.contains(STORE_SETTINGS)) {
+            db.createObjectStore(STORE_SETTINGS, { keyPath: 'key' });
+          }
         };
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
       });
       return dbPromise;
+    }
+
+    async function dbGetSetting(key) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_SETTINGS, 'readonly');
+        const req = tx.objectStore(STORE_SETTINGS).get(key);
+        req.onsuccess = () => resolve(req.result ? req.result.value : null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbSetSetting(key, value) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_SETTINGS, 'readwrite');
+        tx.objectStore(STORE_SETTINGS).put({ key, value });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
     }
 
     async function dbGetAllBooks() {
@@ -1191,9 +1215,10 @@
     let hdRenderSeq = 0;
 
     /* =========================================================
-       BACKGROUND SWITCHER
+       BACKGROUND SWITCHER (TERSIMPAN PERMANEN DI INDEXEDDB)
     ========================================================= */
     const BG_PRESETS = ['bg-wood', 'bg-walnut', 'bg-library', 'bg-marble', 'bg-studio', 'bg-midnight'];
+    let currentBgBlobUrl = null;
 
     function clearBgClasses() {
       document.body.classList.remove(...BG_PRESETS, 'bg-custom');
@@ -1201,13 +1226,26 @@
       document.body.style.backgroundImage = '';
       bgGrid.querySelectorAll('.bg-swatch').forEach(el => el.classList.remove('active'));
     }
+
+    function persistBg(payload) {
+      dbSetSetting('bg', payload).catch(() => {});
+      try {
+        if (payload.type === 'preset' || payload.type === 'color') {
+          localStorage.setItem('bookish_bg', JSON.stringify(payload));
+        } else {
+          localStorage.removeItem('bookish_bg');
+        }
+      } catch (e) {}
+    }
+
     function applyPresetBg(cls, save = true) {
       clearBgClasses();
       document.body.classList.add(cls);
       const activeBtn = bgGrid.querySelector(`[data-bg="${cls}"]`);
       if (activeBtn) activeBtn.classList.add('active');
-      if (save) try { localStorage.setItem('bookish_bg', JSON.stringify({ type: 'preset', value: cls })); } catch (e) {}
+      if (save) persistBg({ type: 'preset', value: cls });
     }
+
     function applyColorBg(hex, save = true) {
       clearBgClasses();
       document.body.classList.add('bg-custom');
@@ -1215,19 +1253,46 @@
       document.body.style.backgroundImage =
         'radial-gradient(ellipse at 50% 25%, rgba(255,255,255,0.14) 0%, transparent 60%),' +
         'radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(0,0,0,0.45) 100%)';
-      if (save) try { localStorage.setItem('bookish_bg', JSON.stringify({ type: 'color', value: hex })); } catch (e) {}
-    }
-    function applyImageBg(dataUrl) {
-      clearBgClasses();
-      document.body.classList.add('bg-custom');
-      document.body.style.backgroundImage = `url("${dataUrl}")`;
+      if (save) persistBg({ type: 'color', value: hex });
     }
 
-    (function restoreBg() {
+    function applyImageBg(sourceBlobOrUrl, save = true) {
+      clearBgClasses();
+      document.body.classList.add('bg-custom');
+      if (currentBgBlobUrl) {
+        try { URL.revokeObjectURL(currentBgBlobUrl); } catch (e) {}
+        currentBgBlobUrl = null;
+      }
+      if (sourceBlobOrUrl instanceof Blob) {
+        currentBgBlobUrl = URL.createObjectURL(sourceBlobOrUrl);
+        document.body.style.backgroundImage = `url("${currentBgBlobUrl}")`;
+        if (save) persistBg({ type: 'image', blob: sourceBlobOrUrl });
+      } else {
+        document.body.style.backgroundImage = `url("${sourceBlobOrUrl}")`;
+        if (save) persistBg({ type: 'image', value: sourceBlobOrUrl });
+      }
+    }
+
+    /* Restore cepat dari localStorage + restore penuh (termasuk gambar custom) dari IndexedDB */
+    (async function restoreBg() {
       try {
-        const saved = JSON.parse(localStorage.getItem('bookish_bg') || 'null');
-        if (saved && saved.type === 'preset' && BG_PRESETS.includes(saved.value)) applyPresetBg(saved.value, false);
-        else if (saved && saved.type === 'color' && saved.value) { bgColorPicker.value = saved.value; applyColorBg(saved.value, false); }
+        const fast = JSON.parse(localStorage.getItem('bookish_bg') || 'null');
+        if (fast && fast.type === 'preset' && BG_PRESETS.includes(fast.value)) applyPresetBg(fast.value, false);
+        else if (fast && fast.type === 'color' && fast.value) { bgColorPicker.value = fast.value; applyColorBg(fast.value, false); }
+      } catch (e) {}
+
+      try {
+        const saved = await dbGetSetting('bg');
+        if (!saved) return;
+        if (saved.type === 'preset' && BG_PRESETS.includes(saved.value)) {
+          applyPresetBg(saved.value, false);
+        } else if (saved.type === 'color' && saved.value) {
+          bgColorPicker.value = saved.value;
+          applyColorBg(saved.value, false);
+        } else if (saved.type === 'image') {
+          if (saved.blob instanceof Blob) applyImageBg(saved.blob, false);
+          else if (saved.value) applyImageBg(saved.value, false);
+        }
       } catch (e) {}
     })();
 
@@ -1236,16 +1301,21 @@
     $('readerBgBtn').addEventListener('click', toggleBgPanel);
     bgGrid.addEventListener('click', (e) => {
       const btn = e.target.closest('.bg-swatch');
-      if (btn) applyPresetBg(btn.dataset.bg);
+      if (btn) applyPresetBg(btn.dataset.bg, true);
     });
-    bgColorPicker.addEventListener('input', (e) => applyColorBg(e.target.value));
+    bgColorPicker.addEventListener('input', (e) => applyColorBg(e.target.value, true));
     bgImgBtn.addEventListener('click', () => bgImageInput.click());
-    bgImageInput.addEventListener('change', (e) => {
+    bgImageInput.addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => { applyImageBg(reader.result); bgPanel.classList.remove('open'); };
-      reader.readAsDataURL(file);
+      try {
+        const buf = await file.arrayBuffer();
+        const blob = new Blob([buf], { type: file.type || 'image/jpeg' });
+        applyImageBg(blob, true);
+      } catch (err) {
+        applyImageBg(file, true);
+      }
+      bgPanel.classList.remove('open');
       e.target.value = '';
     });
     document.addEventListener('click', (e) => {
