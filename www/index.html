@@ -12,8 +12,8 @@
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     :root {
-      --book-w: 320px;
-      --book-h: 440px;
+      --book-w: 280px;
+      --book-h: 390px;
       --book-d: 24px;
       --spine-color: #3a2314;
       --spine-dark: #1d1008;
@@ -25,19 +25,13 @@
       --edge-bottom-light: #ede3ca;
       --edge-bottom-dark: #bba77c;
       --page-stripe: 2px;
-      --open-left-thick: 12px;
-      --open-right-thick: 12px;
+      --open-left-thick: 8px;
+      --open-right-thick: 8px;
     }
 
-    /* ===== BODY & BACKGROUNDS ===== */
-    body {
-      height: 100vh;
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: max(14px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom));
+    html, body {
+      width: 100%;
+      height: 100%;
       overflow: hidden;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       color: #fff;
@@ -47,14 +41,12 @@
       transition: background-color 0.4s ease;
     }
 
-    /* Preset 1: Meja Kayu Hangat (default) */
+    /* ===== BACKGROUND THEMES ===== */
     body.bg-wood {
       background-color: #5c3918;
       background-image:
         radial-gradient(circle at 18% 28%, rgba(30,15,5,0.22) 0%, transparent 7%),
         radial-gradient(circle at 72% 62%, rgba(30,15,5,0.16) 0%, transparent 6%),
-        radial-gradient(circle at 40% 80%, rgba(30,15,5,0.14) 0%, transparent 5%),
-        radial-gradient(circle at 88% 18%, rgba(30,15,5,0.18) 0%, transparent 6%),
         repeating-linear-gradient(90deg,
           transparent 0px, transparent 2px,
           rgba(35,20,8,0.13) 2px, rgba(35,20,8,0.13) 3px,
@@ -67,8 +59,6 @@
         radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(0,0,0,0.65) 100%),
         linear-gradient(135deg, #8b5a2b 0%, #6b4423 45%, #4a2f18 100%);
     }
-
-    /* Preset 2: Kayu Gelap (Walnut) */
     body.bg-walnut {
       background-color: #24160d;
       background-image:
@@ -80,8 +70,6 @@
         radial-gradient(ellipse at 50% 50%, transparent 25%, rgba(0,0,0,0.78) 100%),
         linear-gradient(145deg, #3c2415 0%, #26160c 50%, #150c06 100%);
     }
-
-    /* Preset 3: Meja Perpustakaan (Hijau Felt) */
     body.bg-library {
       background-color: #163829;
       background-image:
@@ -91,27 +79,20 @@
         linear-gradient(135deg, #1f513b 0%, #143928 50%, #0b2218 100%);
       background-size: 6px 6px, 100% 100%, 100% 100%, 100% 100%;
     }
-
-    /* Preset 4: Marmer Terang */
     body.bg-marble {
       background-color: #e6e3dd;
       background-image:
         radial-gradient(ellipse at 25% 20%, rgba(255,255,255,0.85) 0%, transparent 50%),
         linear-gradient(125deg, transparent 38%, rgba(150,145,138,0.16) 40%, transparent 43%),
-        linear-gradient(155deg, transparent 58%, rgba(130,125,120,0.14) 60%, transparent 62%),
         radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(90,85,78,0.28) 100%),
         linear-gradient(135deg, #f3f1ed 0%, #e4e0d8 55%, #d6d1c7 100%);
     }
-
-    /* Preset 5: Studio Gelap */
     body.bg-studio {
       background-color: #14161a;
       background-image:
         radial-gradient(ellipse at 50% 20%, rgba(255,255,255,0.08) 0%, transparent 55%),
         radial-gradient(ellipse at 50% 50%, #232730 0%, #121419 70%, #090a0d 100%);
     }
-
-    /* Preset 6: Malam Kosmik */
     body.bg-midnight {
       background-color: #0e1428;
       background-image:
@@ -119,40 +100,51 @@
         radial-gradient(ellipse at 75% 80%, rgba(168, 85, 247, 0.18) 0%, transparent 50%),
         linear-gradient(145deg, #162044 0%, #0e1530 50%, #080c1c 100%);
     }
-
-    /* Custom image / solid color */
     body.bg-custom {
       background-repeat: no-repeat;
       background-size: cover;
       background-position: center;
     }
 
-    /* ===== TOOLBAR (MINIMALIST FLOATING PILL DOCK) ===== */
-    .toolbar {
+    /* ===== SHARED VIEWS ===== */
+    .view {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: max(12px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .view.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.98);
+    }
+
+    /* ===== SHARED MINIMALIST GLASS DOCK & BUTTONS ===== */
+    .dock {
       position: relative;
       display: inline-flex;
       align-items: center;
       gap: 4px;
       padding: 5px 6px;
-      margin-bottom: 12px;
       border-radius: 999px;
-      background: rgba(18, 14, 11, 0.48);
+      background: rgba(18, 14, 11, 0.54);
       border: 1px solid rgba(255, 245, 232, 0.14);
       backdrop-filter: blur(20px) saturate(140%);
       -webkit-backdrop-filter: blur(20px) saturate(140%);
       box-shadow:
         0 10px 30px rgba(0, 0, 0, 0.28),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      flex-wrap: wrap;
-      justify-content: center;
-      z-index: 30;
       flex-shrink: 0;
+      z-index: 30;
     }
-    .toolbar-divider {
+    .dock-divider {
       width: 1px;
       height: 18px;
       background: rgba(255, 245, 232, 0.14);
-      margin: 0 3px;
+      margin: 0 2px;
     }
     .btn {
       display: inline-flex;
@@ -161,14 +153,14 @@
       gap: 6px;
       background: transparent;
       border: 1px solid transparent;
-      color: rgba(255, 247, 236, 0.90);
-      padding: 7px 13px;
+      color: rgba(255, 247, 236, 0.92);
+      padding: 7px 12px;
       border-radius: 999px;
       cursor: pointer;
       font-size: 12.5px;
       font-weight: 500;
       letter-spacing: 0.01em;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s ease, opacity 0.2s ease;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.14s ease, opacity 0.18s ease;
       user-select: none;
       white-space: nowrap;
     }
@@ -177,32 +169,24 @@
       height: 15px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 1.75;
+      stroke-width: 1.8;
       stroke-linecap: round;
       stroke-linejoin: round;
       flex-shrink: 0;
-      opacity: 0.9;
     }
-    .btn:hover {
-      background: rgba(255, 248, 238, 0.12);
-      color: #ffffff;
-    }
-    .btn:active { transform: scale(0.96); }
-    .btn:disabled {
-      opacity: 0.34;
-      cursor: not-allowed;
-      transform: none;
-    }
+    .btn:hover { background: rgba(255, 248, 238, 0.13); color: #fff; }
+    .btn:active { transform: scale(0.95); }
+    .btn:disabled { opacity: 0.34; cursor: not-allowed; transform: none; }
     .btn:disabled:hover { background: transparent; }
     .btn.primary {
-      background: rgba(245, 174, 72, 0.22);
-      border-color: rgba(245, 186, 98, 0.36);
+      background: rgba(245, 174, 72, 0.24);
+      border-color: rgba(245, 186, 98, 0.38);
       color: #fde8c4;
       font-weight: 600;
     }
     .btn.primary:hover {
-      background: rgba(245, 174, 72, 0.34);
-      border-color: rgba(245, 186, 98, 0.55);
+      background: rgba(245, 174, 72, 0.36);
+      border-color: rgba(245, 186, 98, 0.58);
       color: #fff6e6;
     }
     .btn.icon-only {
@@ -213,24 +197,22 @@
 
     /* ===== BACKGROUND PICKER POPOVER ===== */
     .bg-panel {
-      position: absolute;
-      top: calc(100% + 12px);
+      position: fixed;
+      top: calc(max(12px, env(safe-area-inset-top)) + 58px);
       left: 50%;
-      transform: translateX(-50%) translateY(-6px) scale(0.98);
-      width: 280px;
+      transform: translateX(-50%) translateY(-8px) scale(0.97);
+      width: min(290px, calc(100vw - 28px));
       padding: 14px;
       border-radius: 18px;
-      background: rgba(18, 14, 11, 0.82);
+      background: rgba(18, 14, 11, 0.88);
       border: 1px solid rgba(255, 245, 232, 0.16);
       backdrop-filter: blur(24px) saturate(140%);
       -webkit-backdrop-filter: blur(24px) saturate(140%);
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.58);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 40;
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 90;
     }
     .bg-panel.open {
       opacity: 1;
@@ -267,13 +249,10 @@
       cursor: pointer;
       transition: all 0.18s ease;
     }
-    .bg-swatch:hover {
-      background: rgba(255, 255, 255, 0.10);
-      color: #fff;
-    }
+    .bg-swatch:hover { background: rgba(255, 255, 255, 0.10); color: #fff; }
     .bg-swatch.active {
       border-color: rgba(245, 180, 80, 0.65);
-      background: rgba(245, 174, 72, 0.14);
+      background: rgba(245, 174, 72, 0.16);
       color: #fde8c4;
     }
     .bg-swatch-dot {
@@ -289,27 +268,7 @@
       padding-top: 10px;
       border-top: 1px solid rgba(255, 245, 232, 0.10);
     }
-    .bg-color-label {
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      flex: 1;
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 245, 232, 0.12);
-      background: rgba(255, 255, 255, 0.06);
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      color: rgba(255, 247, 236, 0.88);
-      transition: background 0.18s;
-    }
-    .bg-color-label:hover { background: rgba(255, 255, 255, 0.13); }
-    .bg-color-label input[type="color"] {
-      width: 18px; height: 18px;
-      border: none; background: transparent;
-      cursor: pointer; padding: 0;
-      border-radius: 50%;
-    }
-    .bg-img-btn {
+    .bg-color-label, .bg-img-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -325,36 +284,305 @@
       cursor: pointer;
       transition: background 0.18s;
     }
+    .bg-color-label:hover, .bg-img-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .bg-color-label input[type="color"] {
+      width: 18px; height: 18px;
+      border: none; background: transparent;
+      cursor: pointer; padding: 0;
+    }
     .bg-img-btn svg {
       width: 14px; height: 14px;
       stroke: currentColor; fill: none;
       stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
     }
-    .bg-img-btn:hover { background: rgba(255, 255, 255, 0.13); }
 
-    /* ===== STAGE ===== */
-    .book-stage {
-      width: 100%; flex: 1; position: relative;
-      display: flex; justify-content: center; align-items: center;
+    /* =========================================================
+       VIEW 1: LIBRARY / RAK BUKU (HALAMAN UTAMA)
+    ========================================================= */
+    .lib-header {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .lib-brand {
+      display: flex;
+      flex-direction: column;
+      padding: 4px 12px;
+      border-radius: 14px;
+      background: rgba(18, 14, 11, 0.36);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .lib-brand h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #fff6e8;
+      line-height: 1.15;
+    }
+    .lib-brand span {
+      font-size: 11px;
+      color: rgba(255, 240, 220, 0.65);
+      letter-spacing: 0.04em;
+    }
+
+    .shelf-scroll {
+      width: 100%;
+      max-width: 960px;
+      flex: 1;
       min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 8px 4px 28px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .shelf-scroll::-webkit-scrollbar { width: 5px; }
+    .shelf-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 235, 210, 0.20);
+      border-radius: 99px;
+    }
+
+    /* Satu baris rak kayu */
+    .shelf-row {
+      position: relative;
+      margin-bottom: 34px;
+      padding: 0 12px;
+    }
+    .shelf-books {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px 16px;
+      align-items: end;
+      padding: 6px 6px 0;
+      position: relative;
+      z-index: 2;
+    }
+    /* Papan kayu rak 3D */
+    .shelf-plank {
+      position: relative;
+      height: 18px;
+      margin-top: -2px;
+      border-radius: 4px 4px 8px 8px;
+      background: linear-gradient(180deg,
+        #9b6b3e 0%,
+        #754c28 38%,
+        #4e3017 75%,
+        #331e0d 100%);
+      box-shadow:
+        0 14px 24px rgba(0, 0, 0, 0.55),
+        0 4px 8px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 225, 185, 0.30);
+      z-index: 1;
+    }
+    .shelf-plank::after {
+      content: '';
+      position: absolute;
+      left: 8px; right: 8px; bottom: -10px;
+      height: 10px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(0,0,0,0.45) 0%, transparent 78%);
+      pointer-events: none;
+    }
+
+    /* Kartu buku di atas rak */
+    .shelf-book {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .shelf-book:hover { transform: translateY(-6px); }
+    .shelf-book:active { transform: translateY(-2px) scale(0.98); }
+
+    .shelf-cover-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 0.72;
+      border-radius: 3px 6px 6px 3px;
+      overflow: hidden;
+      background: #2b211a;
+      box-shadow:
+        -4px 0 0 var(--card-spine, #2a1a10),
+        0 10px 22px rgba(0, 0, 0, 0.55),
+        0 2px 4px rgba(0, 0, 0, 0.4);
+    }
+    .shelf-cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* Efek lipatan punggung & kilap hardcover */
+    .shelf-cover-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg,
+          rgba(0,0,0,0.28) 0%,
+          rgba(255,255,255,0.16) 4%,
+          rgba(0,0,0,0.12) 7%,
+          transparent 13%),
+        linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 48%, rgba(0,0,0,0.18) 100%);
+      pointer-events: none;
+    }
+
+    .shelf-progress {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3.5px;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 3;
+    }
+    .shelf-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #fde08d);
+      border-radius: 0 2px 2px 0;
+    }
+
+    .shelf-badge {
+      position: absolute;
+      left: 6px;
+      bottom: 8px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(15, 11, 8, 0.72);
+      backdrop-filter: blur(6px);
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #f8ead6;
+      z-index: 3;
+    }
+
+    .shelf-del {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.20);
+      background: rgba(18, 12, 10, 0.72);
+      color: rgba(255, 240, 225, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 4;
+      opacity: 0.85;
+      transition: background 0.16s, transform 0.16s;
+    }
+    .shelf-del:hover { background: rgba(200, 45, 45, 0.88); color: #fff; transform: scale(1.08); }
+    .shelf-del svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+
+    .shelf-meta {
+      width: 100%;
+      margin-top: 8px;
+      text-align: center;
+      padding: 0 2px;
+    }
+    .shelf-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #fff6ea;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.25;
+    }
+
+    /* Empty shelf state */
+    .empty-shelf {
+      margin: 36px auto 0;
+      max-width: 340px;
+      padding: 28px 22px;
+      border-radius: 22px;
+      background: rgba(18, 14, 11, 0.50);
+      border: 1px solid rgba(255, 245, 232, 0.14);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+    .empty-shelf svg {
+      width: 44px; height: 44px;
+      stroke: #f5c372; fill: none; stroke-width: 1.4;
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+    .empty-shelf h2 {
+      font-family: Georgia, serif;
+      font-size: 18px;
+      color: #fff5e6;
+      margin-bottom: 8px;
+    }
+    .empty-shelf p {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: rgba(255, 240, 220, 0.72);
+      margin-bottom: 18px;
+    }
+    .empty-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    @media (min-width: 640px) {
+      .shelf-books { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 24px; }
+    }
+    @media (min-width: 900px) {
+      .shelf-books { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 28px; }
+    }
+
+    /* =========================================================
+       VIEW 2: INTERACTIVE 3D BOOK READER
+    ========================================================= */
+    .reader-toolbar {
+      margin-bottom: 10px;
+    }
+
+    .book-stage {
+      width: 100%;
+      flex: 1;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 0;
+      overflow: hidden;
     }
     .book-stage::after {
-      content: ''; position: absolute; bottom: 8px; left: 50%;
+      content: ''; position: absolute; bottom: 4px; left: 50%;
       transform: translateX(-50%);
-      width: 78%; max-width: 820px; height: 70px;
-      background: radial-gradient(ellipse, rgba(0,0,0,0.52) 0%, transparent 70%);
-      filter: blur(16px); pointer-events: none; z-index: 0;
+      width: 78%; max-width: 760px; height: 54px;
+      background: radial-gradient(ellipse, rgba(0,0,0,0.48) 0%, transparent 72%);
+      filter: blur(14px); pointer-events: none; z-index: 0;
     }
 
-    /* ===== TRUE 3D CLOSED BOOK (6 FACES, FREE-LOOK) ===== */
+    /* ===== TRUE 3D CLOSED BOOK (6 FACES) ===== */
     .closed-book-wrap {
       position: absolute; inset: 0;
       display: flex; align-items: center; justify-content: center;
       perspective: 2200px;
-      transition: opacity 0.42s ease, transform 0.42s ease;
+      transition: opacity 0.38s ease, transform 0.38s ease;
       z-index: 5;
       cursor: grab;
       user-select: none;
+      touch-action: none;
     }
     .closed-book-wrap.dragging { cursor: grabbing; }
     .closed-book-wrap.hidden {
@@ -368,7 +596,7 @@
       transform-style: preserve-3d;
       will-change: transform;
       cursor: pointer;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .closed-book.no-transition { transition: none; }
 
@@ -378,8 +606,6 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
-
-    /* 1. Front Cover */
     .book-face-front {
       width: var(--book-w);
       height: var(--book-h);
@@ -389,23 +615,15 @@
       background: #fff;
       box-shadow:
         inset 10px 0 18px rgba(0,0,0,0.22),
-        inset 2px 0 3px rgba(255,255,255,0.25),
         0 0 0 1px rgba(0,0,0,0.35);
     }
     .book-face-front::after {
-      content: '';
-      position: absolute; inset: 0;
+      content: ''; position: absolute; inset: 0;
       background:
-        linear-gradient(90deg,
-          rgba(0,0,0,0.22) 0%,
-          rgba(255,255,255,0.14) 2.5%,
-          rgba(0,0,0,0.10) 4%,
-          transparent 7%),
+        linear-gradient(90deg, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.14) 2.5%, rgba(0,0,0,0.10) 4%, transparent 7%),
         linear-gradient(135deg, rgba(255,255,255,0.14) 0%, transparent 45%, rgba(0,0,0,0.10) 100%);
       pointer-events: none;
     }
-
-    /* 2. Back Cover */
     .book-face-back {
       width: var(--book-w);
       height: var(--book-h);
@@ -418,47 +636,28 @@
         0 0 0 1px rgba(0,0,0,0.35);
     }
     .book-face-back::after {
-      content: '';
-      position: absolute; inset: 0;
+      content: ''; position: absolute; inset: 0;
       background:
-        linear-gradient(270deg,
-          rgba(0,0,0,0.22) 0%,
-          rgba(255,255,255,0.12) 2.5%,
-          rgba(0,0,0,0.08) 4%,
-          transparent 7%),
+        linear-gradient(270deg, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.12) 2.5%, rgba(0,0,0,0.08) 4%, transparent 7%),
         linear-gradient(225deg, rgba(255,255,255,0.10) 0%, transparent 50%, rgba(0,0,0,0.12) 100%);
       pointer-events: none;
     }
-
-    .book-face-front img,
-    .book-face-back img {
+    .book-face-front img, .book-face-back img {
       width: 100%; height: 100%;
       object-fit: cover; display: block;
       pointer-events: none;
       -webkit-user-drag: none;
     }
-
-    /* 3. Spine (Punggung buku - kiri) */
     .book-face-spine {
       width: var(--book-d);
       height: var(--book-h);
       transform: translateX(calc(var(--book-d) / -2)) rotateY(-90deg);
-      background:
-        linear-gradient(to right,
-          var(--spine-dark) 0%,
-          var(--spine-light) 18%,
-          var(--spine-color) 50%,
-          var(--spine-light) 82%,
-          var(--spine-dark) 100%);
-      box-shadow:
-        inset 0 8px 14px rgba(0,0,0,0.35),
-        inset 0 -8px 14px rgba(0,0,0,0.45),
-        0 0 0 1px rgba(0,0,0,0.4);
+      background: linear-gradient(to right,
+        var(--spine-dark) 0%, var(--spine-light) 18%,
+        var(--spine-color) 50%, var(--spine-light) 82%, var(--spine-dark) 100%);
+      box-shadow: inset 0 8px 14px rgba(0,0,0,0.35), inset 0 -8px 14px rgba(0,0,0,0.45), 0 0 0 1px rgba(0,0,0,0.4);
       border-radius: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
     .spine-title {
       writing-mode: vertical-rl;
@@ -467,157 +666,142 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--spine-text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-height: 82%;
-      pointer-events: none;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      max-height: 82%; pointer-events: none;
     }
-
-    /* 4. Fore-edge (Pinggiran halaman kanan) */
     .book-face-right {
-      width: var(--book-d);
-      height: var(--book-h);
+      width: var(--book-d); height: var(--book-h);
       transform: translateX(calc(var(--book-w) - var(--book-d) / 2)) rotateY(90deg);
       background-color: var(--edge-base);
       background-image:
-        linear-gradient(to right,
-          var(--spine-dark) 0px, var(--spine-dark) 2px,
-          rgba(0,0,0,0.22) 2px, transparent 5px,
-          transparent calc(100% - 5px), rgba(0,0,0,0.22) calc(100% - 2px),
-          var(--spine-dark) calc(100% - 2px), var(--spine-dark) 100%),
-        repeating-linear-gradient(to right,
-          var(--edge-light) 0px,
-          var(--edge-light) calc(var(--page-stripe) * 0.55),
-          var(--edge-dark) calc(var(--page-stripe) * 0.55),
-          var(--edge-dark) var(--page-stripe));
-      box-shadow:
-        inset 0 6px 10px rgba(0,0,0,0.16),
-        inset 0 -6px 10px rgba(0,0,0,0.20);
+        linear-gradient(to right, var(--spine-dark) 0px, var(--spine-dark) 2px, rgba(0,0,0,0.22) 2px, transparent 5px, transparent calc(100% - 5px), rgba(0,0,0,0.22) calc(100% - 2px), var(--spine-dark) calc(100% - 2px), var(--spine-dark) 100%),
+        repeating-linear-gradient(to right, var(--edge-light) 0px, var(--edge-light) calc(var(--page-stripe) * 0.55), var(--edge-dark) calc(var(--page-stripe) * 0.55), var(--edge-dark) var(--page-stripe));
+      box-shadow: inset 0 6px 10px rgba(0,0,0,0.16), inset 0 -6px 10px rgba(0,0,0,0.20);
     }
-
-    /* 5. Top Edge (Pinggiran halaman atas) */
     .book-face-top {
-      width: var(--book-w);
-      height: var(--book-d);
+      width: var(--book-w); height: var(--book-d);
       transform: translateY(calc(var(--book-d) / -2)) rotateX(90deg);
       background-color: var(--edge-base);
       background-image:
-        linear-gradient(to bottom,
-          var(--spine-dark) 0px, var(--spine-dark) 2px,
-          rgba(0,0,0,0.22) 2px, transparent 5px,
-          transparent calc(100% - 5px), rgba(0,0,0,0.22) calc(100% - 2px),
-          var(--spine-dark) calc(100% - 2px), var(--spine-dark) 100%),
-        repeating-linear-gradient(to bottom,
-          var(--edge-light) 0px,
-          var(--edge-light) calc(var(--page-stripe) * 0.55),
-          var(--edge-dark) calc(var(--page-stripe) * 0.55),
-          var(--edge-dark) var(--page-stripe));
+        linear-gradient(to bottom, var(--spine-dark) 0px, var(--spine-dark) 2px, rgba(0,0,0,0.22) 2px, transparent 5px, transparent calc(100% - 5px), rgba(0,0,0,0.22) calc(100% - 2px), var(--spine-dark) calc(100% - 2px), var(--spine-dark) 100%),
+        repeating-linear-gradient(to bottom, var(--edge-light) 0px, var(--edge-light) calc(var(--page-stripe) * 0.55), var(--edge-dark) calc(var(--page-stripe) * 0.55), var(--edge-dark) var(--page-stripe));
       box-shadow: inset 14px 0 18px rgba(0,0,0,0.22);
     }
-
-    /* 6. Bottom Edge (Pinggiran halaman bawah) */
     .book-face-bottom {
-      width: var(--book-w);
-      height: var(--book-d);
+      width: var(--book-w); height: var(--book-d);
       transform: translateY(calc(var(--book-h) - var(--book-d) / 2)) rotateX(-90deg);
       background-color: var(--edge-bottom-light);
       background-image:
-        linear-gradient(to bottom,
-          var(--spine-dark) 0px, var(--spine-dark) 2px,
-          rgba(0,0,0,0.25) 2px, transparent 5px,
-          transparent calc(100% - 5px), rgba(0,0,0,0.25) calc(100% - 2px),
-          var(--spine-dark) calc(100% - 2px), var(--spine-dark) 100%),
-        repeating-linear-gradient(to bottom,
-          var(--edge-bottom-light) 0px,
-          var(--edge-bottom-light) calc(var(--page-stripe) * 0.55),
-          var(--edge-bottom-dark) calc(var(--page-stripe) * 0.55),
-          var(--edge-bottom-dark) var(--page-stripe));
+        linear-gradient(to bottom, var(--spine-dark) 0px, var(--spine-dark) 2px, rgba(0,0,0,0.25) 2px, transparent 5px, transparent calc(100% - 5px), rgba(0,0,0,0.25) calc(100% - 2px), var(--spine-dark) calc(100% - 2px), var(--spine-dark) 100%),
+        repeating-linear-gradient(to bottom, var(--edge-bottom-light) 0px, var(--edge-bottom-light) calc(var(--page-stripe) * 0.55), var(--edge-bottom-dark) calc(var(--page-stripe) * 0.55), var(--edge-bottom-dark) var(--page-stripe));
       box-shadow: inset 14px 0 18px rgba(0,0,0,0.28);
     }
 
-    /* ===== OPEN BOOK (StPageFlip) ===== */
-    .book-wrap {
-      position: relative; z-index: 2;
-      transition: opacity 0.42s ease, transform 0.42s ease;
+    /* ===== OPEN BOOK + ZOOM/PAN VIEWPORT ===== */
+    .zoom-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      transition: opacity 0.38s ease, transform 0.38s ease;
+      touch-action: none;
     }
-    .book-wrap.hidden {
-      opacity: 0; pointer-events: none; transform: scale(0.95);
+    .zoom-viewport.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.95);
     }
 
-    /* pinggiran buku saat terbuka (tebal & warna dinamis via JS) */
+    .zoom-layer {
+      position: relative;
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    .book-wrap {
+      position: relative;
+      z-index: 2;
+    }
+    /* Pinggiran tumpukan halaman (desktop 2-halaman) */
     .book-wrap::before,
     .book-wrap::after {
       content: ''; position: absolute;
-      top: 8px; bottom: 8px;
+      top: 6px; bottom: 6px;
       z-index: 1; pointer-events: none;
-      transition: width 0.35s ease, left 0.35s ease, right 0.35s ease, opacity 0.35s ease;
+      transition: width 0.3s ease, left 0.3s ease, right 0.3s ease;
     }
     .book-wrap::before {
       width: var(--open-left-thick);
       left: calc(var(--open-left-thick) * -1);
-      border-radius: 4px 0 0 4px;
-      background: repeating-linear-gradient(to right,
-        rgba(0,0,0,0.14) 0px, rgba(0,0,0,0.14) 1px,
-        transparent 1px, transparent 3px),
+      border-radius: 3px 0 0 3px;
+      background: repeating-linear-gradient(to right, rgba(0,0,0,0.14) 0px, rgba(0,0,0,0.14) 1px, transparent 1px, transparent 3px),
         linear-gradient(to right, var(--edge-dark), var(--edge-light), var(--edge-base));
-      box-shadow: inset 3px 0 6px rgba(0,0,0,0.18), -4px 4px 12px rgba(0,0,0,0.45);
+      box-shadow: inset 2px 0 5px rgba(0,0,0,0.18), -3px 3px 10px rgba(0,0,0,0.42);
     }
     .book-wrap::after {
       width: var(--open-right-thick);
       right: calc(var(--open-right-thick) * -1);
-      border-radius: 0 4px 4px 0;
-      background: repeating-linear-gradient(to left,
-        rgba(0,0,0,0.14) 0px, rgba(0,0,0,0.14) 1px,
-        transparent 1px, transparent 3px),
+      border-radius: 0 3px 3px 0;
+      background: repeating-linear-gradient(to left, rgba(0,0,0,0.14) 0px, rgba(0,0,0,0.14) 1px, transparent 1px, transparent 3px),
         linear-gradient(to left, var(--edge-dark), var(--edge-light), var(--edge-base));
-      box-shadow: inset -3px 0 6px rgba(0,0,0,0.18), 4px 4px 12px rgba(0,0,0,0.45);
+      box-shadow: inset -2px 0 5px rgba(0,0,0,0.18), 3px 3px 10px rgba(0,0,0,0.42);
+    }
+    /* Mode 1 halaman mobile: pinggiran kanan saja lebih tipis agar layar maksimal */
+    .book-wrap.single-mode::before { display: none; }
+    .book-wrap.single-mode::after {
+      width: 5px; right: -5px;
     }
 
     #book {
       width: 100%; height: 100%;
-      border-radius: 3px; overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.68), 0 0 0 1px rgba(255,255,255,0.06);
+      border-radius: 4px; overflow: hidden;
+      box-shadow: 0 22px 55px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.06);
     }
 
-    /* ===== CONTROLS (UNIFIED FLOATING CAPSULE) ===== */
-    .controls {
-      display: inline-flex;
+    /* Overlay pan/flick aktif HANYA saat zoom > 1 agar StPageFlip tidak ikut tergeser */
+    .pan-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+      cursor: grab;
+      touch-action: none;
+    }
+    .pan-overlay.active {
+      pointer-events: auto;
+    }
+    .pan-overlay.panning {
+      cursor: grabbing;
+    }
+
+    /* ===== BOTTOM CONTROLS CAPSULE ===== */
+    .controls-row {
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      margin-top: 12px;
-      padding: 4px 6px;
-      border-radius: 999px;
-      background: rgba(18, 14, 11, 0.48);
-      border: 1px solid rgba(255, 245, 232, 0.14);
-      backdrop-filter: blur(20px) saturate(140%);
-      -webkit-backdrop-filter: blur(20px) saturate(140%);
-      box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.28),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      z-index: 20;
+      gap: 8px;
+      margin-top: 10px;
       flex-shrink: 0;
+      z-index: 25;
+      flex-wrap: wrap;
     }
     .page-jump {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 2px 10px;
-      border-radius: 999px;
+      padding: 2px 8px;
       font-size: 12.5px;
       font-variant-numeric: tabular-nums;
       color: rgba(255, 247, 236, 0.90);
-      transition: background 0.2s ease;
-    }
-    .page-jump:focus-within {
-      background: rgba(255, 248, 238, 0.08);
     }
     .page-input {
       width: 38px;
       padding: 3px 2px;
       border: none;
-      border-bottom: 1.5px solid rgba(255, 245, 232, 0.20);
+      border-bottom: 1.5px solid rgba(255, 245, 232, 0.22);
       border-radius: 4px 4px 0 0;
       background: transparent;
       color: #fff8ee;
@@ -625,31 +809,37 @@
       font-weight: 600;
       text-align: center;
       outline: none;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      transition: border-color 0.2s, background 0.2s;
       -moz-appearance: textfield;
-    }
-    .page-input:hover:not(:disabled) {
-      border-bottom-color: rgba(255, 245, 232, 0.45);
     }
     .page-input:focus {
       border-bottom-color: #f5b450;
-      background: rgba(245, 180, 80, 0.10);
+      background: rgba(245, 180, 80, 0.12);
     }
     .page-input::-webkit-outer-spin-button,
-    .page-input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
+    .page-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .page-input:disabled { opacity: 0.4; border-bottom-color: transparent; }
+    .page-total { color: rgba(255, 245, 232, 0.55); user-select: none; white-space: nowrap; }
+
+    .zoom-badge {
+      min-width: 44px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 245, 232, 0.85);
     }
-    .page-input:disabled {
-      opacity: 0.4;
-      border-bottom-color: transparent;
-      cursor: not-allowed;
-    }
-    .page-total {
-      color: rgba(255, 245, 232, 0.55);
-      user-select: none;
-      white-space: nowrap;
-      font-weight: 500;
+
+    .hint {
+      margin-top: 7px;
+      flex-shrink: 0;
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      text-align: center;
+      pointer-events: none;
+      color: rgba(255, 248, 238, 0.66);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+      max-width: calc(100% - 20px);
     }
 
     /* ===== LOADING ===== */
@@ -670,31 +860,15 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ===== HINT ===== */
-    .hint {
-      margin-top: 8px;
-      flex-shrink: 0;
-      font-size: 11px;
-      letter-spacing: 0.02em;
-      text-align: center;
-      pointer-events: none;
-      color: rgba(255, 248, 238, 0.68);
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
-      max-width: calc(100% - 24px);
-      z-index: 15;
-    }
-
-    /* ===== RESPONSIVE ===== */
     @media (max-width: 640px) {
-      body { padding: 8px; }
-      .toolbar { padding: 4px 5px; gap: 2px; border-radius: 20px; }
-      .toolbar-divider { display: none; }
+      .view { padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); }
+      .dock { padding: 4px 5px; gap: 2px; }
       .btn { padding: 6px 10px; font-size: 11.5px; gap: 5px; }
       .btn svg { width: 14px; height: 14px; }
-      .page-jump { font-size: 12px; padding: 2px 6px; }
+      .btn.icon-only { width: 30px; height: 30px; }
+      .dock-divider { height: 15px; }
       .page-input { width: 34px; }
       .hint { font-size: 10px; }
-      .bg-panel { width: 256px; }
     }
 
     #fileInput, #bgImageInput { display: none; }
@@ -702,122 +876,166 @@
 </head>
 <body class="bg-wood">
 
-  <div class="toolbar">
-    <button class="btn primary" id="openBtn" title="Buka file PDF dari perangkat">
-      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
-      <span>Buka PDF</span>
-    </button>
-    <button class="btn" id="demoBtn" title="Muat contoh buku PDF">
-      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      <span>Contoh</span>
-    </button>
+  <input type="file" id="fileInput" accept="application/pdf" multiple>
+  <input type="file" id="bgImageInput" accept="image/*">
 
-    <span class="toolbar-divider" aria-hidden="true"></span>
-
-    <button class="btn" id="toggleBookBtn" disabled title="Buka atau tutup buku">
-      <svg id="toggleBookIcon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-      <span id="toggleBookLabel">Buka</span>
-    </button>
-    <button class="btn" id="bgBtn" title="Ubah latar belakang">
-      <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-      <span>Tema</span>
-    </button>
-
-    <input type="file" id="fileInput" accept="application/pdf">
-    <input type="file" id="bgImageInput" accept="image/*">
-
-    <!-- Background Switcher Popover -->
-    <div class="bg-panel" id="bgPanel">
-      <div class="bg-panel-title">Suasana Meja</div>
-      <div class="bg-grid" id="bgGrid">
-        <button class="bg-swatch active" data-bg="bg-wood">
-          <span class="bg-swatch-dot" style="background: linear-gradient(135deg,#8b5a2b,#4a2f18);"></span>
-          <span>Kayu</span>
-        </button>
-        <button class="bg-swatch" data-bg="bg-walnut">
-          <span class="bg-swatch-dot" style="background: linear-gradient(135deg,#3c2415,#150c06);"></span>
-          <span>Walnut</span>
-        </button>
-        <button class="bg-swatch" data-bg="bg-library">
-          <span class="bg-swatch-dot" style="background: linear-gradient(135deg,#1f513b,#0b2218);"></span>
-          <span>Perpus</span>
-        </button>
-        <button class="bg-swatch" data-bg="bg-marble">
-          <span class="bg-swatch-dot" style="background: linear-gradient(135deg,#f3f1ed,#d0cac0);"></span>
-          <span>Marmer</span>
-        </button>
-        <button class="bg-swatch" data-bg="bg-studio">
-          <span class="bg-swatch-dot" style="background: radial-gradient(#2c313c,#090a0d);"></span>
-          <span>Studio</span>
-        </button>
-        <button class="bg-swatch" data-bg="bg-midnight">
-          <span class="bg-swatch-dot" style="background: linear-gradient(135deg,#1d2b64,#080c1c);"></span>
-          <span>Malam</span>
-        </button>
-      </div>
-      <div class="bg-custom-row">
-        <label class="bg-color-label">
-          <input type="color" id="bgColorPicker" value="#5c3918">
-          <span>Warna</span>
-        </label>
-        <button class="bg-img-btn" id="bgImgBtn">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          <span>Gambar</span>
-        </button>
-      </div>
+  <!-- SHARED BACKGROUND SWITCHER POPOVER -->
+  <div class="bg-panel" id="bgPanel">
+    <div class="bg-panel-title">Suasana Meja</div>
+    <div class="bg-grid" id="bgGrid">
+      <button class="bg-swatch active" data-bg="bg-wood">
+        <span class="bg-swatch-dot" style="background: linear-gradient(135deg,#8b5a2b,#4a2f18);"></span>
+        <span>Kayu</span>
+      </button>
+      <button class="bg-swatch" data-bg="bg-walnut">
+        <span class="bg-swatch-dot" style="background: linear-gradient(135deg,#3c2415,#150c06);"></span>
+        <span>Walnut</span>
+      </button>
+      <button class="bg-swatch" data-bg="bg-library">
+        <span class="bg-swatch-dot" style="background: linear-gradient(135deg,#1f513b,#0b2218);"></span>
+        <span>Perpus</span>
+      </button>
+      <button class="bg-swatch" data-bg="bg-marble">
+        <span class="bg-swatch-dot" style="background: linear-gradient(135deg,#f3f1ed,#d0cac0);"></span>
+        <span>Marmer</span>
+      </button>
+      <button class="bg-swatch" data-bg="bg-studio">
+        <span class="bg-swatch-dot" style="background: radial-gradient(#2c313c,#090a0d);"></span>
+        <span>Studio</span>
+      </button>
+      <button class="bg-swatch" data-bg="bg-midnight">
+        <span class="bg-swatch-dot" style="background: linear-gradient(135deg,#1d2b64,#080c1c);"></span>
+        <span>Malam</span>
+      </button>
+    </div>
+    <div class="bg-custom-row">
+      <label class="bg-color-label">
+        <input type="color" id="bgColorPicker" value="#5c3918">
+        <span>Warna</span>
+      </label>
+      <button class="bg-img-btn" id="bgImgBtn">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Gambar</span>
+      </button>
     </div>
   </div>
 
-  <div class="book-stage">
-    <!-- 3D CLOSED BOOK (6 faces, thickness calculated from page count) -->
-    <div class="closed-book-wrap hidden" id="closedBookWrap">
-      <div class="closed-book" id="closedBook">
-        <div class="book-face book-face-front">
-          <img id="frontCoverImg" alt="Sampul Depan">
+  <!-- =========================================================
+       VIEW 1: LIBRARY / RAK BUKU (HALAMAN UTAMA)
+  ========================================================= -->
+  <section class="view" id="libraryView">
+    <header class="lib-header">
+      <div class="lib-brand">
+        <h1>Bookish</h1>
+        <span id="libCount">Rak Buku Offline</span>
+      </div>
+
+      <div class="dock">
+        <button class="btn primary" id="addPdfBtn">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Tambah PDF</span>
+        </button>
+        <button class="btn" id="libDemoBtn">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Contoh</span>
+        </button>
+        <span class="dock-divider"></span>
+        <button class="btn icon-only" id="libBgBtn" title="Ubah tema latar">
+          <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="shelf-scroll" id="shelfContainer"></div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 2: INTERACTIVE 3D BOOK READER
+  ========================================================= -->
+  <section class="view hidden" id="readerView">
+    <div class="dock reader-toolbar">
+      <button class="btn" id="backToLibBtn" title="Kembali ke Rak Buku">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>Rak</span>
+      </button>
+      <span class="dock-divider"></span>
+      <button class="btn" id="toggleBookBtn" disabled title="Buka atau tutup buku">
+        <svg id="toggleBookIcon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span id="toggleBookLabel">Buka</span>
+      </button>
+      <button class="btn icon-only" id="readerBgBtn" title="Ubah tema latar">
+        <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+      </button>
+    </div>
+
+    <div class="book-stage" id="bookStage">
+      <!-- 3D CLOSED BOOK -->
+      <div class="closed-book-wrap hidden" id="closedBookWrap">
+        <div class="closed-book" id="closedBook">
+          <div class="book-face book-face-front"><img id="frontCoverImg" alt="Sampul Depan"></div>
+          <div class="book-face book-face-back"><img id="backCoverImg" alt="Sampul Belakang"></div>
+          <div class="book-face book-face-spine"><span class="spine-title" id="spineTitle"></span></div>
+          <div class="book-face book-face-right"></div>
+          <div class="book-face book-face-top"></div>
+          <div class="book-face book-face-bottom"></div>
         </div>
-        <div class="book-face book-face-back">
-          <img id="backCoverImg" alt="Sampul Belakang">
+      </div>
+
+      <!-- OPEN BOOK WITH ZOOM & FLICK PAN -->
+      <div class="zoom-viewport hidden" id="zoomViewport">
+        <div class="zoom-layer" id="zoomLayer">
+          <div class="book-wrap" id="bookWrap">
+            <div id="book"></div>
+          </div>
         </div>
-        <div class="book-face book-face-spine">
-          <span class="spine-title" id="spineTitle"></span>
-        </div>
-        <div class="book-face book-face-right"></div>
-        <div class="book-face book-face-top"></div>
-        <div class="book-face book-face-bottom"></div>
+        <div class="pan-overlay" id="panOverlay"></div>
       </div>
     </div>
 
-    <!-- OPEN BOOK (StPageFlip with covers for natural auto-close) -->
-    <div class="book-wrap hidden" id="bookWrap">
-      <div id="book"></div>
-    </div>
-  </div>
+    <div class="controls-row">
+      <!-- Page Navigation Capsule -->
+      <div class="dock">
+        <button class="btn icon-only" id="prevBtn" disabled aria-label="Halaman sebelumnya">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="page-jump" title="Ketik nomor halaman lalu tekan Enter">
+          <input type="number" id="pageInput" class="page-input" min="1" placeholder="–" disabled aria-label="Nomor halaman">
+          <span class="page-total" id="pageTotal">/ –</span>
+        </div>
+        <button class="btn icon-only" id="nextBtn" disabled aria-label="Halaman berikutnya">
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
 
-  <div class="controls">
-    <button class="btn icon-only" id="prevBtn" disabled aria-label="Halaman sebelumnya" title="Halaman sebelumnya">
-      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-    </button>
-    <div class="page-jump" title="Ketik nomor halaman lalu tekan Enter">
-      <input type="number" id="pageInput" class="page-input" min="1" placeholder="–" disabled aria-label="Nomor halaman">
-      <span class="page-total" id="pageTotal">/ –</span>
+      <!-- Zoom Capsule (aktif saat buku terbuka) -->
+      <div class="dock" id="zoomControls">
+        <button class="btn icon-only" id="zoomOutBtn" title="Perkecil" aria-label="Perkecil">
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button class="btn zoom-badge" id="zoomResetBtn" title="Reset zoom ke 100%">100%</button>
+        <button class="btn icon-only" id="zoomInBtn" title="Perbesar" aria-label="Perbesar">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
     </div>
-    <button class="btn icon-only" id="nextBtn" disabled aria-label="Halaman berikutnya" title="Halaman berikutnya">
-      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-    </button>
-  </div>
+
+    <div class="hint" id="hint">Drag untuk free-look 3D · Ketuk buku untuk membuka</div>
+  </section>
 
   <div class="loading" id="loading">
     <div class="spinner"></div>
-    <div id="loadingText">Memuat PDF...</div>
+    <div id="loadingText">Memuat...</div>
   </div>
-
-  <div class="hint" id="hint">Pilih PDF untuk mulai</div>
 
   <script>
     pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.js';
 
     const $ = id => document.getElementById(id);
     const rootStyle      = document.documentElement.style;
+    const libraryView    = $('libraryView');
+    const readerView     = $('readerView');
+    const shelfContainer = $('shelfContainer');
+    const libCount       = $('libCount');
     const loading        = $('loading');
     const loadingText    = $('loadingText');
     const closedBookWrap = $('closedBookWrap');
@@ -825,6 +1043,9 @@
     const frontCoverImg  = $('frontCoverImg');
     const backCoverImg   = $('backCoverImg');
     const spineTitle     = $('spineTitle');
+    const zoomViewport   = $('zoomViewport');
+    const zoomLayer      = $('zoomLayer');
+    const panOverlay     = $('panOverlay');
     const bookWrap       = $('bookWrap');
     const bookEl         = $('book');
     const pageInput      = $('pageInput');
@@ -832,14 +1053,82 @@
     const prevBtn        = $('prevBtn');
     const nextBtn        = $('nextBtn');
     const toggleBookBtn  = $('toggleBookBtn');
+    const zoomControls   = $('zoomControls');
+    const zoomResetBtn   = $('zoomResetBtn');
     const hint           = $('hint');
-    const bgBtn          = $('bgBtn');
     const bgPanel        = $('bgPanel');
     const bgGrid         = $('bgGrid');
     const bgColorPicker  = $('bgColorPicker');
     const bgImgBtn       = $('bgImgBtn');
     const bgImageInput   = $('bgImageInput');
+    const fileInput      = $('fileInput');
 
+    /* =========================================================
+       INDEXEDDB OFFLINE LIBRARY STORAGE
+    ========================================================= */
+    const DB_NAME = 'BookishLibraryDB';
+    const STORE_NAME = 'books';
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbGetAll() {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => resolve((req.result || []).sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0)));
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbPut(book) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(book);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function dbDelete(id) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function dbGet(id) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).get(id);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    /* =========================================================
+       APP STATE
+    ========================================================= */
+    let activeView        = 'library'; // 'library' | 'reader'
+    let currentBookId     = null;
+    let currentFlipPages  = [];
     let pageFlip          = null;
     let currentAR         = 0;
     let totalPDFPages     = 0;
@@ -847,18 +1136,29 @@
     let bookThickness     = 16;
     let bookTitle         = '';
     let lastReadPageIndex = 1;
+    let lastSingleMode    = null;
 
-    /* State buku */
-    let bookClosed      = true;
-    let isTransitioning = false;
-    let closeTimer      = null;
+    let bookClosed        = true;
+    let isTransitioning   = false;
+    let closeTimer        = null;
 
-    /* State rotasi 3D closed-book */
+    /* Closed 3D rotation */
     let rotY = -22, rotX = 12;
-    let dragging = false;
+    let dragging3D = false;
     let pointerDownOnBook = false;
-    let dragStart = { x: 0, y: 0, rotY: 0, rotX: 0 };
-    let totalDrag = 0;
+    let dragStart3D = { x: 0, y: 0, rotY: 0, rotX: 0 };
+    let totalDrag3D = 0;
+
+    /* Zoom & Pan/Flick state (saat buku terbuka) */
+    let zoomScale = 1;
+    let panX = 0, panY = 0;
+    let panVelX = 0, panVelY = 0;
+    let inertiaRAF = null;
+    let isPanning = false;
+    let panStart = { x: 0, y: 0, panX: 0, panY: 0, lastX: 0, lastY: 0, lastT: 0 };
+    let pinchStartDist = 0;
+    let pinchStartScale = 1;
+    let lastTapTime = 0;
 
     /* =========================================================
        BACKGROUND SWITCHER
@@ -900,7 +1200,6 @@
       document.body.style.backgroundImage = `url("${dataUrl}")`;
     }
 
-    /* Load saved background */
     (function restoreBg() {
       try {
         const saved = JSON.parse(localStorage.getItem('bookish_bg') || 'null');
@@ -913,21 +1212,19 @@
       } catch (e) {}
     })();
 
-    bgBtn.addEventListener('click', (e) => {
+    function toggleBgPanel(e) {
       e.stopPropagation();
       bgPanel.classList.toggle('open');
-    });
+    }
+    $('libBgBtn').addEventListener('click', toggleBgPanel);
+    $('readerBgBtn').addEventListener('click', toggleBgPanel);
 
     bgGrid.addEventListener('click', (e) => {
       const btn = e.target.closest('.bg-swatch');
       if (!btn) return;
       applyPresetBg(btn.dataset.bg);
     });
-
-    bgColorPicker.addEventListener('input', (e) => {
-      applyColorBg(e.target.value);
-    });
-
+    bgColorPicker.addEventListener('input', (e) => applyColorBg(e.target.value));
     bgImgBtn.addEventListener('click', () => bgImageInput.click());
     bgImageInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
@@ -940,102 +1237,296 @@
       reader.readAsDataURL(file);
       e.target.value = '';
     });
-
     document.addEventListener('click', (e) => {
-      if (!bgPanel.contains(e.target) && e.target !== bgBtn) {
+      if (!bgPanel.contains(e.target) && !e.target.closest('#libBgBtn') && !e.target.closest('#readerBgBtn')) {
         bgPanel.classList.remove('open');
       }
     });
 
     /* =========================================================
-       KALKULASI TEBAL BUKU 3D BERDASARKAN JUMLAH HALAMAN
+       VIEW SWITCHING (RAK BUKU ↔ READER)
     ========================================================= */
-    function computeBookThickness(pages) {
-      const sheets = Math.max(1, Math.ceil(pages / 2));
-      const coverThickness = 8; // sampul depan + belakang (hardcover)
-      // Ketebalan kertas bertambah proporsional sesuai jumlah lembar,
-      // lalu melandai lembut untuk PDF ratusan halaman agar tetap proporsional di layar
-      const paperThickness = sheets <= 50
-        ? sheets * 0.85
-        : 42.5 + Math.sqrt(sheets - 50) * 4.2;
+    function showView(name) {
+      activeView = name;
+      bgPanel.classList.remove('open');
+      if (name === 'library') {
+        resetZoom(false);
+        readerView.classList.add('hidden');
+        libraryView.classList.remove('hidden');
+        renderBookshelf();
+      } else {
+        libraryView.classList.add('hidden');
+        readerView.classList.remove('hidden');
+      }
+    }
 
-      const isSmall = window.innerWidth < 640;
-      const scale = isSmall ? 0.78 : 1;
-      return Math.round(Math.max(10, Math.min(96, (coverThickness + paperThickness) * scale)));
+    $('backToLibBtn').addEventListener('click', async () => {
+      await saveCurrentReadingProgress();
+      showView('library');
+    });
+
+    /* =========================================================
+       WARNA MAYORITAS COVER (UNTUK RAK & PINGGIRAN 3D)
+    ========================================================= */
+    function extractDominantRGBFromCanvas(canvas) {
+      const w = 48, h = 64;
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(canvas, 0, 0, w, h);
+      const data = ctx.getImageData(0, 0, w, h).data;
+
+      const buckets = new Map();
+      for (let i = 0; i < data.length; i += 4) {
+        const pr = data[i], pg = data[i + 1], pb = data[i + 2];
+        const key = ((pr / 24) | 0) * 144 + ((pg / 24) | 0) * 12 + ((pb / 24) | 0);
+        let entry = buckets.get(key);
+        if (!entry) { entry = { r: 0, g: 0, b: 0, count: 0 }; buckets.set(key, entry); }
+        entry.r += pr; entry.g += pg; entry.b += pb; entry.count++;
+      }
+      let best = { r: 243, g: 234, b: 211, count: 1 };
+      for (const entry of buckets.values()) {
+        if (entry.count > best.count) best = entry;
+      }
+      return {
+        r: Math.round(best.r / best.count),
+        g: Math.round(best.g / best.count),
+        b: Math.round(best.b / best.count)
+      };
+    }
+
+    function applyPaletteRGB({ r, g, b }) {
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+      const rgb = (cr, cg, cb) => `rgb(${clamp(cr)}, ${clamp(cg)}, ${clamp(cb)})`;
+
+      const spineR = r * 0.88, spineG = g * 0.88, spineB = b * 0.88;
+      rootStyle.setProperty('--spine-color', rgb(spineR, spineG, spineB));
+      rootStyle.setProperty('--spine-dark',  rgb(spineR * 0.58, spineG * 0.58, spineB * 0.58));
+      rootStyle.setProperty('--spine-light', rgb(spineR + 28, spineG + 28, spineB + 28));
+      rootStyle.setProperty('--spine-text',  lum > 165 ? 'rgba(20, 16, 12, 0.72)' : 'rgba(255, 245, 230, 0.80)');
+
+      const lift = lum < 55 ? 26 : 14;
+      const drop = lum > 215 ? 36 : 28;
+      const edgeLightR = r + lift, edgeLightG = g + lift, edgeLightB = b + lift;
+      const edgeDarkR  = r - drop, edgeDarkG  = g - drop, edgeDarkB  = b - drop;
+
+      rootStyle.setProperty('--edge-base',         rgb(r, g, b));
+      rootStyle.setProperty('--edge-light',        rgb(edgeLightR, edgeLightG, edgeLightB));
+      rootStyle.setProperty('--edge-dark',         rgb(edgeDarkR, edgeDarkG, edgeDarkB));
+      rootStyle.setProperty('--edge-bottom-light', rgb(edgeLightR * 0.88, edgeLightG * 0.88, edgeLightB * 0.88));
+      rootStyle.setProperty('--edge-bottom-dark',  rgb(edgeDarkR * 0.85,  edgeDarkG * 0.85,  edgeDarkB * 0.85));
     }
 
     function applySpinePaletteFromCover(imgDataUrl) {
       const img = new Image();
       img.onload = () => {
-        const w = 48, h = 64;
         const c = document.createElement('canvas');
-        c.width = w; c.height = h;
-        const ctx = c.getContext('2d');
-        ctx.drawImage(img, 0, 0, w, h);
-        const data = ctx.getImageData(0, 0, w, h).data;
-
-        // Histogram kuantisasi RGB (step 24) untuk mencari warna mayoritas cover
-        const buckets = new Map();
-        for (let i = 0; i < data.length; i += 4) {
-          const pr = data[i], pg = data[i + 1], pb = data[i + 2];
-          const key = ((pr / 24) | 0) * 144 + ((pg / 24) | 0) * 12 + ((pb / 24) | 0);
-          let entry = buckets.get(key);
-          if (!entry) {
-            entry = { r: 0, g: 0, b: 0, count: 0 };
-            buckets.set(key, entry);
-          }
-          entry.r += pr;
-          entry.g += pg;
-          entry.b += pb;
-          entry.count++;
-        }
-
-        let best = { r: 243, g: 234, b: 211, count: 1 };
-        for (const entry of buckets.values()) {
-          if (entry.count > best.count) best = entry;
-        }
-
-        const r = Math.round(best.r / best.count);
-        const g = Math.round(best.g / best.count);
-        const b = Math.round(best.b / best.count);
-        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-
-        const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
-        const rgb = (cr, cg, cb) => `rgb(${clamp(cr)}, ${clamp(cg)}, ${clamp(cb)})`;
-
-        // Punggung buku (spine) mengikuti warna mayoritas cover
-        const spineR = r * 0.88, spineG = g * 0.88, spineB = b * 0.88;
-        rootStyle.setProperty('--spine-color', rgb(spineR, spineG, spineB));
-        rootStyle.setProperty('--spine-dark',  rgb(spineR * 0.58, spineG * 0.58, spineB * 0.58));
-        rootStyle.setProperty('--spine-light', rgb(spineR + 28, spineG + 28, spineB + 28));
-        rootStyle.setProperty('--spine-text',  lum > 165 ? 'rgba(20, 16, 12, 0.72)' : 'rgba(255, 245, 230, 0.80)');
-
-        // Pinggiran buku (kanan, atas, bawah & pinggiran saat terbuka) mengikuti warna mayoritas cover
-        // Garis lembar tetap kontras baik untuk cover terang maupun gelap
-        const lift = lum < 55 ? 26 : 14;
-        const drop = lum > 215 ? 36 : 28;
-        const edgeLightR = r + lift, edgeLightG = g + lift, edgeLightB = b + lift;
-        const edgeDarkR  = r - drop, edgeDarkG  = g - drop, edgeDarkB  = b - drop;
-
-        rootStyle.setProperty('--edge-base',         rgb(r, g, b));
-        rootStyle.setProperty('--edge-light',        rgb(edgeLightR, edgeLightG, edgeLightB));
-        rootStyle.setProperty('--edge-dark',         rgb(edgeDarkR, edgeDarkG, edgeDarkB));
-        rootStyle.setProperty('--edge-bottom-light', rgb(edgeLightR * 0.88, edgeLightG * 0.88, edgeLightB * 0.88));
-        rootStyle.setProperty('--edge-bottom-dark',  rgb(edgeDarkR * 0.85,  edgeDarkG * 0.85,  edgeDarkB * 0.85));
+        c.width = 48; c.height = 64;
+        c.getContext('2d').drawImage(img, 0, 0, 48, 64);
+        applyPaletteRGB(extractDominantRGBFromCanvas(c));
       };
       img.src = imgDataUrl;
     }
 
     /* =========================================================
-       UKURAN CLOSED BOOK 3D (1 halaman + ketebalan D)
+       RAK BUKU (RENDER, IMPORT PDF, BUKA, HAPUS)
     ========================================================= */
+    function getBooksPerShelf() {
+      if (window.innerWidth >= 900) return 5;
+      if (window.innerWidth >= 640) return 4;
+      return 3;
+    }
+
+    async function renderBookshelf() {
+      const books = await dbGetAll();
+      libCount.textContent = books.length > 0
+        ? `${books.length} buku tersimpan offline`
+        : 'Rak Buku Offline';
+
+      shelfContainer.innerHTML = '';
+
+      if (books.length === 0) {
+        shelfContainer.innerHTML = `
+          <div class="empty-shelf">
+            <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <h2>Rak Buku Masih Kosong</h2>
+            <p>Tambahkan file PDF dari File Manager HP kamu. Semua buku tersimpan rapi di sini dan bisa dibaca 100% offline.</p>
+            <div class="empty-actions">
+              <button class="btn primary" id="emptyAddBtn">Tambah PDF</button>
+              <button class="btn" id="emptyDemoBtn">Coba Buku Contoh</button>
+            </div>
+          </div>
+        `;
+        $('emptyAddBtn').addEventListener('click', () => fileInput.click());
+        $('emptyDemoBtn').addEventListener('click', openOrAddSampleBook);
+        return;
+      }
+
+      const perRow = getBooksPerShelf();
+      for (let i = 0; i < books.length; i += perRow) {
+        const slice = books.slice(i, i + perRow);
+        const row = document.createElement('div');
+        row.className = 'shelf-row';
+
+        const grid = document.createElement('div');
+        grid.className = 'shelf-books';
+
+        slice.forEach((book) => {
+          const card = document.createElement('div');
+          card.className = 'shelf-book';
+          const pct = book.pageCount > 1
+            ? Math.min(100, Math.round(((book.lastPage || 1) / book.pageCount) * 100))
+            : 0;
+          const spineCol = book.spineColor || '#2a1a10';
+
+          card.innerHTML = `
+            <div class="shelf-cover-wrap" style="--card-spine:${spineCol}">
+              <img src="${book.coverThumb}" alt="${escapeHtml(book.title)}">
+              <span class="shelf-badge">${book.pageCount} hal</span>
+              <button class="shelf-del" title="Hapus dari rak" aria-label="Hapus buku">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+              ${pct > 0 ? `<div class="shelf-progress"><div class="shelf-progress-bar" style="width:${pct}%"></div></div>` : ''}
+            </div>
+            <div class="shelf-meta">
+              <div class="shelf-title">${escapeHtml(book.title)}</div>
+            </div>
+          `;
+
+          card.querySelector('.shelf-del').addEventListener('click', async (e) => {
+            e.stopPropagation();
+            if (confirm(`Hapus "${book.title}" dari rak buku?`)) {
+              await dbDelete(book.id);
+              renderBookshelf();
+            }
+          });
+
+          card.addEventListener('click', () => openBookFromLibrary(book.id));
+          grid.appendChild(card);
+        });
+
+        const plank = document.createElement('div');
+        plank.className = 'shelf-plank';
+
+        row.appendChild(grid);
+        row.appendChild(plank);
+        shelfContainer.appendChild(row);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+    }
+
+    /* Import 1 atau banyak PDF ke rak buku (cepat: hanya render sampul) */
+    async function importPDFsToLibrary(fileList) {
+      if (!fileList || fileList.length === 0) return;
+      loading.classList.add('active');
+
+      try {
+        for (let fIdx = 0; fIdx < fileList.length; fIdx++) {
+          const file = fileList[fIdx];
+          loadingText.textContent = `Menyimpan (${fIdx + 1}/${fileList.length}): ${file.name}`;
+          const buf = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+          const pageCount = pdf.numPages;
+
+          const firstPage = await pdf.getPage(1);
+          const vp1 = firstPage.getViewport({ scale: 1 });
+          const isLand = vp1.width > vp1.height;
+          const ar = isLand ? vp1.height / vp1.width : vp1.width / vp1.height;
+
+          const thumbW = 320;
+          const thumbScale = thumbW / (isLand ? vp1.height : vp1.width);
+          const thumbVp = firstPage.getViewport({ scale: thumbScale, rotation: isLand ? 90 : 0 });
+
+          const tc = document.createElement('canvas');
+          tc.width = Math.round(thumbVp.width);
+          tc.height = Math.round(thumbVp.height);
+          const tctx = tc.getContext('2d');
+          tctx.fillStyle = '#fff';
+          tctx.fillRect(0, 0, tc.width, tc.height);
+          await firstPage.render({ canvasContext: tctx, viewport: thumbVp }).promise;
+
+          const dom = extractDominantRGBFromCanvas(tc);
+          const spineColor = `rgb(${Math.round(dom.r * 0.72)}, ${Math.round(dom.g * 0.72)}, ${Math.round(dom.b * 0.72)})`;
+          const coverThumb = tc.toDataURL('image/jpeg', 0.84);
+
+          const bookRecord = {
+            id: 'pdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            title: file.name.replace(/\.pdf$/i, ''),
+            pdfData: buf,
+            isSample: false,
+            pageCount,
+            aspectRatio: ar,
+            coverThumb,
+            spineColor,
+            lastPage: 1,
+            addedAt: Date.now()
+          };
+          await dbPut(bookRecord);
+        }
+        await renderBookshelf();
+      } catch (err) {
+        console.error(err);
+        alert('Gagal menambahkan PDF: ' + err.message);
+      } finally {
+        loading.classList.remove('active');
+      }
+    }
+
+    async function saveCurrentReadingProgress() {
+      if (!currentBookId || totalPDFPages === 0) return;
+      try {
+        const record = await dbGet(currentBookId);
+        if (!record) return;
+        const pageNum = bookClosed
+          ? Math.min(totalPDFPages, lastReadPageIndex + 1)
+          : Math.min(totalPDFPages, (pageFlip ? pageFlip.getCurrentPageIndex() : lastReadPageIndex) + 1);
+        record.lastPage = Math.max(1, pageNum);
+        await dbPut(record);
+      } catch (e) {}
+    }
+
+    async function openBookFromLibrary(bookId) {
+      const record = await dbGet(bookId);
+      if (!record) return;
+      currentBookId = record.id;
+
+      if (record.isSample) {
+        showView('reader');
+        loadOfflineSampleBook(record.lastPage || 1);
+      } else {
+        showView('reader');
+        await loadPDF({ data: record.pdfData.slice(0) }, record.title, record.lastPage || 1);
+      }
+    }
+
+    /* =========================================================
+       KALKULASI TEBAL & UKURAN RESPONSIVE (MOBILE 1 HAL / DESKTOP 2 HAL)
+    ========================================================= */
+    function isSinglePageLayout() {
+      return window.innerWidth < 768 || window.innerHeight > window.innerWidth;
+    }
+
+    function computeBookThickness(pages) {
+      const sheets = Math.max(1, Math.ceil(pages / 2));
+      const coverThickness = 8;
+      const paperThickness = sheets <= 50
+        ? sheets * 0.85
+        : 42.5 + Math.sqrt(sheets - 50) * 4.2;
+      const scale = window.innerWidth < 640 ? 0.78 : 1;
+      return Math.round(Math.max(10, Math.min(92, (coverThickness + paperThickness) * scale)));
+    }
+
     function computeClosedSize(ar) {
-      const isSmall = window.innerWidth < 768;
-      const maxW = window.innerWidth - (isSmall ? 64 : 200);
-      const maxH = window.innerHeight - 235;
-      let w = Math.min(maxW, 440);
+      const stage = $('bookStage').getBoundingClientRect();
+      const availW = Math.max(200, (stage.width || window.innerWidth) - 56);
+      const availH = Math.max(240, (stage.height || window.innerHeight - 170) - 36);
+      let w = Math.min(availW, 420);
       let h = w / ar;
-      if (h > maxH) { h = maxH; w = h * ar; }
+      if (h > availH) { h = availH; w = h * ar; }
       return { w: Math.round(w), h: Math.round(h) };
     }
 
@@ -1051,69 +1542,54 @@
       rootStyle.setProperty('--page-stripe', stripe.toFixed(2) + 'px');
     }
 
-    /* =========================================================
-       UKURAN OPEN BOOK (2 halaman desktop, 1 halaman mobile)
-    ========================================================= */
     function computeOpenSize(ar) {
-      const isPortrait = window.innerHeight > window.innerWidth;
-      const isSmall    = window.innerWidth < 768;
-      const single     = isPortrait || isSmall;
+      const single = isSinglePageLayout();
+      const stage = $('bookStage').getBoundingClientRect();
+      const availW = Math.max(240, (stage.width || window.innerWidth) - (single ? 18 : 64));
+      const availH = Math.max(260, (stage.height || window.innerHeight - 170) - 14);
 
-      const maxW = window.innerWidth  - (isSmall ? 52 : 140);
-      const maxH = window.innerHeight - 230;
-
-      let w, h;
       if (single) {
-        w = Math.min(maxW, 480);
-        h = w / ar;
-        if (h > maxH) { h = maxH; w = h * ar; }
+        let pageW = Math.min(availW, 520);
+        let pageH = pageW / ar;
+        if (pageH > availH) { pageH = availH; pageW = pageH * ar; }
+        pageW = Math.floor(pageW);
+        pageH = Math.floor(pageH);
+        return { single: true, pageW, pageH, wrapW: pageW, wrapH: pageH };
       } else {
-        w = Math.min(maxW, 1050);
-        h = w / (2 * ar);
-        if (h > maxH) { h = maxH; w = h * 2 * ar; }
+        let wrapW = Math.min(availW, 1080);
+        let pageH = wrapW / (2 * ar);
+        if (pageH > availH) { pageH = availH; wrapW = pageH * 2 * ar; }
+        const pageW = Math.floor(wrapW / 2);
+        pageH = Math.floor(pageH);
+        return { single: false, pageW, pageH, wrapW: pageW * 2, wrapH: pageH };
       }
-      return { w: Math.round(w), h: Math.round(h) };
     }
 
-    function applyOpenSize(ar) {
-      const { w, h } = computeOpenSize(ar);
-      bookWrap.style.width = w + 'px';
-      bookWrap.style.height = h + 'px';
-      updateOpenEdgeThickness();
-    }
-
-    /* Tebal pinggiran kiri & kanan saat buku terbuka ikut menyesuaikan halaman aktif */
     function updateOpenEdgeThickness() {
       if (!pageFlip || flipPageCount <= 2) return;
       const cur = pageFlip.getCurrentPageIndex();
-      const maxEdge = Math.max(8, Math.min(26, Math.round(bookThickness * 0.55)));
+      const maxEdge = Math.max(8, Math.min(24, Math.round(bookThickness * 0.5)));
       const progress = Math.max(0, Math.min(1, cur / Math.max(1, flipPageCount - 1)));
-      const leftThick  = Math.max(4, Math.round(maxEdge * progress));
-      const rightThick = Math.max(4, Math.round(maxEdge * (1 - progress)));
-      rootStyle.setProperty('--open-left-thick',  leftThick + 'px');
-      rootStyle.setProperty('--open-right-thick', rightThick + 'px');
+      rootStyle.setProperty('--open-left-thick',  Math.max(4, Math.round(maxEdge * progress)) + 'px');
+      rootStyle.setProperty('--open-right-thick', Math.max(4, Math.round(maxEdge * (1 - progress))) + 'px');
     }
 
-    /* =========================================================
-       HELPER: BUAT HALAMAN ENDPAPER KOSONG (JIKA HALAMAN GANJIL)
-    ========================================================= */
     function createEndpaperImage(w, h) {
-      const canvas = document.createElement('canvas');
-      canvas.width = w; canvas.height = h;
-      const ctx = canvas.getContext('2d');
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
       const grad = ctx.createLinearGradient(0, 0, w, h);
       grad.addColorStop(0, '#faf6ec');
       grad.addColorStop(1, '#efe7d4');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
-      return canvas.toDataURL('image/jpeg', 0.88);
+      return c.toDataURL('image/jpeg', 0.88);
     }
 
     /* =========================================================
-       RENDER PDF → GAMBAR
-       Landscape → auto rotate 90° (tidak di-shrink)
+       RENDER PDF → GAMBAR (RESOLUSI TAJAM UNTUK ZOOM)
     ========================================================= */
-    async function loadPDF(source, name = '') {
+    async function loadPDF(source, name = '', savedPage = 1) {
       loading.classList.add('active');
       loadingText.textContent = 'Memuat PDF...';
 
@@ -1128,13 +1604,13 @@
           ? firstVp.height / firstVp.width
           : firstVp.width  / firstVp.height;
 
-        const BOOK_W = 900;
+        const BOOK_W = window.innerWidth < 768 ? 1050 : 1150;
         const BOOK_H = Math.round(BOOK_W / bookAR);
-        const scale  = 1.8;
+        const scale  = 2.0;
 
         const imgs = [];
         for (let i = 1; i <= total; i++) {
-          loadingText.textContent = `Merender halaman ${i} / ${total}`;
+          loadingText.textContent = `Menyiapkan halaman ${i} / ${total}`;
           const page     = await pdf.getPage(i);
           const baseVp   = page.getViewport({ scale });
           const isLandscape = baseVp.width > baseVp.height;
@@ -1159,103 +1635,106 @@
           const fit = Math.min(BOOK_W / viewport.width, BOOK_H / viewport.height);
           const dw  = viewport.width  * fit;
           const dh  = viewport.height * fit;
-          const dx  = (BOOK_W - dw) / 2;
-          const dy  = (BOOK_H - dh) / 2;
-          ctx.drawImage(temp, dx, dy, dw, dh);
+          ctx.drawImage(temp, (BOOK_W - dw) / 2, (BOOK_H - dh) / 2, dw, dh);
 
-          imgs.push(canvas.toDataURL('image/jpeg', 0.92));
+          imgs.push(canvas.toDataURL('image/jpeg', 0.90));
         }
 
         currentAR     = bookAR;
         totalPDFPages = imgs.length;
-        bookTitle     = name ? name.replace(/\.pdf$/i, '') : `${totalPDFPages} Halaman`;
+        bookTitle     = name || `${totalPDFPages} Halaman`;
         spineTitle.textContent = bookTitle;
 
-        /* Cover depan & belakang */
         const frontCover = imgs[0];
         const backCover  = imgs[imgs.length - 1];
         frontCoverImg.src = frontCover;
         backCoverImg.src  = backCover;
         applySpinePaletteFromCover(frontCover);
 
-        /* Susun halaman untuk StPageFlip dengan showCover: true
-           Index 0 = Sampul Depan (menutup dari kiri)
-           Index 1 .. total-2 = Halaman isi (jumlah selalu genap)
-           Index total-1 = Sampul Belakang (menutup dari kanan) */
         const blank = createEndpaperImage(BOOK_W, BOOK_H);
         let interior = imgs.length > 2 ? imgs.slice(1, -1) : [blank, blank];
-        if (interior.length % 2 === 1) {
-          interior.push(blank);
-        }
-        const flipPages = [frontCover, ...interior, backCover];
-        flipPageCount = flipPages.length;
+        if (interior.length % 2 === 1) interior.push(blank);
+        currentFlipPages = [frontCover, ...interior, backCover];
+        flipPageCount = currentFlipPages.length;
 
-        initBook(flipPages, bookAR);
+        const resumeIdx = Math.max(1, Math.min(flipPageCount - 2, savedPage - 1));
+        buildPageFlip(bookAR, resumeIdx, true);
       } catch (err) {
         console.error(err);
-        alert('Gagal memuat PDF: ' + err.message);
+        alert('Gagal membuka PDF: ' + err.message);
+        showView('library');
       } finally {
         loading.classList.remove('active');
       }
     }
 
     /* =========================================================
-       INISIALISASI BUKU
+       BUILD StPageFlip (FIXED SIZE → 100% 1-HALAMAN DI MOBILE!)
     ========================================================= */
-    function initBook(flipPages, ar) {
+    function buildPageFlip(ar, initialLastReadIdx = 1, startClosed = true) {
       if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
       if (pageFlip) { try { pageFlip.destroy(); } catch (e) {} pageFlip = null; }
       bookEl.innerHTML = '';
+      resetZoom(false);
 
       applyClosedSize(ar);
-      applyOpenSize(ar);
+      const { single, pageW, pageH, wrapW, wrapH } = computeOpenSize(ar);
+      lastSingleMode = single;
+
+      bookWrap.style.width = wrapW + 'px';
+      bookWrap.style.height = wrapH + 'px';
+      bookWrap.classList.toggle('single-mode', single);
 
       pageFlip = new St.PageFlip(bookEl, {
-        width: 300, height: 400,
-        size: 'stretch',
-        minWidth: 150, maxWidth: 1000,
-        minHeight: 200, maxHeight: 1400,
+        width: pageW,
+        height: pageH,
+        size: 'fixed',
+        minWidth: pageW,
+        maxWidth: pageW,
+        minHeight: pageH,
+        maxHeight: pageH,
         drawShadow: true,
-        flippingTime: 700,
+        flippingTime: 650,
         usePortrait: true,
         startZIndex: 0,
-        autoSize: true,
-        maxShadowOpacity: 0.5,
+        autoSize: false,
+        maxShadowOpacity: 0.45,
         showCover: true,
         mobileScrollSupport: false,
-        swipeDistance: 30
+        swipeDistance: 28
       });
 
-      pageFlip.loadFromImages(flipPages);
-      lastReadPageIndex = 1;
+      pageFlip.loadFromImages(currentFlipPages);
+      lastReadPageIndex = Math.max(1, Math.min(flipPageCount - 2, initialLastReadIdx));
 
       pageFlip.on('flip', (e) => {
         const idx = e.data;
         if (idx >= 1 && idx <= flipPageCount - 2) {
           lastReadPageIndex = idx;
+          saveCurrentReadingProgress();
         }
-
+        resetZoom(false);
         updateUI();
         updateOpenEdgeThickness();
 
         if (bookClosed || isTransitioning) return;
 
-        // Halaman kiri dibuka sampai habis → kembali ke cover depan (0) → otomatis tutup
         if (idx === 0) {
           scheduleAutoClose('front');
-        }
-        // Halaman kanan dibuka sampai habis → sampai cover belakang (last) → otomatis tutup
-        else if (idx >= flipPageCount - 1) {
+        } else if (idx >= flipPageCount - 1) {
           scheduleAutoClose('back');
         }
       });
 
-      /* State awal: tertutup 3D (sampul depan) */
-      setClosedState(true, 'front');
+      if (startClosed) {
+        setClosedState(true, 'front');
+      } else {
+        openBookToIndex(lastReadPageIndex);
+      }
     }
 
     /* =========================================================
-       BUKA / TUTUP BUKU (OTOMATIS + TOGGLE) & JUMP HALAMAN
+       BUKA / TUTUP BUKU & NAVIGASI
     ========================================================= */
     function scheduleAutoClose(side) {
       if (closeTimer) clearTimeout(closeTimer);
@@ -1263,46 +1742,46 @@
       closeTimer = setTimeout(() => {
         setClosedState(true, side);
         isTransitioning = false;
-      }, 280);
+      }, 260);
     }
 
     function setClosedState(closed, side = 'front') {
       bookClosed = closed;
+      resetZoom(false);
 
       if (closed) {
         closedBookWrap.classList.remove('hidden');
-        bookWrap.classList.add('hidden');
+        zoomViewport.classList.add('hidden');
+        zoomControls.style.display = 'none';
         closedBook.classList.remove('no-transition');
 
         rotX = 12;
         rotY = side === 'back' ? 158 : -22;
         closedBook.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
 
-        hint.textContent = 'Drag untuk free-look 3D · Klik buku atau tombol Buka untuk membaca';
+        hint.textContent = 'Seret untuk putar 3D · Ketuk buku untuk membaca';
       } else {
         closedBookWrap.classList.add('hidden');
-        bookWrap.classList.remove('hidden');
-        hint.textContent = 'Balik halaman sampai habis di kiri/kanan untuk menutup otomatis · Ketik nomor halaman untuk loncat';
+        zoomViewport.classList.remove('hidden');
+        zoomControls.style.display = 'inline-flex';
+        hint.textContent = 'Geser untuk balik halaman · Cubit / ketuk 2× untuk zoom & geser bebas';
       }
       updateUI();
     }
 
     function openBookToIndex(targetIndex) {
       if (!pageFlip || isTransitioning || totalPDFPages === 0) return;
-
       const maxInterior = Math.max(1, flipPageCount - 2);
       const clampedIdx = Math.max(1, Math.min(maxInterior, targetIndex));
       lastReadPageIndex = clampedIdx;
 
       isTransitioning = true;
-      try {
-        pageFlip.turnToPage(clampedIdx);
-      } catch (e) {}
+      resetZoom(false);
+      try { pageFlip.turnToPage(clampedIdx); } catch (e) {}
 
-      if (bookClosed) {
-        setClosedState(false);
-      }
+      if (bookClosed) setClosedState(false);
       updateOpenEdgeThickness();
+      saveCurrentReadingProgress();
 
       setTimeout(() => {
         isTransitioning = false;
@@ -1311,8 +1790,7 @@
     }
 
     function openBookToSide(side) {
-      const targetIndex = side === 'back' ? Math.max(1, flipPageCount - 2) : 1;
-      openBookToIndex(targetIndex);
+      openBookToIndex(side === 'back' ? Math.max(1, flipPageCount - 2) : 1);
     }
 
     function openBookFromCurrentSide() {
@@ -1321,31 +1799,23 @@
       openBookToSide(facingBack ? 'back' : 'front');
     }
 
-    /* Toggle tombol atas: jika buka → kembali ke halaman terakhir yang dibaca */
     function toggleBook() {
       if (!pageFlip || isTransitioning || totalPDFPages === 0) return;
       if (bookClosed) {
         openBookToIndex(lastReadPageIndex);
       } else {
         const cur = pageFlip.getCurrentPageIndex();
-        if (cur >= 1 && cur <= flipPageCount - 2) {
-          lastReadPageIndex = cur;
-        }
+        if (cur >= 1 && cur <= flipPageCount - 2) lastReadPageIndex = cur;
+        saveCurrentReadingProgress();
         setClosedState(true, 'front');
       }
     }
 
-    /* Lompat ke nomor halaman PDF (1 .. totalPDFPages) */
     function jumpToPage(rawVal) {
       if (!pageFlip || totalPDFPages === 0) return;
       const parsed = parseInt(rawVal, 10);
-      if (Number.isNaN(parsed)) {
-        updateUI();
-        return;
-      }
-
+      if (Number.isNaN(parsed)) { updateUI(); return; }
       const targetPage = Math.max(1, Math.min(totalPDFPages, parsed));
-
       if (targetPage === 1) {
         setClosedState(true, 'front');
       } else if (targetPage === totalPDFPages && totalPDFPages > 1) {
@@ -1357,94 +1827,264 @@
 
     function navigatePrev() {
       if (!pageFlip || isTransitioning || totalPDFPages === 0) return;
-      if (bookClosed) {
-        openBookToSide('back');
-      } else {
-        pageFlip.flipPrev();
-      }
+      resetZoom(false);
+      if (bookClosed) openBookToSide('back');
+      else pageFlip.flipPrev();
     }
 
     function navigateNext() {
       if (!pageFlip || isTransitioning || totalPDFPages === 0) return;
-      if (bookClosed) {
-        openBookToSide('front');
-      } else {
-        pageFlip.flipNext();
-      }
+      resetZoom(false);
+      if (bookClosed) openBookToSide('front');
+      else pageFlip.flipNext();
     }
 
     /* =========================================================
-       FREE-LOOK 3D ROTATION (SAAT TERTUTUP)
-       - Drag di mana saja pada stage untuk memutar 360°
-       - Klik tepat pada buku (tanpa drag) untuk membuka
+       ZOOM, PAN & FLICK (MOMENTUM INERTIA) SAAT BUKU TERBUKA
+    ========================================================= */
+    function stopInertia() {
+      if (inertiaRAF) { cancelAnimationFrame(inertiaRAF); inertiaRAF = null; }
+    }
+
+    function clampPan() {
+      const bw = bookWrap.offsetWidth || 300;
+      const bh = bookWrap.offsetHeight || 400;
+      const stage = $('bookStage').getBoundingClientRect();
+      const maxX = Math.max(0, (bw * zoomScale - stage.width) / 2 + 28);
+      const maxY = Math.max(0, (bh * zoomScale - stage.height) / 2 + 28);
+      panX = Math.max(-maxX, Math.min(maxX, panX));
+      panY = Math.max(-maxY, Math.min(maxY, panY));
+    }
+
+    function applyZoomTransform(smooth = false) {
+      if (zoomScale <= 1.01) {
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+      } else {
+        clampPan();
+      }
+      zoomLayer.style.transition = smooth ? 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+      zoomLayer.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${zoomScale})`;
+      panOverlay.classList.toggle('active', zoomScale > 1.01);
+      zoomResetBtn.textContent = Math.round(zoomScale * 100) + '%';
+    }
+
+    function setZoom(newScale, smooth = true) {
+      stopInertia();
+      zoomScale = Math.max(1, Math.min(3.5, newScale));
+      applyZoomTransform(smooth);
+    }
+
+    function resetZoom(smooth = true) {
+      stopInertia();
+      zoomScale = 1;
+      panX = 0;
+      panY = 0;
+      applyZoomTransform(smooth);
+    }
+
+    function runPanInertia() {
+      stopInertia();
+      const step = () => {
+        panX += panVelX;
+        panY += panVelY;
+        panVelX *= 0.92;
+        panVelY *= 0.92;
+        const prevX = panX, prevY = panY;
+        clampPan();
+        if (panX !== prevX) panVelX *= 0.4;
+        if (panY !== prevY) panVelY *= 0.4;
+        applyZoomTransform(false);
+
+        if (Math.hypot(panVelX, panVelY) > 0.35) {
+          inertiaRAF = requestAnimationFrame(step);
+        } else {
+          inertiaRAF = null;
+        }
+      };
+      inertiaRAF = requestAnimationFrame(step);
+    }
+
+    function getTouchDist(t1, t2) {
+      return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+    }
+
+    /* Pinch-to-zoom & double-tap pada zoomViewport */
+    zoomViewport.addEventListener('touchstart', (e) => {
+      if (bookClosed) return;
+      stopInertia();
+
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        pinchStartDist = getTouchDist(e.touches[0], e.touches[1]);
+        pinchStartScale = zoomScale;
+        return;
+      }
+
+      if (e.touches.length === 1) {
+        const now = Date.now();
+        if (now - lastTapTime < 280) {
+          e.preventDefault();
+          lastTapTime = 0;
+          if (zoomScale > 1.1) resetZoom(true);
+          else setZoom(2.1, true);
+          return;
+        }
+        lastTapTime = now;
+
+        if (zoomScale > 1.01) {
+          e.preventDefault();
+          const t = e.touches[0];
+          isPanning = true;
+          panVelX = 0; panVelY = 0;
+          panStart = { x: t.clientX, y: t.clientY, panX, panY, lastX: t.clientX, lastY: t.clientY, lastT: performance.now() };
+        }
+      }
+    }, { passive: false });
+
+    zoomViewport.addEventListener('touchmove', (e) => {
+      if (bookClosed) return;
+
+      if (e.touches.length === 2 && pinchStartDist > 0) {
+        e.preventDefault();
+        const dist = getTouchDist(e.touches[0], e.touches[1]);
+        zoomScale = Math.max(1, Math.min(3.5, pinchStartScale * (dist / pinchStartDist)));
+        applyZoomTransform(false);
+        return;
+      }
+
+      if (isPanning && e.touches.length === 1) {
+        e.preventDefault();
+        const t = e.touches[0];
+        const now = performance.now();
+        const dt = Math.max(8, now - panStart.lastT);
+        panVelX = (t.clientX - panStart.lastX) * (16 / dt);
+        panVelY = (t.clientY - panStart.lastY) * (16 / dt);
+        panStart.lastX = t.clientX;
+        panStart.lastY = t.clientY;
+        panStart.lastT = now;
+
+        panX = panStart.panX + (t.clientX - panStart.x);
+        panY = panStart.panY + (t.clientY - panStart.y);
+        applyZoomTransform(false);
+      }
+    }, { passive: false });
+
+    zoomViewport.addEventListener('touchend', (e) => {
+      if (e.touches.length < 2) pinchStartDist = 0;
+      if (isPanning && e.touches.length === 0) {
+        isPanning = false;
+        if (Math.hypot(panVelX, panVelY) > 1.2) runPanInertia();
+      }
+    });
+
+    /* Mouse pan/flick & wheel zoom untuk desktop */
+    panOverlay.addEventListener('mousedown', (e) => {
+      if (zoomScale <= 1.01) return;
+      e.preventDefault();
+      stopInertia();
+      isPanning = true;
+      panOverlay.classList.add('panning');
+      panVelX = 0; panVelY = 0;
+      panStart = { x: e.clientX, y: e.clientY, panX, panY, lastX: e.clientX, lastY: e.clientY, lastT: performance.now() };
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!isPanning) return;
+      const now = performance.now();
+      const dt = Math.max(8, now - panStart.lastT);
+      panVelX = (e.clientX - panStart.lastX) * (16 / dt);
+      panVelY = (e.clientY - panStart.lastY) * (16 / dt);
+      panStart.lastX = e.clientX;
+      panStart.lastY = e.clientY;
+      panStart.lastT = now;
+
+      panX = panStart.panX + (e.clientX - panStart.x);
+      panY = panStart.panY + (e.clientY - panStart.y);
+      applyZoomTransform(false);
+    });
+
+    document.addEventListener('mouseup', () => {
+      if (!isPanning) return;
+      isPanning = false;
+      panOverlay.classList.remove('panning');
+      if (Math.hypot(panVelX, panVelY) > 1.2) runPanInertia();
+    });
+
+    panOverlay.addEventListener('dblclick', () => resetZoom(true));
+
+    zoomViewport.addEventListener('wheel', (e) => {
+      if (bookClosed) return;
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.22 : -0.22;
+      setZoom(zoomScale + delta, false);
+    }, { passive: false });
+
+    $('zoomInBtn').addEventListener('click', () => setZoom(zoomScale + 0.35, true));
+    $('zoomOutBtn').addEventListener('click', () => setZoom(zoomScale - 0.35, true));
+    zoomResetBtn.addEventListener('click', () => resetZoom(true));
+
+    /* =========================================================
+       FREE-LOOK 3D ROTATION (SAAT BUKU TERTUTUP)
     ========================================================= */
     function getPoint(e) { return e.touches ? e.touches[0] : e; }
 
-    function onDown(e) {
-      if (!bookClosed) return;
-      if (e.target.closest('.bg-panel') || e.target.closest('.toolbar')) return;
+    function onDown3D(e) {
+      if (!bookClosed || activeView !== 'reader') return;
+      if (e.target.closest('.bg-panel') || e.target.closest('.dock')) return;
       e.preventDefault();
-
-      dragging = true;
-      totalDrag = 0;
+      dragging3D = true;
+      totalDrag3D = 0;
       pointerDownOnBook = !!e.target.closest('#closedBook');
       closedBookWrap.classList.add('dragging');
       closedBook.classList.add('no-transition');
-
       const p = getPoint(e);
-      dragStart = { x: p.clientX, y: p.clientY, rotY, rotX };
+      dragStart3D = { x: p.clientX, y: p.clientY, rotY, rotX };
     }
 
-    function onMove(e) {
-      if (!dragging || !bookClosed) return;
+    function onMove3D(e) {
+      if (!dragging3D || !bookClosed) return;
       e.preventDefault();
-
       const p = getPoint(e);
-      const dx = p.clientX - dragStart.x;
-      const dy = p.clientY - dragStart.y;
-      totalDrag = Math.max(totalDrag, Math.hypot(dx, dy));
-
-      rotY = dragStart.rotY + dx * 0.55;
-      rotX = Math.max(-68, Math.min(68, dragStart.rotX - dy * 0.45));
-
+      const dx = p.clientX - dragStart3D.x;
+      const dy = p.clientY - dragStart3D.y;
+      totalDrag3D = Math.max(totalDrag3D, Math.hypot(dx, dy));
+      rotY = dragStart3D.rotY + dx * 0.55;
+      rotX = Math.max(-68, Math.min(68, dragStart3D.rotX - dy * 0.45));
       closedBook.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
       updateClosedLabel();
     }
 
-    function onUp() {
-      if (!dragging) return;
-      dragging = false;
+    function onUp3D() {
+      if (!dragging3D) return;
+      dragging3D = false;
       closedBookWrap.classList.remove('dragging');
       closedBook.classList.remove('no-transition');
-
-      // Hanya buka buku jika pointer mengklik langsung pada buku (bukan drag)
-      if (totalDrag < 8 && pointerDownOnBook && bookClosed) {
+      if (totalDrag3D < 8 && pointerDownOnBook && bookClosed) {
         openBookFromCurrentSide();
       }
       pointerDownOnBook = false;
     }
 
-    closedBookWrap.addEventListener('mousedown', onDown);
-    document.addEventListener('mousemove', onMove);
-    document.addEventListener('mouseup', onUp);
-
-    closedBookWrap.addEventListener('touchstart', onDown, { passive: false });
-    document.addEventListener('touchmove', onMove, { passive: false });
-    document.addEventListener('touchend', onUp);
+    closedBookWrap.addEventListener('mousedown', onDown3D);
+    document.addEventListener('mousemove', onMove3D);
+    document.addEventListener('mouseup', onUp3D);
+    closedBookWrap.addEventListener('touchstart', onDown3D, { passive: false });
+    document.addEventListener('touchmove', onMove3D, { passive: false });
+    document.addEventListener('touchend', onUp3D);
 
     /* =========================================================
-       UI
+       UI UPDATE
     ========================================================= */
-    function updateClosedLabel() {
-      if (!bookClosed || totalPDFPages === 0) return;
-      if (document.activeElement === pageInput) return;
-      const normY = ((rotY % 360) + 540) % 360 - 180;
-      const facingBack = Math.abs(normY) > 90;
-      pageInput.value = facingBack ? totalPDFPages : 1;
-    }
-
     const ICON_BOOK_OPEN   = '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>';
     const ICON_BOOK_CLOSED = '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>';
+
+    function updateClosedLabel() {
+      if (!bookClosed || totalPDFPages === 0 || document.activeElement === pageInput) return;
+      const normY = ((rotY % 360) + 540) % 360 - 180;
+      pageInput.value = Math.abs(normY) > 90 ? totalPDFPages : 1;
+    }
 
     function updateUI() {
       const toggleLabel = $('toggleBookLabel');
@@ -1462,7 +2102,6 @@
         return;
       }
 
-      // Navigasi, input halaman, dan toggle selalu aktif selama PDF sudah dimuat
       prevBtn.disabled = false;
       nextBtn.disabled = false;
       pageInput.disabled = false;
@@ -1472,14 +2111,10 @@
       toggleLabel.textContent = bookClosed ? 'Buka' : 'Tutup';
       toggleIcon.innerHTML = bookClosed ? ICON_BOOK_OPEN : ICON_BOOK_CLOSED;
 
-      if (bookClosed) {
-        updateClosedLabel();
-        return;
-      }
-
+      if (bookClosed) { updateClosedLabel(); return; }
       if (!pageFlip) return;
+
       const cur = pageFlip.getCurrentPageIndex();
-      // Tampilkan nomor halaman PDF (1 .. totalPDFPages)
       const displayPage = Math.min(totalPDFPages, cur + 1);
       if (document.activeElement !== pageInput) {
         pageInput.value = displayPage;
@@ -1487,82 +2122,62 @@
     }
 
     /* =========================================================
-       EVENTS
+       BUKU CONTOH BAWAAN (100% OFFLINE)
     ========================================================= */
-    $('openBtn').addEventListener('click', () => $('fileInput').click());
-
-    $('fileInput').addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const buf = await file.arrayBuffer();
-      await loadPDF({ data: buf }, file.name);
-      e.target.value = '';
-    });
-
-    function loadOfflineSampleBook() {
+    function generateOfflineSamplePages() {
       const BOOK_W = 900, BOOK_H = 1260;
-      const ar = BOOK_W / BOOK_H;
       const pagesData = [
         { type: 'cover', title: 'BOOKISH', subtitle: 'READER', footer: 'EDISI OFFLINE · 3D PDF' },
         { type: 'page', num: 2, title: 'Selamat Datang', lines: [
           'Bookish Reader berjalan 100% offline',
           'langsung dari perangkat Android kamu.',
           '',
-          'Tekan tombol "Buka PDF" di atas untuk',
-          'memilih buku atau dokumen PDF apa saja',
-          'dari File Manager perangkat kamu.'
+          'Semua PDF yang kamu tambahkan akan',
+          'tersimpan rapi di Rak Buku dan tetap',
+          'mengingat halaman terakhir yang dibaca.'
         ]},
-        { type: 'page', num: 3, title: 'Kontrol Membaca', lines: [
-          '• Geser sudut halaman untuk membalik.',
-          '• Balik halaman sampai ujung kiri atau',
-          '  kanan untuk menutup buku otomatis.',
-          '• Saat tertutup, seret untuk memutar',
-          '  buku dalam tampilan 3D (free-look).',
-          '• Ketuk buku untuk membukanya lagi.'
+        { type: 'page', num: 3, title: 'Zoom & Geser Bebas', lines: [
+          '• Cubit (pinch) 2 jari atau ketuk 2×',
+          '  untuk memperbesar teks.',
+          '• Saat di-zoom, seret / flick dengan',
+          '  1 jari untuk menggeser halaman bebas.',
+          '• Ketuk 2× lagi atau tekan persentase',
+          '  zoom untuk kembali ke 100%.'
         ]},
-        { type: 'page', num: 4, title: 'Tebal & Warna Otomatis', lines: [
-          'Ketebalan pinggiran buku 3D dihitung',
-          'otomatis sesuai jumlah halaman PDF.',
+        { type: 'page', num: 4, title: 'Mode Mobile & Lanskap', lines: [
+          'Di HP mode potret, buku tampil 1 halaman',
+          'penuh agar teks besar dan mudah dibaca.',
           '',
-          'Warna punggung dan pinggiran buku juga',
-          'menyesuaikan warna mayoritas sampul',
-          'depan PDF yang kamu buka.'
+          'Putar HP ke mode lanskap untuk melihat',
+          '2 halaman terbuka berdampingan seperti',
+          'buku fisik di atas meja.'
         ]},
-        { type: 'page', num: 5, title: 'Navigasi Cepat', lines: [
-          '• Tombol Buka/Tutup di atas mengingat',
-          '  halaman terakhir yang kamu baca.',
-          '• Ketik nomor halaman di kapsul bawah',
-          '  lalu tekan Enter untuk loncat cepat.',
-          '• Ganti suasana meja lewat menu Tema.'
-        ]},
-        { type: 'page', num: 6, title: 'Tips Nyaman', lines: [
-          'Putar ponsel ke mode lanskap untuk',
-          'pengalaman membaca 2 halaman terbuka',
-          'seperti buku fisik di atas meja.',
-          '',
-          'Selamat membaca!'
+        { type: 'page', num: 5, title: 'Buku 3D & Auto-Tutup', lines: [
+          '• Balik halaman sampai ujung kiri/kanan',
+          '  untuk menutup buku otomatis ke mode 3D.',
+          '• Tebal & warna pinggiran buku mengikuti',
+          '  jumlah halaman dan warna sampul PDF.',
+          '• Ketik nomor halaman di bawah untuk',
+          '  loncat langsung ke halaman tertentu.'
         ]},
         { type: 'back', text: 'BOOKISH READER', sub: 'Offline 3D PDF Reader' }
       ];
 
-      const imgs = pagesData.map((p) => {
+      return pagesData.map((p) => {
         const c = document.createElement('canvas');
         c.width = BOOK_W; c.height = BOOK_H;
         const ctx = c.getContext('2d');
-
         if (p.type === 'cover' || p.type === 'back') {
           const grad = ctx.createLinearGradient(0, 0, BOOK_W, BOOK_H);
           grad.addColorStop(0, '#2c4a3e');
           grad.addColorStop(1, '#182b24');
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, BOOK_W, BOOK_H);
-
           ctx.strokeStyle = 'rgba(236, 205, 148, 0.55)';
           ctx.lineWidth = 6;
           ctx.strokeRect(54, 54, BOOK_W - 108, BOOK_H - 108);
           ctx.lineWidth = 2;
           ctx.strokeRect(72, 72, BOOK_W - 144, BOOK_H - 144);
-
           ctx.fillStyle = '#f3deb3';
           ctx.textAlign = 'center';
           if (p.type === 'cover') {
@@ -1584,51 +2199,78 @@
         } else {
           ctx.fillStyle = '#faf5e8';
           ctx.fillRect(0, 0, BOOK_W, BOOK_H);
-
           ctx.fillStyle = '#2a221c';
           ctx.textAlign = 'left';
           ctx.font = 'bold 46px Georgia, serif';
           ctx.fillText(p.title, 96, 190);
-
           ctx.fillStyle = 'rgba(42, 34, 28, 0.25)';
           ctx.fillRect(96, 220, 140, 3);
-
           ctx.fillStyle = '#3b322b';
           ctx.font = '32px Georgia, serif';
-          p.lines.forEach((line, idx) => {
-            ctx.fillText(line, 96, 310 + idx * 58);
-          });
-
+          p.lines.forEach((line, idx) => ctx.fillText(line, 96, 310 + idx * 58));
           ctx.fillStyle = 'rgba(42, 34, 28, 0.45)';
           ctx.textAlign = 'center';
           ctx.font = '24px Georgia, serif';
           ctx.fillText(String(p.num), BOOK_W / 2, BOOK_H - 76);
         }
-
-        return c.toDataURL('image/jpeg', 0.92);
+        return c.toDataURL('image/jpeg', 0.90);
       });
-
-      currentAR = ar;
-      totalPDFPages = imgs.length;
-      bookTitle = 'Bookish Sample';
-      spineTitle.textContent = bookTitle;
-
-      const frontCover = imgs[0];
-      const backCover  = imgs[imgs.length - 1];
-      frontCoverImg.src = frontCover;
-      backCoverImg.src  = backCover;
-      applySpinePaletteFromCover(frontCover);
-
-      const blank = createEndpaperImage(BOOK_W, BOOK_H);
-      let interior = imgs.slice(1, -1);
-      if (interior.length % 2 === 1) interior.push(blank);
-      const flipPages = [frontCover, ...interior, backCover];
-      flipPageCount = flipPages.length;
-
-      initBook(flipPages, ar);
     }
 
-    $('demoBtn').addEventListener('click', loadOfflineSampleBook);
+    async function openOrAddSampleBook() {
+      const sampleId = 'sample_bookish_guide';
+      let existing = await dbGet(sampleId);
+      if (!existing) {
+        const imgs = generateOfflineSamplePages();
+        existing = {
+          id: sampleId,
+          title: 'Panduan Bookish',
+          pdfData: null,
+          isSample: true,
+          pageCount: imgs.length,
+          aspectRatio: 900 / 1260,
+          coverThumb: imgs[0],
+          spineColor: '#1f382e',
+          lastPage: 1,
+          addedAt: Date.now()
+        };
+        await dbPut(existing);
+      }
+      await openBookFromLibrary(sampleId);
+    }
+
+    function loadOfflineSampleBook(savedPage = 1) {
+      const imgs = generateOfflineSamplePages();
+      const ar = 900 / 1260;
+      currentAR = ar;
+      totalPDFPages = imgs.length;
+      bookTitle = 'Panduan Bookish';
+      spineTitle.textContent = bookTitle;
+
+      frontCoverImg.src = imgs[0];
+      backCoverImg.src  = imgs[imgs.length - 1];
+      applySpinePaletteFromCover(imgs[0]);
+
+      const blank = createEndpaperImage(900, 1260);
+      let interior = imgs.slice(1, -1);
+      if (interior.length % 2 === 1) interior.push(blank);
+      currentFlipPages = [imgs[0], ...interior, imgs[imgs.length - 1]];
+      flipPageCount = currentFlipPages.length;
+
+      const resumeIdx = Math.max(1, Math.min(flipPageCount - 2, savedPage - 1));
+      buildPageFlip(ar, resumeIdx, true);
+    }
+
+    /* =========================================================
+       EVENTS & RESIZE
+    ========================================================= */
+    $('addPdfBtn').addEventListener('click', () => fileInput.click());
+    $('libDemoBtn').addEventListener('click', openOrAddSampleBook);
+
+    fileInput.addEventListener('change', async (e) => {
+      await importPDFsToLibrary(e.target.files);
+      e.target.value = '';
+    });
 
     toggleBookBtn.addEventListener('click', toggleBook);
     prevBtn.addEventListener('click', navigatePrev);
@@ -1636,37 +2278,35 @@
 
     pageInput.addEventListener('focus', () => pageInput.select());
     pageInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        jumpToPage(pageInput.value);
-        pageInput.blur();
-      } else if (e.key === 'Escape') {
-        updateUI();
-        pageInput.blur();
-      }
+      if (e.key === 'Enter') { e.preventDefault(); jumpToPage(pageInput.value); pageInput.blur(); }
+      else if (e.key === 'Escape') { updateUI(); pageInput.blur(); }
     });
-    pageInput.addEventListener('change', () => {
-      jumpToPage(pageInput.value);
-    });
+    pageInput.addEventListener('change', () => jumpToPage(pageInput.value));
 
     document.addEventListener('keydown', (e) => {
-      if (document.activeElement === pageInput) return;
+      if (activeView !== 'reader' || document.activeElement === pageInput) return;
       if (e.key === 'ArrowLeft')  navigatePrev();
       if (e.key === 'ArrowRight') navigateNext();
     });
 
-    /* =========================================================
-       RESIZE
-    ========================================================= */
     let resizeTimer;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        if (!currentAR) return;
-        applyClosedSize(currentAR);
-        applyOpenSize(currentAR);
-      }, 200);
+        if (activeView === 'library') {
+          renderBookshelf();
+          return;
+        }
+        if (!currentAR || currentFlipPages.length === 0) return;
+        const wasClosed = bookClosed;
+        const curIdx = pageFlip ? pageFlip.getCurrentPageIndex() : lastReadPageIndex;
+        const keepIdx = (curIdx >= 1 && curIdx <= flipPageCount - 2) ? curIdx : lastReadPageIndex;
+        buildPageFlip(currentAR, keepIdx, wasClosed);
+      }, 220);
     });
+
+    /* Init Halaman Utama: Rak Buku */
+    renderBookshelf();
   </script>
 </body>
 </html>
