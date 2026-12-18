@@ -68,7 +68,7 @@ public class MainActivity extends BridgeActivity {
         return name;
     }
 
-    private class PdfIntentBridge {
+    public class PdfIntentBridge {
         @JavascriptInterface
         public boolean hasPendingPdf() {
             return pendingPdfUri != null;
