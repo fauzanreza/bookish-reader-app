@@ -114,7 +114,7 @@
       flex-direction: column;
       align-items: center;
       padding: max(12px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      transition: opacity 0.28s ease, transform 0.28s ease;
     }
     .view.hidden {
       opacity: 0;
@@ -349,7 +349,6 @@
       border-radius: 99px;
     }
 
-    /* Satu baris rak kayu */
     .shelf-row {
       position: relative;
       margin-bottom: 34px;
@@ -364,7 +363,6 @@
       position: relative;
       z-index: 2;
     }
-    /* Papan kayu rak 3D */
     .shelf-plank {
       position: relative;
       height: 18px;
@@ -390,7 +388,6 @@
       pointer-events: none;
     }
 
-    /* Kartu buku di atas rak */
     .shelf-book {
       position: relative;
       display: flex;
@@ -398,7 +395,6 @@
       align-items: center;
       cursor: pointer;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-      -webkit-user-select: none;
       user-select: none;
     }
     .shelf-book:hover { transform: translateY(-6px); }
@@ -417,22 +413,14 @@
         0 2px 4px rgba(0, 0, 0, 0.4);
     }
     .shelf-cover-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
     }
-    /* Efek lipatan punggung & kilap hardcover */
     .shelf-cover-wrap::after {
       content: '';
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background:
-        linear-gradient(90deg,
-          rgba(0,0,0,0.28) 0%,
-          rgba(255,255,255,0.16) 4%,
-          rgba(0,0,0,0.12) 7%,
-          transparent 13%),
+        linear-gradient(90deg, rgba(0,0,0,0.28) 0%, rgba(255,255,255,0.16) 4%, rgba(0,0,0,0.12) 7%, transparent 13%),
         linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 48%, rgba(0,0,0,0.18) 100%);
       pointer-events: none;
     }
@@ -449,51 +437,35 @@
       background: linear-gradient(90deg, #f59e0b, #fde08d);
       border-radius: 0 2px 2px 0;
     }
-
     .shelf-badge {
       position: absolute;
-      left: 6px;
-      bottom: 8px;
+      left: 6px; bottom: 8px;
       padding: 2px 6px;
       border-radius: 6px;
       background: rgba(15, 11, 8, 0.72);
       backdrop-filter: blur(6px);
-      font-size: 9.5px;
-      font-weight: 600;
+      font-size: 9.5px; font-weight: 600;
       color: #f8ead6;
       z-index: 3;
     }
-
     .shelf-del {
       position: absolute;
-      top: 5px;
-      right: 5px;
-      width: 24px;
-      height: 24px;
+      top: 5px; right: 5px;
+      width: 24px; height: 24px;
       border-radius: 50%;
       border: 1px solid rgba(255,255,255,0.20);
       background: rgba(18, 12, 10, 0.72);
       color: rgba(255, 240, 225, 0.85);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 4;
-      opacity: 0.85;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 4; opacity: 0.85;
       transition: background 0.16s, transform 0.16s;
     }
     .shelf-del:hover { background: rgba(200, 45, 45, 0.88); color: #fff; transform: scale(1.08); }
     .shelf-del svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2.2; }
 
-    .shelf-meta {
-      width: 100%;
-      margin-top: 8px;
-      text-align: center;
-      padding: 0 2px;
-    }
+    .shelf-meta { width: 100%; margin-top: 8px; text-align: center; padding: 0 2px; }
     .shelf-title {
-      font-size: 11.5px;
-      font-weight: 600;
+      font-size: 11.5px; font-weight: 600;
       color: #fff6ea;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
       display: -webkit-box;
@@ -503,7 +475,6 @@
       line-height: 1.25;
     }
 
-    /* Empty shelf state */
     .empty-shelf {
       margin: 36px auto 0;
       max-width: 340px;
@@ -519,27 +490,11 @@
     .empty-shelf svg {
       width: 44px; height: 44px;
       stroke: #f5c372; fill: none; stroke-width: 1.4;
-      margin-bottom: 12px;
-      opacity: 0.9;
+      margin-bottom: 12px; opacity: 0.9;
     }
-    .empty-shelf h2 {
-      font-family: Georgia, serif;
-      font-size: 18px;
-      color: #fff5e6;
-      margin-bottom: 8px;
-    }
-    .empty-shelf p {
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: rgba(255, 240, 220, 0.72);
-      margin-bottom: 18px;
-    }
-    .empty-actions {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
+    .empty-shelf h2 { font-family: Georgia, serif; font-size: 18px; color: #fff5e6; margin-bottom: 8px; }
+    .empty-shelf p { font-size: 12.5px; line-height: 1.5; color: rgba(255, 240, 220, 0.72); margin-bottom: 18px; }
+    .empty-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 
     @media (min-width: 640px) {
       .shelf-books { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 24px; }
@@ -551,9 +506,34 @@
     /* =========================================================
        VIEW 2: INTERACTIVE 3D BOOK READER
     ========================================================= */
-    .reader-toolbar {
+    .reader-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
       margin-bottom: 10px;
+      flex-shrink: 0;
     }
+
+    .cache-pill {
+      position: fixed;
+      top: calc(max(12px, env(safe-area-inset-top)) + 52px);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(18, 14, 11, 0.68);
+      border: 1px solid rgba(255, 245, 232, 0.14);
+      backdrop-filter: blur(12px);
+      font-size: 10.5px;
+      color: rgba(253, 232, 196, 0.88);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .cache-pill.visible { opacity: 1; }
 
     .book-stage {
       width: 100%;
@@ -585,9 +565,7 @@
       touch-action: none;
     }
     .closed-book-wrap.dragging { cursor: grabbing; }
-    .closed-book-wrap.hidden {
-      opacity: 0; pointer-events: none; transform: scale(0.88);
-    }
+    .closed-book-wrap.hidden { opacity: 0; pointer-events: none; transform: scale(0.88); }
 
     .closed-book {
       position: relative;
@@ -601,21 +579,15 @@
     .closed-book.no-transition { transition: none; }
 
     .book-face {
-      position: absolute;
-      top: 0; left: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
+      position: absolute; top: 0; left: 0;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
     }
     .book-face-front {
-      width: var(--book-w);
-      height: var(--book-h);
+      width: var(--book-w); height: var(--book-h);
       transform: translateZ(calc(var(--book-d) / 2));
       border-radius: 2px 5px 5px 2px;
-      overflow: hidden;
-      background: #fff;
-      box-shadow:
-        inset 10px 0 18px rgba(0,0,0,0.22),
-        0 0 0 1px rgba(0,0,0,0.35);
+      overflow: hidden; background: #fff;
+      box-shadow: inset 10px 0 18px rgba(0,0,0,0.22), 0 0 0 1px rgba(0,0,0,0.35);
     }
     .book-face-front::after {
       content: ''; position: absolute; inset: 0;
@@ -625,15 +597,11 @@
       pointer-events: none;
     }
     .book-face-back {
-      width: var(--book-w);
-      height: var(--book-h);
+      width: var(--book-w); height: var(--book-h);
       transform: rotateY(180deg) translateZ(calc(var(--book-d) / 2));
       border-radius: 5px 2px 2px 5px;
-      overflow: hidden;
-      background: #fff;
-      box-shadow:
-        inset -10px 0 18px rgba(0,0,0,0.22),
-        0 0 0 1px rgba(0,0,0,0.35);
+      overflow: hidden; background: #fff;
+      box-shadow: inset -10px 0 18px rgba(0,0,0,0.22), 0 0 0 1px rgba(0,0,0,0.35);
     }
     .book-face-back::after {
       content: ''; position: absolute; inset: 0;
@@ -645,12 +613,10 @@
     .book-face-front img, .book-face-back img {
       width: 100%; height: 100%;
       object-fit: cover; display: block;
-      pointer-events: none;
-      -webkit-user-drag: none;
+      pointer-events: none; -webkit-user-drag: none;
     }
     .book-face-spine {
-      width: var(--book-d);
-      height: var(--book-h);
+      width: var(--book-d); height: var(--book-h);
       transform: translateX(calc(var(--book-d) / -2)) rotateY(-90deg);
       background: linear-gradient(to right,
         var(--spine-dark) 0%, var(--spine-light) 18%,
@@ -660,11 +626,8 @@
       display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
     .spine-title {
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      writing-mode: vertical-rl; text-orientation: mixed;
+      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
       color: var(--spine-text);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       max-height: 82%; pointer-events: none;
@@ -697,23 +660,16 @@
       box-shadow: inset 14px 0 18px rgba(0,0,0,0.28);
     }
 
-    /* ===== OPEN BOOK + ZOOM/PAN VIEWPORT ===== */
+    /* ===== OPEN BOOK + HD VECTOR ZOOM + FLICK PAN ===== */
     .zoom-viewport {
       position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
       z-index: 2;
-      transition: opacity 0.38s ease, transform 0.38s ease;
+      transition: opacity 0.35s ease, transform 0.35s ease;
       touch-action: none;
     }
-    .zoom-viewport.hidden {
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(0.95);
-    }
+    .zoom-viewport.hidden { opacity: 0; pointer-events: none; transform: scale(0.95); }
 
     .zoom-layer {
       position: relative;
@@ -721,39 +677,28 @@
       will-change: transform;
     }
 
-    .book-wrap {
-      position: relative;
-      z-index: 2;
-    }
-    /* Pinggiran tumpukan halaman (desktop 2-halaman) */
-    .book-wrap::before,
-    .book-wrap::after {
-      content: ''; position: absolute;
-      top: 6px; bottom: 6px;
+    .book-wrap { position: relative; z-index: 2; }
+    .book-wrap::before, .book-wrap::after {
+      content: ''; position: absolute; top: 6px; bottom: 6px;
       z-index: 1; pointer-events: none;
       transition: width 0.3s ease, left 0.3s ease, right 0.3s ease;
     }
     .book-wrap::before {
-      width: var(--open-left-thick);
-      left: calc(var(--open-left-thick) * -1);
+      width: var(--open-left-thick); left: calc(var(--open-left-thick) * -1);
       border-radius: 3px 0 0 3px;
       background: repeating-linear-gradient(to right, rgba(0,0,0,0.14) 0px, rgba(0,0,0,0.14) 1px, transparent 1px, transparent 3px),
         linear-gradient(to right, var(--edge-dark), var(--edge-light), var(--edge-base));
       box-shadow: inset 2px 0 5px rgba(0,0,0,0.18), -3px 3px 10px rgba(0,0,0,0.42);
     }
     .book-wrap::after {
-      width: var(--open-right-thick);
-      right: calc(var(--open-right-thick) * -1);
+      width: var(--open-right-thick); right: calc(var(--open-right-thick) * -1);
       border-radius: 0 3px 3px 0;
       background: repeating-linear-gradient(to left, rgba(0,0,0,0.14) 0px, rgba(0,0,0,0.14) 1px, transparent 1px, transparent 3px),
         linear-gradient(to left, var(--edge-dark), var(--edge-light), var(--edge-base));
       box-shadow: inset -2px 0 5px rgba(0,0,0,0.18), 3px 3px 10px rgba(0,0,0,0.42);
     }
-    /* Mode 1 halaman mobile: pinggiran kanan saja lebih tipis agar layar maksimal */
     .book-wrap.single-mode::before { display: none; }
-    .book-wrap.single-mode::after {
-      width: 5px; right: -5px;
-    }
+    .book-wrap.single-mode::after { width: 5px; right: -5px; }
 
     #book {
       width: 100%; height: 100%;
@@ -761,7 +706,58 @@
       box-shadow: 0 22px 55px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.06);
     }
 
-    /* Overlay pan/flick aktif HANYA saat zoom > 1 agar StPageFlip tidak ikut tergeser */
+    /* DOM pages untuk StPageFlip HTML mode (progressive & cached!) */
+    .pf-page {
+      width: 100%;
+      height: 100%;
+      background: #faf6ec;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pf-page img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .pf-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: rgba(60, 48, 36, 0.45);
+      font-size: 13px;
+      font-family: Georgia, serif;
+      pointer-events: none;
+    }
+    .pf-page.loaded .pf-placeholder { display: none; }
+
+    /* HD Vector Canvas saat di-zoom (> 100%): teks 100% tajam tanpa blur! */
+    #hdZoomCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 8;
+      pointer-events: none;
+      border-radius: 4px;
+      opacity: 0;
+      transition: opacity 0.14s ease;
+    }
+    #hdZoomCanvas.visible {
+      opacity: 1;
+    }
+
+    /* Overlay pan/flick aktif HANYA saat zoom > 1 */
     .pan-overlay {
       position: absolute;
       inset: 0;
@@ -770,75 +766,42 @@
       cursor: grab;
       touch-action: none;
     }
-    .pan-overlay.active {
-      pointer-events: auto;
-    }
-    .pan-overlay.panning {
-      cursor: grabbing;
-    }
+    .pan-overlay.active { pointer-events: auto; }
+    .pan-overlay.panning { cursor: grabbing; }
 
     /* ===== BOTTOM CONTROLS CAPSULE ===== */
     .controls-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 10px;
-      flex-shrink: 0;
-      z-index: 25;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; margin-top: 10px; flex-shrink: 0; z-index: 25; flex-wrap: wrap;
     }
     .page-jump {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      font-size: 12.5px;
-      font-variant-numeric: tabular-nums;
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; font-size: 12.5px; font-variant-numeric: tabular-nums;
       color: rgba(255, 247, 236, 0.90);
     }
     .page-input {
-      width: 38px;
-      padding: 3px 2px;
-      border: none;
+      width: 38px; padding: 3px 2px; border: none;
       border-bottom: 1.5px solid rgba(255, 245, 232, 0.22);
-      border-radius: 4px 4px 0 0;
-      background: transparent;
-      color: #fff8ee;
-      font: inherit;
-      font-weight: 600;
-      text-align: center;
-      outline: none;
-      transition: border-color 0.2s, background 0.2s;
+      border-radius: 4px 4px 0 0; background: transparent;
+      color: #fff8ee; font: inherit; font-weight: 600; text-align: center;
+      outline: none; transition: border-color 0.2s, background 0.2s;
       -moz-appearance: textfield;
     }
-    .page-input:focus {
-      border-bottom-color: #f5b450;
-      background: rgba(245, 180, 80, 0.12);
-    }
+    .page-input:focus { border-bottom-color: #f5b450; background: rgba(245, 180, 80, 0.12); }
     .page-input::-webkit-outer-spin-button,
     .page-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     .page-input:disabled { opacity: 0.4; border-bottom-color: transparent; }
     .page-total { color: rgba(255, 245, 232, 0.55); user-select: none; white-space: nowrap; }
 
     .zoom-badge {
-      min-width: 44px;
-      padding: 5px 8px;
-      font-size: 11.5px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: rgba(255, 245, 232, 0.85);
+      min-width: 44px; padding: 5px 8px; font-size: 11.5px; font-weight: 600;
+      font-variant-numeric: tabular-nums; color: rgba(255, 245, 232, 0.85);
     }
 
     .hint {
-      margin-top: 7px;
-      flex-shrink: 0;
-      font-size: 11px;
-      letter-spacing: 0.02em;
-      text-align: center;
-      pointer-events: none;
-      color: rgba(255, 248, 238, 0.66);
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+      margin-top: 7px; flex-shrink: 0; font-size: 11px; letter-spacing: 0.02em;
+      text-align: center; pointer-events: none;
+      color: rgba(255, 248, 238, 0.66); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
       max-width: calc(100% - 20px);
     }
 
@@ -953,20 +916,24 @@
        VIEW 2: INTERACTIVE 3D BOOK READER
   ========================================================= -->
   <section class="view hidden" id="readerView">
-    <div class="dock reader-toolbar">
-      <button class="btn" id="backToLibBtn" title="Kembali ke Rak Buku">
-        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-        <span>Rak</span>
-      </button>
-      <span class="dock-divider"></span>
-      <button class="btn" id="toggleBookBtn" disabled title="Buka atau tutup buku">
-        <svg id="toggleBookIcon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        <span id="toggleBookLabel">Buka</span>
-      </button>
-      <button class="btn icon-only" id="readerBgBtn" title="Ubah tema latar">
-        <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-      </button>
+    <div class="reader-top">
+      <div class="dock">
+        <button class="btn" id="backToLibBtn" title="Kembali ke Rak Buku">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          <span>Rak</span>
+        </button>
+        <span class="dock-divider"></span>
+        <button class="btn" id="toggleBookBtn" disabled title="Buka atau tutup buku">
+          <svg id="toggleBookIcon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span id="toggleBookLabel">Buka</span>
+        </button>
+        <button class="btn icon-only" id="readerBgBtn" title="Ubah tema latar">
+          <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        </button>
+      </div>
     </div>
+
+    <div class="cache-pill" id="cachePill"></div>
 
     <div class="book-stage" id="bookStage">
       <!-- 3D CLOSED BOOK -->
@@ -981,11 +948,12 @@
         </div>
       </div>
 
-      <!-- OPEN BOOK WITH ZOOM & FLICK PAN -->
+      <!-- OPEN BOOK WITH HD VECTOR ZOOM & FLICK PAN -->
       <div class="zoom-viewport hidden" id="zoomViewport">
         <div class="zoom-layer" id="zoomLayer">
           <div class="book-wrap" id="bookWrap">
             <div id="book"></div>
+            <canvas id="hdZoomCanvas"></canvas>
           </div>
         </div>
         <div class="pan-overlay" id="panOverlay"></div>
@@ -993,7 +961,6 @@
     </div>
 
     <div class="controls-row">
-      <!-- Page Navigation Capsule -->
       <div class="dock">
         <button class="btn icon-only" id="prevBtn" disabled aria-label="Halaman sebelumnya">
           <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
@@ -1007,7 +974,6 @@
         </button>
       </div>
 
-      <!-- Zoom Capsule (aktif saat buku terbuka) -->
       <div class="dock" id="zoomControls">
         <button class="btn icon-only" id="zoomOutBtn" title="Perkecil" aria-label="Perkecil">
           <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -1019,7 +985,7 @@
       </div>
     </div>
 
-    <div class="hint" id="hint">Drag untuk free-look 3D · Ketuk buku untuk membuka</div>
+    <div class="hint" id="hint">Seret untuk putar 3D · Ketuk buku untuk membuka</div>
   </section>
 
   <div class="loading" id="loading">
@@ -1038,6 +1004,7 @@
     const libCount       = $('libCount');
     const loading        = $('loading');
     const loadingText    = $('loadingText');
+    const cachePill      = $('cachePill');
     const closedBookWrap = $('closedBookWrap');
     const closedBook     = $('closedBook');
     const frontCoverImg  = $('frontCoverImg');
@@ -1048,6 +1015,7 @@
     const panOverlay     = $('panOverlay');
     const bookWrap       = $('bookWrap');
     const bookEl         = $('book');
+    const hdZoomCanvas   = $('hdZoomCanvas');
     const pageInput      = $('pageInput');
     const pageTotal      = $('pageTotal');
     const prevBtn        = $('prevBtn');
@@ -1064,79 +1032,139 @@
     const fileInput      = $('fileInput');
 
     /* =========================================================
-       INDEXEDDB OFFLINE LIBRARY STORAGE
+       INDEXEDDB v2: BOOKS + PERSISTENT PAGE IMAGE CACHE
+       (Halaman yang sudah dirender disimpan permanen di HP!)
     ========================================================= */
-    const DB_NAME = 'BookishLibraryDB';
-    const STORE_NAME = 'books';
+    const DB_NAME     = 'BookishLibraryDB';
+    const DB_VERSION  = 2;
+    const STORE_BOOKS = 'books';
+    const STORE_PAGES = 'pageCache';
 
+    let dbPromise = null;
     function openDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 1);
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
         req.onupgradeneeded = (e) => {
           const db = e.target.result;
-          if (!db.objectStoreNames.contains(STORE_NAME)) {
-            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          if (!db.objectStoreNames.contains(STORE_BOOKS)) {
+            db.createObjectStore(STORE_BOOKS, { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains(STORE_PAGES)) {
+            const pStore = db.createObjectStore(STORE_PAGES, { keyPath: 'key' });
+            pStore.createIndex('by_book', 'bookId', { unique: false });
           }
         };
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
       });
+      return dbPromise;
     }
 
-    async function dbGetAll() {
+    async function dbGetAllBooks() {
       const db = await openDB();
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const req = tx.objectStore(STORE_NAME).getAll();
+        const tx = db.transaction(STORE_BOOKS, 'readonly');
+        const req = tx.objectStore(STORE_BOOKS).getAll();
         req.onsuccess = () => resolve((req.result || []).sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0)));
         req.onerror = () => reject(req.error);
       });
     }
 
-    async function dbPut(book) {
+    async function dbPutBook(book) {
       const db = await openDB();
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).put(book);
+        const tx = db.transaction(STORE_BOOKS, 'readwrite');
+        tx.objectStore(STORE_BOOKS).put(book);
         tx.oncomplete = () => resolve();
         tx.onerror = () => reject(tx.error);
       });
     }
 
-    async function dbDelete(id) {
+    async function dbGetBook(id) {
       const db = await openDB();
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).delete(id);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-
-    async function dbGet(id) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const req = tx.objectStore(STORE_NAME).get(id);
+        const tx = db.transaction(STORE_BOOKS, 'readonly');
+        const req = tx.objectStore(STORE_BOOKS).get(id);
         req.onsuccess = () => resolve(req.result || null);
         req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbDeleteBookAndCache(bookId) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction([STORE_BOOKS, STORE_PAGES], 'readwrite');
+        tx.objectStore(STORE_BOOKS).delete(bookId);
+        const idx = tx.objectStore(STORE_PAGES).index('by_book');
+        const cursorReq = idx.openKeyCursor(IDBKeyRange.only(bookId));
+        cursorReq.onsuccess = (e) => {
+          const cursor = e.target.result;
+          if (cursor) {
+            tx.objectStore(STORE_PAGES).delete(cursor.primaryKey);
+            cursor.continue();
+          }
+        };
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function dbGetCachedPagesMap(bookId) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_PAGES, 'readonly');
+        const idx = tx.objectStore(STORE_PAGES).index('by_book');
+        const req = idx.getAll(IDBKeyRange.only(bookId));
+        req.onsuccess = () => {
+          const map = new Map();
+          for (const item of (req.result || [])) {
+            map.set(item.pageNum, item.blob);
+          }
+          resolve(map);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbPutCachedPage(bookId, pageNum, blob) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_PAGES, 'readwrite');
+        tx.objectStore(STORE_PAGES).put({
+          key: `${bookId}_${pageNum}`,
+          bookId,
+          pageNum,
+          blob
+        });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
       });
     }
 
     /* =========================================================
        APP STATE
     ========================================================= */
-    let activeView        = 'library'; // 'library' | 'reader'
+    let activeView        = 'library';
     let currentBookId     = null;
-    let currentFlipPages  = [];
-    let pageFlip          = null;
+    let currentPdfDoc     = null;
+    let currentBookW      = 1000;
+    let currentBookH      = 1400;
     let currentAR         = 0;
     let totalPDFPages     = 0;
     let flipPageCount     = 0;
+    let flipPageMap       = [];   // mapping flipIndex -> pdfPageNum (1..N) atau 0 untuk blank endpaper
+    let pageUrlMap        = new Map(); // pdfPageNum -> objectURL / dataURL
+    let blobUrlsToRevoke  = [];
+    let renderSessionId   = 0;
+    let renderingPages    = new Set();
+    let endpaperUrl       = '';
+
+    let pageFlip          = null;
     let bookThickness     = 16;
     let bookTitle         = '';
     let lastReadPageIndex = 1;
-    let lastSingleMode    = null;
+    let isSingleModeNow   = true;
 
     let bookClosed        = true;
     let isTransitioning   = false;
@@ -1149,7 +1177,7 @@
     let dragStart3D = { x: 0, y: 0, rotY: 0, rotX: 0 };
     let totalDrag3D = 0;
 
-    /* Zoom & Pan/Flick state (saat buku terbuka) */
+    /* Zoom, Pan/Flick & HD Vector Re-render state */
     let zoomScale = 1;
     let panX = 0, panY = 0;
     let panVelX = 0, panVelY = 0;
@@ -1159,6 +1187,8 @@
     let pinchStartDist = 0;
     let pinchStartScale = 1;
     let lastTapTime = 0;
+    let hdZoomTimer = null;
+    let hdRenderSeq = 0;
 
     /* =========================================================
        BACKGROUND SWITCHER
@@ -1171,17 +1201,13 @@
       document.body.style.backgroundImage = '';
       bgGrid.querySelectorAll('.bg-swatch').forEach(el => el.classList.remove('active'));
     }
-
     function applyPresetBg(cls, save = true) {
       clearBgClasses();
       document.body.classList.add(cls);
       const activeBtn = bgGrid.querySelector(`[data-bg="${cls}"]`);
       if (activeBtn) activeBtn.classList.add('active');
-      if (save) {
-        try { localStorage.setItem('bookish_bg', JSON.stringify({ type: 'preset', value: cls })); } catch (e) {}
-      }
+      if (save) try { localStorage.setItem('bookish_bg', JSON.stringify({ type: 'preset', value: cls })); } catch (e) {}
     }
-
     function applyColorBg(hex, save = true) {
       clearBgClasses();
       document.body.classList.add('bg-custom');
@@ -1189,11 +1215,8 @@
       document.body.style.backgroundImage =
         'radial-gradient(ellipse at 50% 25%, rgba(255,255,255,0.14) 0%, transparent 60%),' +
         'radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(0,0,0,0.45) 100%)';
-      if (save) {
-        try { localStorage.setItem('bookish_bg', JSON.stringify({ type: 'color', value: hex })); } catch (e) {}
-      }
+      if (save) try { localStorage.setItem('bookish_bg', JSON.stringify({ type: 'color', value: hex })); } catch (e) {}
     }
-
     function applyImageBg(dataUrl) {
       clearBgClasses();
       document.body.classList.add('bg-custom');
@@ -1203,26 +1226,17 @@
     (function restoreBg() {
       try {
         const saved = JSON.parse(localStorage.getItem('bookish_bg') || 'null');
-        if (saved && saved.type === 'preset' && BG_PRESETS.includes(saved.value)) {
-          applyPresetBg(saved.value, false);
-        } else if (saved && saved.type === 'color' && saved.value) {
-          bgColorPicker.value = saved.value;
-          applyColorBg(saved.value, false);
-        }
+        if (saved && saved.type === 'preset' && BG_PRESETS.includes(saved.value)) applyPresetBg(saved.value, false);
+        else if (saved && saved.type === 'color' && saved.value) { bgColorPicker.value = saved.value; applyColorBg(saved.value, false); }
       } catch (e) {}
     })();
 
-    function toggleBgPanel(e) {
-      e.stopPropagation();
-      bgPanel.classList.toggle('open');
-    }
+    function toggleBgPanel(e) { e.stopPropagation(); bgPanel.classList.toggle('open'); }
     $('libBgBtn').addEventListener('click', toggleBgPanel);
     $('readerBgBtn').addEventListener('click', toggleBgPanel);
-
     bgGrid.addEventListener('click', (e) => {
       const btn = e.target.closest('.bg-swatch');
-      if (!btn) return;
-      applyPresetBg(btn.dataset.bg);
+      if (btn) applyPresetBg(btn.dataset.bg);
     });
     bgColorPicker.addEventListener('input', (e) => applyColorBg(e.target.value));
     bgImgBtn.addEventListener('click', () => bgImageInput.click());
@@ -1230,10 +1244,7 @@
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        applyImageBg(reader.result);
-        bgPanel.classList.remove('open');
-      };
+      reader.onload = () => { applyImageBg(reader.result); bgPanel.classList.remove('open'); };
       reader.readAsDataURL(file);
       e.target.value = '';
     });
@@ -1244,13 +1255,30 @@
     });
 
     /* =========================================================
-       VIEW SWITCHING (RAK BUKU ↔ READER)
+       CLEANUP & VIEW SWITCHING
     ========================================================= */
+    function cleanupActiveBookResources() {
+      renderSessionId++; // hentikan background caching buku sebelumnya
+      cachePill.classList.remove('visible');
+      hideHDZoomCanvas();
+      renderingPages.clear();
+      for (const url of blobUrlsToRevoke) {
+        try { URL.revokeObjectURL(url); } catch (e) {}
+      }
+      blobUrlsToRevoke = [];
+      pageUrlMap.clear();
+      if (currentPdfDoc) {
+        try { currentPdfDoc.destroy(); } catch (e) {}
+        currentPdfDoc = null;
+      }
+    }
+
     function showView(name) {
       activeView = name;
       bgPanel.classList.remove('open');
       if (name === 'library') {
         resetZoom(false);
+        cleanupActiveBookResources();
         readerView.classList.add('hidden');
         libraryView.classList.remove('hidden');
         renderBookshelf();
@@ -1266,7 +1294,7 @@
     });
 
     /* =========================================================
-       WARNA MAYORITAS COVER (UNTUK RAK & PINGGIRAN 3D)
+       WARNA MAYORITAS COVER
     ========================================================= */
     function extractDominantRGBFromCanvas(canvas) {
       const w = 48, h = 64;
@@ -1285,9 +1313,7 @@
         entry.r += pr; entry.g += pg; entry.b += pb; entry.count++;
       }
       let best = { r: 243, g: 234, b: 211, count: 1 };
-      for (const entry of buckets.values()) {
-        if (entry.count > best.count) best = entry;
-      }
+      for (const entry of buckets.values()) if (entry.count > best.count) best = entry;
       return {
         r: Math.round(best.r / best.count),
         g: Math.round(best.g / best.count),
@@ -1318,7 +1344,7 @@
       rootStyle.setProperty('--edge-bottom-dark',  rgb(edgeDarkR * 0.85,  edgeDarkG * 0.85,  edgeDarkB * 0.85));
     }
 
-    function applySpinePaletteFromCover(imgDataUrl) {
+    function applySpinePaletteFromCover(imgUrl) {
       const img = new Image();
       img.onload = () => {
         const c = document.createElement('canvas');
@@ -1326,7 +1352,7 @@
         c.getContext('2d').drawImage(img, 0, 0, 48, 64);
         applyPaletteRGB(extractDominantRGBFromCanvas(c));
       };
-      img.src = imgDataUrl;
+      img.src = imgUrl;
     }
 
     /* =========================================================
@@ -1338,8 +1364,12 @@
       return 3;
     }
 
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+    }
+
     async function renderBookshelf() {
-      const books = await dbGetAll();
+      const books = await dbGetAllBooks();
       libCount.textContent = books.length > 0
         ? `${books.length} buku tersimpan offline`
         : 'Rak Buku Offline';
@@ -1351,7 +1381,7 @@
           <div class="empty-shelf">
             <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             <h2>Rak Buku Masih Kosong</h2>
-            <p>Tambahkan file PDF dari File Manager HP kamu. Semua buku tersimpan rapi di sini dan bisa dibaca 100% offline.</p>
+            <p>Tambahkan file PDF dari File Manager HP kamu. Semua buku & halaman tersimpan di perangkat agar buka berikutnya langsung instan.</p>
             <div class="empty-actions">
               <button class="btn primary" id="emptyAddBtn">Tambah PDF</button>
               <button class="btn" id="emptyDemoBtn">Coba Buku Contoh</button>
@@ -1396,8 +1426,8 @@
 
           card.querySelector('.shelf-del').addEventListener('click', async (e) => {
             e.stopPropagation();
-            if (confirm(`Hapus "${book.title}" dari rak buku?`)) {
-              await dbDelete(book.id);
+            if (confirm(`Hapus "${book.title}" beserta cache halamannya?`)) {
+              await dbDeleteBookAndCache(book.id);
               renderBookshelf();
             }
           });
@@ -1408,18 +1438,12 @@
 
         const plank = document.createElement('div');
         plank.className = 'shelf-plank';
-
         row.appendChild(grid);
         row.appendChild(plank);
         shelfContainer.appendChild(row);
       }
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
-    }
-
-    /* Import 1 atau banyak PDF ke rak buku (cepat: hanya render sampul) */
     async function importPDFsToLibrary(fileList) {
       if (!fileList || fileList.length === 0) return;
       loading.classList.add('active');
@@ -1452,8 +1476,9 @@
           const dom = extractDominantRGBFromCanvas(tc);
           const spineColor = `rgb(${Math.round(dom.r * 0.72)}, ${Math.round(dom.g * 0.72)}, ${Math.round(dom.b * 0.72)})`;
           const coverThumb = tc.toDataURL('image/jpeg', 0.84);
+          try { pdf.destroy(); } catch (e) {}
 
-          const bookRecord = {
+          await dbPutBook({
             id: 'pdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
             title: file.name.replace(/\.pdf$/i, ''),
             pdfData: buf,
@@ -1464,8 +1489,7 @@
             spineColor,
             lastPage: 1,
             addedAt: Date.now()
-          };
-          await dbPut(bookRecord);
+          });
         }
         await renderBookshelf();
       } catch (err) {
@@ -1479,32 +1503,257 @@
     async function saveCurrentReadingProgress() {
       if (!currentBookId || totalPDFPages === 0) return;
       try {
-        const record = await dbGet(currentBookId);
+        const record = await dbGetBook(currentBookId);
         if (!record) return;
-        const pageNum = bookClosed
-          ? Math.min(totalPDFPages, lastReadPageIndex + 1)
-          : Math.min(totalPDFPages, (pageFlip ? pageFlip.getCurrentPageIndex() : lastReadPageIndex) + 1);
-        record.lastPage = Math.max(1, pageNum);
-        await dbPut(record);
+        const idx = bookClosed ? lastReadPageIndex : (pageFlip ? pageFlip.getCurrentPageIndex() : lastReadPageIndex);
+        const mapped = flipPageMap[idx] || Math.min(totalPDFPages, idx + 1);
+        record.lastPage = Math.max(1, Math.min(totalPDFPages, mapped));
+        await dbPutBook(record);
       } catch (e) {}
     }
 
     async function openBookFromLibrary(bookId) {
-      const record = await dbGet(bookId);
+      const record = await dbGetBook(bookId);
       if (!record) return;
+      cleanupActiveBookResources();
       currentBookId = record.id;
+      showView('reader');
 
       if (record.isSample) {
-        showView('reader');
         loadOfflineSampleBook(record.lastPage || 1);
       } else {
-        showView('reader');
-        await loadPDF({ data: record.pdfData.slice(0) }, record.title, record.lastPage || 1);
+        await openPDFWithPersistentCache(record);
       }
     }
 
     /* =========================================================
-       KALKULASI TEBAL & UKURAN RESPONSIVE (MOBILE 1 HAL / DESKTOP 2 HAL)
+       RENDER 1 HALAMAN PDF → BLOB + SIMPAN KE INDEXEDDB CACHE
+    ========================================================= */
+    function canvasToJpegBlob(canvas, quality = 0.88) {
+      return new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+    }
+
+    async function renderPdfPageToCanvas(pdfDoc, pageNum, targetW, targetH) {
+      const page = await pdfDoc.getPage(pageNum);
+      const vp1 = page.getViewport({ scale: 1 });
+      const isLandscape = vp1.width > vp1.height;
+      const rotation = isLandscape ? 90 : 0;
+      const rotW = isLandscape ? vp1.height : vp1.width;
+      const rotH = isLandscape ? vp1.width  : vp1.height;
+
+      const scale = Math.min(targetW / rotW, targetH / rotH);
+      const viewport = page.getViewport({ scale, rotation });
+
+      const temp = document.createElement('canvas');
+      temp.width = Math.max(1, Math.round(viewport.width));
+      temp.height = Math.max(1, Math.round(viewport.height));
+      const tctx = temp.getContext('2d');
+      tctx.fillStyle = '#fff';
+      tctx.fillRect(0, 0, temp.width, temp.height);
+      await page.render({ canvasContext: tctx, viewport }).promise;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, targetW, targetH);
+      ctx.drawImage(temp, (targetW - temp.width) / 2, (targetH - temp.height) / 2);
+      return canvas;
+    }
+
+    async function ensurePageRendered(pageNum, sessionId) {
+      if (sessionId !== renderSessionId) return null;
+      if (pageNum < 1 || pageNum > totalPDFPages) return null;
+      if (pageUrlMap.has(pageNum)) return pageUrlMap.get(pageNum);
+      if (renderingPages.has(pageNum) || !currentPdfDoc) return null;
+
+      renderingPages.add(pageNum);
+      try {
+        const canvas = await renderPdfPageToCanvas(currentPdfDoc, pageNum, currentBookW, currentBookH);
+        if (sessionId !== renderSessionId) return null;
+
+        const blob = await canvasToJpegBlob(canvas, 0.88);
+        if (sessionId !== renderSessionId) return null;
+
+        // Simpan permanen ke IndexedDB agar buka berikutnya 100% instan!
+        await dbPutCachedPage(currentBookId, pageNum, blob);
+
+        const url = URL.createObjectURL(blob);
+        blobUrlsToRevoke.push(url);
+        pageUrlMap.set(pageNum, url);
+
+        // Update DOM page jika sudah terpasang
+        updateDomImageForPdfPage(pageNum, url);
+        return url;
+      } catch (e) {
+        console.warn('Gagal render halaman', pageNum, e);
+        return null;
+      } finally {
+        renderingPages.delete(pageNum);
+      }
+    }
+
+    function updateDomImageForPdfPage(pageNum, url) {
+      const els = bookEl.querySelectorAll(`.pf-page[data-pdf-page="${pageNum}"]`);
+      els.forEach((el) => {
+        const img = el.querySelector('img');
+        if (img && img.src !== url) {
+          img.src = url;
+        }
+        el.classList.add('loaded');
+      });
+      if (pageNum === 1) frontCoverImg.src = url;
+      if (pageNum === totalPDFPages) backCoverImg.src = url;
+    }
+
+    /* Prioritaskan render halaman di sekitar posisi baca saat ini */
+    async function prioritizePagesNear(centerPdfPage, sessionId) {
+      if (!currentPdfDoc || sessionId !== renderSessionId) return;
+      const targets = [
+        centerPdfPage,
+        centerPdfPage + 1,
+        centerPdfPage - 1,
+        centerPdfPage + 2,
+        centerPdfPage - 2
+      ];
+      for (const p of targets) {
+        if (sessionId !== renderSessionId) return;
+        if (p >= 1 && p <= totalPDFPages && !pageUrlMap.has(p)) {
+          await ensurePageRendered(p, sessionId);
+        }
+      }
+    }
+
+    /* Background caching untuk sisa halaman yang belum tersimpan di device */
+    async function runBackgroundCache(sessionId) {
+      if (!currentPdfDoc || sessionId !== renderSessionId) return;
+
+      const missingCount = () => totalPDFPages - pageUrlMap.size;
+      if (missingCount() <= 0) {
+        cachePill.classList.remove('visible');
+        return;
+      }
+
+      cachePill.classList.add('visible');
+
+      while (sessionId === renderSessionId && pageUrlMap.size < totalPDFPages) {
+        // Pilih halaman terdekat dari posisi baca saat ini yang belum di-cache
+        const curIdx = pageFlip ? pageFlip.getCurrentPageIndex() : lastReadPageIndex;
+        const centerPage = flipPageMap[curIdx] || 1;
+        let nextPage = -1;
+        let bestDist = Infinity;
+
+        for (let p = 1; p <= totalPDFPages; p++) {
+          if (!pageUrlMap.has(p) && !renderingPages.has(p)) {
+            const d = Math.abs(p - centerPage);
+            if (d < bestDist) { bestDist = d; nextPage = p; }
+          }
+        }
+        if (nextPage === -1) break;
+
+        cachePill.textContent = `Menyimpan halaman ke perangkat (${pageUrlMap.size}/${totalPDFPages})`;
+        await ensurePageRendered(nextPage, sessionId);
+        // Beri jeda singkat agar UI tetap 60fps
+        await new Promise(r => setTimeout(r, 20));
+      }
+
+      if (sessionId === renderSessionId) {
+        cachePill.textContent = `Semua ${totalPDFPages} halaman tersimpan offline ✓`;
+        setTimeout(() => {
+          if (sessionId === renderSessionId) cachePill.classList.remove('visible');
+        }, 1800);
+      }
+    }
+
+    /* =========================================================
+       BUKA PDF DENGAN INSTANT CACHE + PROGRESSIVE LOAD
+    ========================================================= */
+    async function openPDFWithPersistentCache(record) {
+      const sessionId = ++renderSessionId;
+      loading.classList.add('active');
+      loadingText.textContent = 'Membuka buku...';
+
+      try {
+        currentPdfDoc = await pdfjsLib.getDocument({ data: record.pdfData.slice(0) }).promise;
+        if (sessionId !== renderSessionId) return;
+
+        totalPDFPages = currentPdfDoc.numPages;
+        bookTitle = record.title || `${totalPDFPages} Halaman`;
+        spineTitle.textContent = bookTitle;
+
+        const firstPage = await currentPdfDoc.getPage(1);
+        const vp1 = firstPage.getViewport({ scale: 1 });
+        const firstLand = vp1.width > vp1.height;
+        const bookAR = firstLand ? vp1.height / vp1.width : vp1.width / vp1.height;
+        currentAR = bookAR;
+
+        currentBookW = window.innerWidth < 768 ? 960 : 1080;
+        currentBookH = Math.round(currentBookW / bookAR);
+        endpaperUrl = createEndpaperImage(currentBookW, currentBookH);
+
+        // 1. Ambil SEMUA halaman yang sudah pernah di-cache di device user (instan!)
+        const cachedMap = await dbGetCachedPagesMap(record.id);
+        if (sessionId !== renderSessionId) return;
+
+        for (const [pNum, blob] of cachedMap.entries()) {
+          const url = URL.createObjectURL(blob);
+          blobUrlsToRevoke.push(url);
+          pageUrlMap.set(pNum, url);
+        }
+
+        // 2. Render HANYA halaman prioritas (cover depan, belakang, & halaman terakhir dibaca) jika belum di-cache
+        const savedPage = Math.max(1, Math.min(totalPDFPages, record.lastPage || 1));
+        const prioritySet = new Set([
+          1,
+          totalPDFPages,
+          savedPage,
+          Math.min(totalPDFPages, savedPage + 1),
+          Math.max(1, savedPage - 1)
+        ]);
+        const needInitial = [...prioritySet].filter(p => !pageUrlMap.has(p));
+
+        for (let i = 0; i < needInitial.length; i++) {
+          if (sessionId !== renderSessionId) return;
+          loadingText.textContent = `Menyiapkan tampilan awal (${i + 1}/${needInitial.length})...`;
+          await ensurePageRendered(needInitial[i], sessionId);
+        }
+
+        const frontUrl = pageUrlMap.get(1) || record.coverThumb;
+        const backUrl  = pageUrlMap.get(totalPDFPages) || frontUrl;
+        frontCoverImg.src = frontUrl;
+        backCoverImg.src  = backUrl;
+        applySpinePaletteFromCover(frontUrl);
+
+        // 3. Susun pemetaan halaman untuk StPageFlip
+        flipPageMap = [1];
+        if (totalPDFPages > 2) {
+          for (let p = 2; p <= totalPDFPages - 1; p++) flipPageMap.push(p);
+          if ((flipPageMap.length - 1) % 2 === 1) flipPageMap.push(0); // blank endpaper
+        } else {
+          flipPageMap.push(0, 0);
+        }
+        flipPageMap.push(totalPDFPages);
+        flipPageCount = flipPageMap.length;
+
+        const resumeIdx = Math.max(1, Math.min(flipPageCount - 2, savedPage - 1));
+        buildPageFlip(bookAR, resumeIdx, true);
+
+        // 4. Lanjutkan cache sisa halaman diam-diam di background (sekali saja seumur hidup buku ini!)
+        if (pageUrlMap.size < totalPDFPages) {
+          runBackgroundCache(sessionId);
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Gagal membuka PDF: ' + err.message);
+        showView('library');
+      } finally {
+        loading.classList.remove('active');
+      }
+    }
+
+    /* =========================================================
+       UKURAN RESPONSIVE & BUILD StPageFlip (HTML MODE)
     ========================================================= */
     function isSinglePageLayout() {
       return window.innerWidth < 768 || window.innerHeight > window.innerWidth;
@@ -1535,7 +1784,6 @@
       bookThickness = computeBookThickness(totalPDFPages);
       const sheets = Math.max(1, Math.ceil(totalPDFPages / 2));
       const stripe = Math.max(1.8, Math.min(3.6, bookThickness / Math.max(4, Math.min(sheets, 36))));
-
       rootStyle.setProperty('--book-w', w + 'px');
       rootStyle.setProperty('--book-h', h + 'px');
       rootStyle.setProperty('--book-d', bookThickness + 'px');
@@ -1583,94 +1831,9 @@
       grad.addColorStop(1, '#efe7d4');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
-      return c.toDataURL('image/jpeg', 0.88);
+      return c.toDataURL('image/jpeg', 0.85);
     }
 
-    /* =========================================================
-       RENDER PDF → GAMBAR (RESOLUSI TAJAM UNTUK ZOOM)
-    ========================================================= */
-    async function loadPDF(source, name = '', savedPage = 1) {
-      loading.classList.add('active');
-      loadingText.textContent = 'Memuat PDF...';
-
-      try {
-        const pdf   = await pdfjsLib.getDocument(source).promise;
-        const total = pdf.numPages;
-
-        const firstPage = await pdf.getPage(1);
-        const firstVp   = firstPage.getViewport({ scale: 1 });
-        const firstLandscape = firstVp.width > firstVp.height;
-        const bookAR = firstLandscape
-          ? firstVp.height / firstVp.width
-          : firstVp.width  / firstVp.height;
-
-        const BOOK_W = window.innerWidth < 768 ? 1050 : 1150;
-        const BOOK_H = Math.round(BOOK_W / bookAR);
-        const scale  = 2.0;
-
-        const imgs = [];
-        for (let i = 1; i <= total; i++) {
-          loadingText.textContent = `Menyiapkan halaman ${i} / ${total}`;
-          const page     = await pdf.getPage(i);
-          const baseVp   = page.getViewport({ scale });
-          const isLandscape = baseVp.width > baseVp.height;
-          const rotation = isLandscape ? 90 : 0;
-          const viewport = page.getViewport({ scale, rotation });
-
-          const temp = document.createElement('canvas');
-          temp.width = viewport.width;
-          temp.height = viewport.height;
-          const tctx = temp.getContext('2d');
-          tctx.fillStyle = '#fff';
-          tctx.fillRect(0, 0, temp.width, temp.height);
-          await page.render({ canvasContext: tctx, viewport }).promise;
-
-          const canvas = document.createElement('canvas');
-          canvas.width  = BOOK_W;
-          canvas.height = BOOK_H;
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#fff';
-          ctx.fillRect(0, 0, BOOK_W, BOOK_H);
-
-          const fit = Math.min(BOOK_W / viewport.width, BOOK_H / viewport.height);
-          const dw  = viewport.width  * fit;
-          const dh  = viewport.height * fit;
-          ctx.drawImage(temp, (BOOK_W - dw) / 2, (BOOK_H - dh) / 2, dw, dh);
-
-          imgs.push(canvas.toDataURL('image/jpeg', 0.90));
-        }
-
-        currentAR     = bookAR;
-        totalPDFPages = imgs.length;
-        bookTitle     = name || `${totalPDFPages} Halaman`;
-        spineTitle.textContent = bookTitle;
-
-        const frontCover = imgs[0];
-        const backCover  = imgs[imgs.length - 1];
-        frontCoverImg.src = frontCover;
-        backCoverImg.src  = backCover;
-        applySpinePaletteFromCover(frontCover);
-
-        const blank = createEndpaperImage(BOOK_W, BOOK_H);
-        let interior = imgs.length > 2 ? imgs.slice(1, -1) : [blank, blank];
-        if (interior.length % 2 === 1) interior.push(blank);
-        currentFlipPages = [frontCover, ...interior, backCover];
-        flipPageCount = currentFlipPages.length;
-
-        const resumeIdx = Math.max(1, Math.min(flipPageCount - 2, savedPage - 1));
-        buildPageFlip(bookAR, resumeIdx, true);
-      } catch (err) {
-        console.error(err);
-        alert('Gagal membuka PDF: ' + err.message);
-        showView('library');
-      } finally {
-        loading.classList.remove('active');
-      }
-    }
-
-    /* =========================================================
-       BUILD StPageFlip (FIXED SIZE → 100% 1-HALAMAN DI MOBILE!)
-    ========================================================= */
     function buildPageFlip(ar, initialLastReadIdx = 1, startClosed = true) {
       if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
       if (pageFlip) { try { pageFlip.destroy(); } catch (e) {} pageFlip = null; }
@@ -1679,11 +1842,39 @@
 
       applyClosedSize(ar);
       const { single, pageW, pageH, wrapW, wrapH } = computeOpenSize(ar);
-      lastSingleMode = single;
+      isSingleModeNow = single;
 
       bookWrap.style.width = wrapW + 'px';
       bookWrap.style.height = wrapH + 'px';
       bookWrap.classList.toggle('single-mode', single);
+
+      // Buat elemen DOM untuk setiap halaman (bisa di-update dinamis saat cache masuk!)
+      const frag = document.createDocumentFragment();
+      flipPageMap.forEach((pdfPageNum) => {
+        const div = document.createElement('div');
+        div.className = 'pf-page';
+        if (pdfPageNum > 0) {
+          div.dataset.pdfPage = String(pdfPageNum);
+          const url = pageUrlMap.get(pdfPageNum);
+          const img = document.createElement('img');
+          if (url) {
+            img.src = url;
+            div.classList.add('loaded');
+          }
+          div.appendChild(img);
+          const ph = document.createElement('div');
+          ph.className = 'pf-placeholder';
+          ph.textContent = `Halaman ${pdfPageNum}`;
+          div.appendChild(ph);
+        } else {
+          div.classList.add('loaded');
+          const img = document.createElement('img');
+          img.src = endpaperUrl;
+          div.appendChild(img);
+        }
+        frag.appendChild(div);
+      });
+      bookEl.appendChild(frag);
 
       pageFlip = new St.PageFlip(bookEl, {
         width: pageW,
@@ -1694,7 +1885,7 @@
         minHeight: pageH,
         maxHeight: pageH,
         drawShadow: true,
-        flippingTime: 650,
+        flippingTime: 620,
         usePortrait: true,
         startZIndex: 0,
         autoSize: false,
@@ -1704,7 +1895,7 @@
         swipeDistance: 28
       });
 
-      pageFlip.loadFromImages(currentFlipPages);
+      pageFlip.loadFromHTML(bookEl.querySelectorAll('.pf-page'));
       lastReadPageIndex = Math.max(1, Math.min(flipPageCount - 2, initialLastReadIdx));
 
       pageFlip.on('flip', (e) => {
@@ -1712,6 +1903,8 @@
         if (idx >= 1 && idx <= flipPageCount - 2) {
           lastReadPageIndex = idx;
           saveCurrentReadingProgress();
+          const pdfP = flipPageMap[idx];
+          if (pdfP > 0) prioritizePagesNear(pdfP, renderSessionId);
         }
         resetZoom(false);
         updateUI();
@@ -1719,17 +1912,100 @@
 
         if (bookClosed || isTransitioning) return;
 
-        if (idx === 0) {
-          scheduleAutoClose('front');
-        } else if (idx >= flipPageCount - 1) {
-          scheduleAutoClose('back');
-        }
+        if (idx === 0) scheduleAutoClose('front');
+        else if (idx >= flipPageCount - 1) scheduleAutoClose('back');
       });
 
-      if (startClosed) {
-        setClosedState(true, 'front');
-      } else {
-        openBookToIndex(lastReadPageIndex);
+      if (startClosed) setClosedState(true, 'front');
+      else openBookToIndex(lastReadPageIndex);
+    }
+
+    /* =========================================================
+       HD VECTOR ZOOM RENDERER (TEKS TETAP TAJAM SAAT DI-ZOOM!)
+    ========================================================= */
+    function hideHDZoomCanvas() {
+      if (hdZoomTimer) { clearTimeout(hdZoomTimer); hdZoomTimer = null; }
+      hdRenderSeq++;
+      hdZoomCanvas.classList.remove('visible');
+    }
+
+    function scheduleHDZoomRender() {
+      if (hdZoomTimer) clearTimeout(hdZoomTimer);
+      if (bookClosed || !currentPdfDoc || zoomScale <= 1.04) {
+        hideHDZoomCanvas();
+        return;
+      }
+      hdZoomTimer = setTimeout(() => renderHDZoomOverlay(), 150);
+    }
+
+    async function renderHDZoomOverlay() {
+      if (bookClosed || !currentPdfDoc || !pageFlip || zoomScale <= 1.04) return;
+      const mySeq = ++hdRenderSeq;
+
+      const curIdx = pageFlip.getCurrentPageIndex();
+      const wrapW = bookWrap.offsetWidth;
+      const wrapH = bookWrap.offsetHeight;
+      if (!wrapW || !wrapH) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      // Batasi dimensi maksimum agar tetap aman di memori GPU WebView Android
+      const maxDim = 3200;
+      const desiredMult = zoomScale * dpr;
+      const safeMult = Math.min(desiredMult, maxDim / Math.max(wrapW, wrapH), 4.0);
+
+      const cw = Math.max(1, Math.round(wrapW * safeMult));
+      const ch = Math.max(1, Math.round(wrapH * safeMult));
+
+      const off = document.createElement('canvas');
+      off.width = cw;
+      off.height = ch;
+      const octx = off.getContext('2d');
+      octx.fillStyle = '#faf6ec';
+      octx.fillRect(0, 0, cw, ch);
+
+      try {
+        if (isSingleModeNow) {
+          const pdfPageNum = flipPageMap[curIdx];
+          if (pdfPageNum > 0) {
+            const pageCanvas = await renderPdfPageToCanvas(currentPdfDoc, pdfPageNum, cw, ch);
+            if (mySeq !== hdRenderSeq) return;
+            octx.drawImage(pageCanvas, 0, 0, cw, ch);
+          }
+        } else {
+          // Mode 2 halaman (spread): kiri = idx ganjil, kanan = idx + 1
+          const leftIdx = curIdx % 2 === 1 ? curIdx : Math.max(1, curIdx - 1);
+          const rightIdx = leftIdx + 1;
+          const halfW = Math.floor(cw / 2);
+
+          const leftPdf = flipPageMap[leftIdx];
+          const rightPdf = flipPageMap[rightIdx];
+
+          if (leftPdf > 0) {
+            const lc = await renderPdfPageToCanvas(currentPdfDoc, leftPdf, halfW, ch);
+            if (mySeq !== hdRenderSeq) return;
+            octx.drawImage(lc, 0, 0, halfW, ch);
+          }
+          if (rightPdf > 0) {
+            const rc = await renderPdfPageToCanvas(currentPdfDoc, rightPdf, cw - halfW, ch);
+            if (mySeq !== hdRenderSeq) return;
+            octx.drawImage(rc, halfW, 0, cw - halfW, ch);
+          }
+          // Garis lipatan tengah tipis agar tetap terasa seperti buku terbuka
+          const crease = octx.createLinearGradient(halfW - 18, 0, halfW + 18, 0);
+          crease.addColorStop(0, 'rgba(0,0,0,0)');
+          crease.addColorStop(0.5, 'rgba(0,0,0,0.16)');
+          crease.addColorStop(1, 'rgba(0,0,0,0)');
+          octx.fillStyle = crease;
+          octx.fillRect(halfW - 18, 0, 36, ch);
+        }
+
+        if (mySeq !== hdRenderSeq || zoomScale <= 1.04 || bookClosed) return;
+        hdZoomCanvas.width = cw;
+        hdZoomCanvas.height = ch;
+        hdZoomCanvas.getContext('2d').drawImage(off, 0, 0);
+        hdZoomCanvas.classList.add('visible');
+      } catch (e) {
+        console.warn('HD zoom render error:', e);
       }
     }
 
@@ -1764,7 +2040,7 @@
         closedBookWrap.classList.add('hidden');
         zoomViewport.classList.remove('hidden');
         zoomControls.style.display = 'inline-flex';
-        hint.textContent = 'Geser untuk balik halaman · Cubit / ketuk 2× untuk zoom & geser bebas';
+        hint.textContent = 'Geser untuk balik halaman · Cubit / ketuk 2× untuk zoom HD & geser bebas';
       }
       updateUI();
     }
@@ -1774,6 +2050,9 @@
       const maxInterior = Math.max(1, flipPageCount - 2);
       const clampedIdx = Math.max(1, Math.min(maxInterior, targetIndex));
       lastReadPageIndex = clampedIdx;
+
+      const pdfP = flipPageMap[clampedIdx];
+      if (pdfP > 0) prioritizePagesNear(pdfP, renderSessionId);
 
       isTransitioning = true;
       resetZoom(false);
@@ -1795,8 +2074,7 @@
 
     function openBookFromCurrentSide() {
       const normY = ((rotY % 360) + 540) % 360 - 180;
-      const facingBack = Math.abs(normY) > 90;
-      openBookToSide(facingBack ? 'back' : 'front');
+      openBookToSide(Math.abs(normY) > 90 ? 'back' : 'front');
     }
 
     function toggleBook() {
@@ -1816,13 +2094,9 @@
       const parsed = parseInt(rawVal, 10);
       if (Number.isNaN(parsed)) { updateUI(); return; }
       const targetPage = Math.max(1, Math.min(totalPDFPages, parsed));
-      if (targetPage === 1) {
-        setClosedState(true, 'front');
-      } else if (targetPage === totalPDFPages && totalPDFPages > 1) {
-        setClosedState(true, 'back');
-      } else {
-        openBookToIndex(targetPage - 1);
-      }
+      if (targetPage === 1) setClosedState(true, 'front');
+      else if (targetPage === totalPDFPages && totalPDFPages > 1) setClosedState(true, 'back');
+      else openBookToIndex(targetPage - 1);
     }
 
     function navigatePrev() {
@@ -1840,7 +2114,7 @@
     }
 
     /* =========================================================
-       ZOOM, PAN & FLICK (MOMENTUM INERTIA) SAAT BUKU TERBUKA
+       ZOOM, PAN & FLICK (MOMENTUM INERTIA)
     ========================================================= */
     function stopInertia() {
       if (inertiaRAF) { cancelAnimationFrame(inertiaRAF); inertiaRAF = null; }
@@ -1856,13 +2130,15 @@
       panY = Math.max(-maxY, Math.min(maxY, panY));
     }
 
-    function applyZoomTransform(smooth = false) {
+    function applyZoomTransform(smooth = false, triggerHD = false) {
       if (zoomScale <= 1.01) {
         zoomScale = 1;
         panX = 0;
         panY = 0;
+        hideHDZoomCanvas();
       } else {
         clampPan();
+        if (triggerHD) scheduleHDZoomRender();
       }
       zoomLayer.style.transition = smooth ? 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
       zoomLayer.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${zoomScale})`;
@@ -1873,7 +2149,7 @@
     function setZoom(newScale, smooth = true) {
       stopInertia();
       zoomScale = Math.max(1, Math.min(3.5, newScale));
-      applyZoomTransform(smooth);
+      applyZoomTransform(smooth, true);
     }
 
     function resetZoom(smooth = true) {
@@ -1881,7 +2157,7 @@
       zoomScale = 1;
       panX = 0;
       panY = 0;
-      applyZoomTransform(smooth);
+      applyZoomTransform(smooth, false);
     }
 
     function runPanInertia() {
@@ -1895,7 +2171,7 @@
         clampPan();
         if (panX !== prevX) panVelX *= 0.4;
         if (panY !== prevY) panVelY *= 0.4;
-        applyZoomTransform(false);
+        applyZoomTransform(false, false);
 
         if (Math.hypot(panVelX, panVelY) > 0.35) {
           inertiaRAF = requestAnimationFrame(step);
@@ -1910,7 +2186,6 @@
       return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
     }
 
-    /* Pinch-to-zoom & double-tap pada zoomViewport */
     zoomViewport.addEventListener('touchstart', (e) => {
       if (bookClosed) return;
       stopInertia();
@@ -1950,7 +2225,7 @@
         e.preventDefault();
         const dist = getTouchDist(e.touches[0], e.touches[1]);
         zoomScale = Math.max(1, Math.min(3.5, pinchStartScale * (dist / pinchStartDist)));
-        applyZoomTransform(false);
+        applyZoomTransform(false, false);
         return;
       }
 
@@ -1967,19 +2242,21 @@
 
         panX = panStart.panX + (t.clientX - panStart.x);
         panY = panStart.panY + (t.clientY - panStart.y);
-        applyZoomTransform(false);
+        applyZoomTransform(false, false);
       }
     }, { passive: false });
 
     zoomViewport.addEventListener('touchend', (e) => {
-      if (e.touches.length < 2) pinchStartDist = 0;
+      if (e.touches.length < 2 && pinchStartDist > 0) {
+        pinchStartDist = 0;
+        if (zoomScale > 1.04) scheduleHDZoomRender();
+      }
       if (isPanning && e.touches.length === 0) {
         isPanning = false;
         if (Math.hypot(panVelX, panVelY) > 1.2) runPanInertia();
       }
     });
 
-    /* Mouse pan/flick & wheel zoom untuk desktop */
     panOverlay.addEventListener('mousedown', (e) => {
       if (zoomScale <= 1.01) return;
       e.preventDefault();
@@ -2002,7 +2279,7 @@
 
       panX = panStart.panX + (e.clientX - panStart.x);
       panY = panStart.panY + (e.clientY - panStart.y);
-      applyZoomTransform(false);
+      applyZoomTransform(false, false);
     });
 
     document.addEventListener('mouseup', () => {
@@ -2061,9 +2338,7 @@
       dragging3D = false;
       closedBookWrap.classList.remove('dragging');
       closedBook.classList.remove('no-transition');
-      if (totalDrag3D < 8 && pointerDownOnBook && bookClosed) {
-        openBookFromCurrentSide();
-      }
+      if (totalDrag3D < 8 && pointerDownOnBook && bookClosed) openBookFromCurrentSide();
       pointerDownOnBook = false;
     }
 
@@ -2115,7 +2390,7 @@
       if (!pageFlip) return;
 
       const cur = pageFlip.getCurrentPageIndex();
-      const displayPage = Math.min(totalPDFPages, cur + 1);
+      const displayPage = flipPageMap[cur] || Math.min(totalPDFPages, cur + 1);
       if (document.activeElement !== pageInput) {
         pageInput.value = displayPage;
       }
@@ -2125,40 +2400,32 @@
        BUKU CONTOH BAWAAN (100% OFFLINE)
     ========================================================= */
     function generateOfflineSamplePages() {
-      const BOOK_W = 900, BOOK_H = 1260;
+      const BOOK_W = 1200, BOOK_H = 1680;
       const pagesData = [
-        { type: 'cover', title: 'BOOKISH', subtitle: 'READER', footer: 'EDISI OFFLINE · 3D PDF' },
-        { type: 'page', num: 2, title: 'Selamat Datang', lines: [
-          'Bookish Reader berjalan 100% offline',
-          'langsung dari perangkat Android kamu.',
+        { type: 'cover', title: 'BOOKISH', subtitle: 'READER', footer: 'EDISI OFFLINE · HD ZOOM' },
+        { type: 'page', num: 2, title: 'Buka Instan Tanpa Render Ulang', lines: [
+          'Setiap halaman PDF yang sudah dirender',
+          'otomatis disimpan permanen di perangkat.',
           '',
-          'Semua PDF yang kamu tambahkan akan',
-          'tersimpan rapi di Rak Buku dan tetap',
-          'mengingat halaman terakhir yang dibaca.'
+          'Saat kamu membuka buku yang sama lagi,',
+          'semua halaman langsung tampil instan',
+          'tanpa menunggu proses render berulang.'
         ]},
-        { type: 'page', num: 3, title: 'Zoom & Geser Bebas', lines: [
+        { type: 'page', num: 3, title: 'Zoom HD Tetap Tajam', lines: [
           '• Cubit (pinch) 2 jari atau ketuk 2×',
-          '  untuk memperbesar teks.',
-          '• Saat di-zoom, seret / flick dengan',
-          '  1 jari untuk menggeser halaman bebas.',
-          '• Ketuk 2× lagi atau tekan persentase',
-          '  zoom untuk kembali ke 100%.'
+          '  untuk memperbesar teks hingga 350%.',
+          '• Mesin vektor PDF otomatis merender',
+          '  ulang halaman dalam resolusi HD',
+          '  agar huruf tetap tajam & enak dibaca.',
+          '• Seret / flick bebas saat sedang zoom.'
         ]},
-        { type: 'page', num: 4, title: 'Mode Mobile & Lanskap', lines: [
-          'Di HP mode potret, buku tampil 1 halaman',
-          'penuh agar teks besar dan mudah dibaca.',
+        { type: 'page', num: 4, title: 'Rak Buku & Progres Baca', lines: [
+          'Tambahkan banyak file PDF sekaligus',
+          'dari File Manager HP kamu.',
           '',
-          'Putar HP ke mode lanskap untuk melihat',
-          '2 halaman terbuka berdampingan seperti',
-          'buku fisik di atas meja.'
-        ]},
-        { type: 'page', num: 5, title: 'Buku 3D & Auto-Tutup', lines: [
-          '• Balik halaman sampai ujung kiri/kanan',
-          '  untuk menutup buku otomatis ke mode 3D.',
-          '• Tebal & warna pinggiran buku mengikuti',
-          '  jumlah halaman dan warna sampul PDF.',
-          '• Ketik nomor halaman di bawah untuk',
-          '  loncat langsung ke halaman tertentu.'
+          'Setiap buku tersimpan di Rak Buku',
+          'beserta progres halaman terakhir',
+          'yang sedang kamu baca.'
         ]},
         { type: 'back', text: 'BOOKISH READER', sub: 'Offline 3D PDF Reader' }
       ];
@@ -2174,52 +2441,52 @@
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, BOOK_W, BOOK_H);
           ctx.strokeStyle = 'rgba(236, 205, 148, 0.55)';
-          ctx.lineWidth = 6;
-          ctx.strokeRect(54, 54, BOOK_W - 108, BOOK_H - 108);
-          ctx.lineWidth = 2;
+          ctx.lineWidth = 8;
           ctx.strokeRect(72, 72, BOOK_W - 144, BOOK_H - 144);
+          ctx.lineWidth = 3;
+          ctx.strokeRect(96, 96, BOOK_W - 192, BOOK_H - 192);
           ctx.fillStyle = '#f3deb3';
           ctx.textAlign = 'center';
           if (p.type === 'cover') {
-            ctx.font = 'bold 92px Georgia, serif';
-            ctx.fillText(p.title, BOOK_W / 2, 470);
-            ctx.font = '42px Georgia, serif';
+            ctx.font = 'bold 122px Georgia, serif';
+            ctx.fillText(p.title, BOOK_W / 2, 620);
+            ctx.font = '56px Georgia, serif';
             ctx.fillStyle = 'rgba(243, 222, 179, 0.85)';
-            ctx.fillText(p.subtitle, BOOK_W / 2, 540);
-            ctx.font = '24px sans-serif';
+            ctx.fillText(p.subtitle, BOOK_W / 2, 710);
+            ctx.font = '32px sans-serif';
             ctx.fillStyle = 'rgba(243, 222, 179, 0.65)';
-            ctx.fillText(p.footer, BOOK_W / 2, BOOK_H - 130);
+            ctx.fillText(p.footer, BOOK_W / 2, BOOK_H - 170);
           } else {
-            ctx.font = 'bold 40px Georgia, serif';
-            ctx.fillText(p.text, BOOK_W / 2, BOOK_H / 2 - 10);
-            ctx.font = '24px sans-serif';
+            ctx.font = 'bold 54px Georgia, serif';
+            ctx.fillText(p.text, BOOK_W / 2, BOOK_H / 2 - 14);
+            ctx.font = '32px sans-serif';
             ctx.fillStyle = 'rgba(243, 222, 179, 0.65)';
-            ctx.fillText(p.sub, BOOK_W / 2, BOOK_H / 2 + 40);
+            ctx.fillText(p.sub, BOOK_W / 2, BOOK_H / 2 + 52);
           }
         } else {
           ctx.fillStyle = '#faf5e8';
           ctx.fillRect(0, 0, BOOK_W, BOOK_H);
           ctx.fillStyle = '#2a221c';
           ctx.textAlign = 'left';
-          ctx.font = 'bold 46px Georgia, serif';
-          ctx.fillText(p.title, 96, 190);
+          ctx.font = 'bold 60px Georgia, serif';
+          ctx.fillText(p.title, 124, 250);
           ctx.fillStyle = 'rgba(42, 34, 28, 0.25)';
-          ctx.fillRect(96, 220, 140, 3);
+          ctx.fillRect(124, 290, 180, 4);
           ctx.fillStyle = '#3b322b';
-          ctx.font = '32px Georgia, serif';
-          p.lines.forEach((line, idx) => ctx.fillText(line, 96, 310 + idx * 58));
+          ctx.font = '42px Georgia, serif';
+          p.lines.forEach((line, idx) => ctx.fillText(line, 124, 410 + idx * 78));
           ctx.fillStyle = 'rgba(42, 34, 28, 0.45)';
           ctx.textAlign = 'center';
-          ctx.font = '24px Georgia, serif';
-          ctx.fillText(String(p.num), BOOK_W / 2, BOOK_H - 76);
+          ctx.font = '32px Georgia, serif';
+          ctx.fillText(String(p.num), BOOK_W / 2, BOOK_H - 100);
         }
-        return c.toDataURL('image/jpeg', 0.90);
+        return c.toDataURL('image/jpeg', 0.92);
       });
     }
 
     async function openOrAddSampleBook() {
       const sampleId = 'sample_bookish_guide';
-      let existing = await dbGet(sampleId);
+      let existing = await dbGetBook(sampleId);
       if (!existing) {
         const imgs = generateOfflineSamplePages();
         existing = {
@@ -2228,34 +2495,37 @@
           pdfData: null,
           isSample: true,
           pageCount: imgs.length,
-          aspectRatio: 900 / 1260,
+          aspectRatio: 1200 / 1680,
           coverThumb: imgs[0],
           spineColor: '#1f382e',
           lastPage: 1,
           addedAt: Date.now()
         };
-        await dbPut(existing);
+        await dbPutBook(existing);
       }
       await openBookFromLibrary(sampleId);
     }
 
     function loadOfflineSampleBook(savedPage = 1) {
       const imgs = generateOfflineSamplePages();
-      const ar = 900 / 1260;
+      const ar = 1200 / 1680;
       currentAR = ar;
       totalPDFPages = imgs.length;
       bookTitle = 'Panduan Bookish';
       spineTitle.textContent = bookTitle;
+      endpaperUrl = createEndpaperImage(1200, 1680);
+
+      imgs.forEach((url, idx) => pageUrlMap.set(idx + 1, url));
 
       frontCoverImg.src = imgs[0];
       backCoverImg.src  = imgs[imgs.length - 1];
       applySpinePaletteFromCover(imgs[0]);
 
-      const blank = createEndpaperImage(900, 1260);
-      let interior = imgs.slice(1, -1);
-      if (interior.length % 2 === 1) interior.push(blank);
-      currentFlipPages = [imgs[0], ...interior, imgs[imgs.length - 1]];
-      flipPageCount = currentFlipPages.length;
+      flipPageMap = [1];
+      for (let p = 2; p <= totalPDFPages - 1; p++) flipPageMap.push(p);
+      if ((flipPageMap.length - 1) % 2 === 1) flipPageMap.push(0);
+      flipPageMap.push(totalPDFPages);
+      flipPageCount = flipPageMap.length;
 
       const resumeIdx = Math.max(1, Math.min(flipPageCount - 2, savedPage - 1));
       buildPageFlip(ar, resumeIdx, true);
@@ -2293,11 +2563,8 @@
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        if (activeView === 'library') {
-          renderBookshelf();
-          return;
-        }
-        if (!currentAR || currentFlipPages.length === 0) return;
+        if (activeView === 'library') { renderBookshelf(); return; }
+        if (!currentAR || flipPageMap.length === 0) return;
         const wasClosed = bookClosed;
         const curIdx = pageFlip ? pageFlip.getCurrentPageIndex() : lastReadPageIndex;
         const keepIdx = (curIdx >= 1 && curIdx <= flipPageCount - 2) ? curIdx : lastReadPageIndex;
