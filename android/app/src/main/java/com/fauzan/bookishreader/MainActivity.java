@@ -32,14 +32,6 @@ public class MainActivity extends BridgeActivity {
         notifyWebResume();
     }
 
-    @Override
-    public void onWindowFocusChanged(boolean hasFocus) {
-        super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) {
-            notifyWebResume();
-        }
-    }
-
     private void notifyWebResume() {
         if (getBridge() != null && getBridge().getWebView() != null) {
             WebView webView = getBridge().getWebView();
