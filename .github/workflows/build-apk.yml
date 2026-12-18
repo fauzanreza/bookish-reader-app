@@ -36,12 +36,45 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x android/gradlew
 
-      - name: Build Debug APK
+      - name: Build Release APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        run: ./gradlew clean assembleRelease
 
-      - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Bookish-Reader.apk
+      - name: Align and Sign Release APK (v1 + v2 + v3)
+        run: |
+          SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          BUILD_TOOLS_DIR=$(ls -d "$SDK_DIR"/build-tools/* | sort -V | tail -n 1)
+          echo "Using Android Build Tools: $BUILD_TOOLS_DIR"
+
+          UNSIGNED_APK="android/app/build/outputs/apk/release/app-release-unsigned.apk"
+          ALIGNED_APK="Bookish-Reader-aligned.apk"
+          KEYSTORE_FILE="release.keystore"
+
+          keytool -genkeypair -v \
+            -keystore "$KEYSTORE_FILE" \
+            -storepass "bookishreader2026" \
+            -keypass "bookishreader2026" \
+            -alias "bookish" \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Bookish Reader, OU=Mobile, O=Bookish, L=Jakarta, ST=Jakarta, C=ID"
+
+          "$BUILD_TOOLS_DIR/zipalign" -p -f -v 4 "$UNSIGNED_APK" "$ALIGNED_APK"
+
+          "$BUILD_TOOLS_DIR/apksigner" sign \
+            --ks "$KEYSTORE_FILE" \
+            --ks-key-alias "bookish" \
+            --ks-pass "pass:bookishreader2026" \
+            --key-pass "pass:bookishreader2026" \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out Bookish-Reader.apk \
+            "$ALIGNED_APK"
+
+          "$BUILD_TOOLS_DIR/apksigner" verify --verbose --print-certs Bookish-Reader.apk
+          rm -f "$KEYSTORE_FILE" "$ALIGNED_APK"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
