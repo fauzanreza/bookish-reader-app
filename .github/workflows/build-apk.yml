@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -46,3 +49,14 @@ jobs:
           name: Bookish-Reader-APK
           path: Bookish-Reader.apk
           retention-days: 30
+
+      - name: Publish APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Bookish Reader (Latest APK)
+          body: |
+            Build otomatis **Bookish Reader** (100% Offline 3D PDF Reader untuk Android).
+            Download file `Bookish-Reader.apk` di bawah lalu langsung install di HP Android kamu.
+          files: Bookish-Reader.apk
+          make_latest: true
