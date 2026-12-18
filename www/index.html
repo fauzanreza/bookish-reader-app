@@ -818,11 +818,27 @@
 
     /* ===== LOADING ===== */
     .loading {
-      position: fixed; inset: 0; background: rgba(16, 11, 8, 0.88);
+      position: fixed; inset: 0; background: rgba(16, 11, 8, 0.92);
       backdrop-filter: blur(14px); display: none; align-items: center; justify-content: center;
-      flex-direction: column; gap: 16px; z-index: 1000; font-size: 13px; color: #f5e6d3;
+      flex-direction: column; gap: 14px; z-index: 1000; font-size: 13px; color: #f5e6d3;
+      padding: 24px; text-align: center;
     }
     .loading.active { display: flex; }
+    .loading-progress-wrap {
+      width: min(260px, 76vw); height: 6px; border-radius: 999px;
+      background: rgba(255, 235, 210, 0.14); overflow: hidden; display: none;
+    }
+    .loading-progress-wrap.visible { display: block; }
+    .loading-progress-bar {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #fde08d);
+      transition: width 0.12s linear;
+    }
+    .loading-sub {
+      font-size: 11px; color: rgba(245, 230, 211, 0.65); max-width: 280px; line-height: 1.4;
+      display: none;
+    }
+    .loading-sub.visible { display: block; }
     .spinner {
       width: 40px; height: 40px; border: 2.5px solid rgba(255, 235, 210, 0.14);
       border-top-color: #f5b450; border-radius: 50%; animation: spin 0.85s linear infinite;
@@ -1093,6 +1109,10 @@
   <div class="loading" id="loading">
     <div class="spinner"></div>
     <div id="loadingText">Memuat...</div>
+    <div class="loading-progress-wrap" id="loadingProgressWrap">
+      <div class="loading-progress-bar" id="loadingProgressBar"></div>
+    </div>
+    <div class="loading-sub" id="loadingSub"></div>
   </div>
 
   <script>
@@ -1110,6 +1130,9 @@
     const streakText      = $('streakText');
     const loading         = $('loading');
     const loadingText     = $('loadingText');
+    const loadingProgressWrap = $('loadingProgressWrap');
+    const loadingProgressBar  = $('loadingProgressBar');
+    const loadingSub      = $('loadingSub');
     const cachePill       = $('cachePill');
     const closedBookWrap  = $('closedBookWrap');
     const closedBook      = $('closedBook');
@@ -2588,10 +2611,42 @@
       }
     }
 
+    function setLoadingProgress(percent, subtext = '') {
+      if (percent === null || percent === undefined) {
+        loadingProgressWrap.classList.remove('visible');
+        loadingProgressBar.style.width = '0%';
+      } else {
+        loadingProgressWrap.classList.add('visible');
+        loadingProgressBar.style.width = Math.max(0, Math.min(100, Math.round(percent))) + '%';
+      }
+      if (subtext) {
+        loadingSub.textContent = subtext;
+        loadingSub.classList.add('visible');
+      } else {
+        loadingSub.textContent = '';
+        loadingSub.classList.remove('visible');
+      }
+    }
+
+    function preloadImageUrl(url) {
+      return new Promise((resolve) => {
+        if (!url) { resolve(); return; }
+        const img = new Image();
+        img.onload = () => {
+          if (typeof img.decode === 'function') img.decode().catch(() => {}).finally(resolve);
+          else resolve();
+        };
+        img.onerror = () => resolve();
+        img.src = url;
+      });
+    }
+
     async function openPDFWithPersistentCache(record) {
       const sessionId = ++renderSessionId;
+      cachePill.classList.remove('visible');
       loading.classList.add('active');
       loadingText.textContent = 'Membuka buku...';
+      setLoadingProgress(0, 'Memuat data buku...');
 
       try {
         currentPdfDoc = await pdfjsLib.getDocument({ data: record.pdfData.slice(0) }).promise;
@@ -2605,12 +2660,14 @@
         const vp1 = firstPage.getViewport({ scale: 1 });
         const firstLand = vp1.width > vp1.height;
         const bookAR = firstLand ? vp1.height / vp1.width : vp1.width / vp1.height;
+        try { firstPage.cleanup(); } catch (e) {}
         currentAR = bookAR;
 
         currentBookW = window.innerWidth < 768 ? 960 : 1080;
         currentBookH = Math.round(currentBookW / bookAR);
         endpaperUrl = createEndpaperImage(currentBookW, currentBookH);
 
+        loadingText.textContent = 'Memuat cache offline...';
         const cachedMap = await dbGetCachedPagesMap(record.id);
         if (sessionId !== renderSessionId) return;
         for (const [pNum, blob] of cachedMap.entries()) {
@@ -2619,16 +2676,30 @@
           pageUrlMap.set(pNum, url);
         }
 
-        const savedPage = Math.max(1, Math.min(totalPDFPages, record.lastPage || 1));
-        const prioritySet = new Set([1, totalPDFPages, savedPage, Math.min(totalPDFPages, savedPage + 1), Math.max(1, savedPage - 1)]);
-        const needInitial = [...prioritySet].filter(p => !pageUrlMap.has(p));
-
-        for (let i = 0; i < needInitial.length; i++) {
-          if (sessionId !== renderSessionId) return;
-          loadingText.textContent = `Menyiapkan tampilan awal (${i + 1}/${needInitial.length})...`;
-          await ensurePageRendered(needInitial[i], sessionId, false);
+        // Render & simpan 100% seluruh halaman di loading awal sebelum buku 3D dibuka
+        const missingPages = [];
+        for (let p = 1; p <= totalPDFPages; p++) {
+          if (!pageUrlMap.has(p)) missingPages.push(p);
         }
 
+        if (missingPages.length > 0) {
+          const totalMissing = missingPages.length;
+          for (let i = 0; i < totalMissing; i++) {
+            if (sessionId !== renderSessionId) return;
+            const doneCount = pageUrlMap.size;
+            const pct = Math.round((doneCount / totalPDFPages) * 100);
+            loadingText.textContent = `Menyiapkan halaman (${doneCount}/${totalPDFPages}) · ${pct}%`;
+            setLoadingProgress(pct, 'Semua halaman disiapkan di awal agar baca & rekam layar selalu mulus (hanya sekali, selanjutnya instan)');
+            await ensurePageRendered(missingPages[i], sessionId, false);
+            if (i % 2 === 1) await new Promise(r => setTimeout(r, 0));
+          }
+        }
+
+        if (sessionId !== renderSessionId) return;
+        loadingText.textContent = 'Menyiapkan tampilan buku 3D...';
+        setLoadingProgress(100, 'Hampir siap...');
+
+        const savedPage = Math.max(1, Math.min(totalPDFPages, record.lastPage || 1));
         const frontUrl = pageUrlMap.get(1) || record.coverThumb;
         const backUrl  = pageUrlMap.get(totalPDFPages) || frontUrl;
         frontCoverImg.src = frontUrl;
@@ -2645,15 +2716,27 @@
         flipPageMap.push(totalPDFPages);
         flipPageCount = flipPageMap.length;
 
+        // Pre-decode sampul & halaman sekitar posisi terakhir agar langsung tampil tanpa jeda/blank
+        const preloadSet = new Set([
+          frontUrl, backUrl, endpaperUrl,
+          pageUrlMap.get(savedPage),
+          pageUrlMap.get(Math.min(totalPDFPages, savedPage + 1)),
+          pageUrlMap.get(Math.max(1, savedPage - 1)),
+          pageUrlMap.get(2)
+        ]);
+        await Promise.all([...preloadSet].filter(Boolean).map(preloadImageUrl));
+        if (sessionId !== renderSessionId) return;
+
         const resumeIdx = Math.max(1, Math.min(flipPageCount - 2, savedPage - 1));
         buildPageFlip(bookAR, resumeIdx, true);
 
-        if (pageUrlMap.size < totalPDFPages) runBackgroundCache(sessionId);
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
       } catch (err) {
         console.error(err);
         alert('Gagal membuka PDF: ' + err.message);
         showView('library');
       } finally {
+        setLoadingProgress(null, '');
         loading.classList.remove('active');
       }
     }
