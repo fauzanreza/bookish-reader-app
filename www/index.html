@@ -3043,13 +3043,17 @@
       lastReadPageIndex = Math.max(1, Math.min(flipPageCount - 2, initialLastReadIdx));
 
       pageFlip.on('changeState', (e) => {
-        if (e.data === 'read' && pendingImageSync) {
-          syncPageFlipImages();
+        if (e.data !== 'read') {
+          hideHDZoomCanvas();
+        } else {
+          if (pendingImageSync) syncPageFlipImages();
+          if (!bookClosed && !isTransitioning) scheduleHDZoomRender(70);
         }
       });
 
       pageFlip.on('flip', (e) => {
         const idx = e.data;
+        hideHDZoomCanvas();
         if (!bookClosed && !isTransitioning) {
           CozyAudio.playPageFlip();
           recordPageRead();
@@ -3068,6 +3072,7 @@
         if (bookClosed || isTransitioning) return;
         if (idx === 0) scheduleAutoClose('front');
         else if (idx >= flipPageCount - 1) scheduleAutoClose('back');
+        else scheduleHDZoomRender(90);
       });
 
       if (startClosed) setClosedState(true, 'front', false);
@@ -3078,34 +3083,42 @@
     }
 
     /* =========================================================
-       HD VECTOR ZOOM RENDERER
+       HD VECTOR RENDERER (TAJAM DI 100% ZOOM MAUPUN SAAT ZOOM)
     ========================================================= */
     function hideHDZoomCanvas() {
       if (hdZoomTimer) { clearTimeout(hdZoomTimer); hdZoomTimer = null; }
       hdRenderSeq++;
       hdZoomCanvas.classList.remove('visible');
     }
-    function scheduleHDZoomRender() {
+    function scheduleHDZoomRender(delay = 110) {
       if (hdZoomTimer) clearTimeout(hdZoomTimer);
-      if (bookClosed || !currentPdfDoc || zoomScale <= 1.04) { hideHDZoomCanvas(); return; }
-      hdZoomTimer = setTimeout(() => renderHDZoomOverlay(), 150);
+      if (bookClosed || !currentPdfDoc || !pageFlip) { hideHDZoomCanvas(); return; }
+      try {
+        if (pageFlip.getState && pageFlip.getState() !== 'read') { hideHDZoomCanvas(); return; }
+      } catch (e) {}
+      hdZoomTimer = setTimeout(() => renderHDZoomOverlay(), delay);
     }
 
     async function renderHDZoomOverlay() {
-      if (bookClosed || !currentPdfDoc || !pageFlip || zoomScale <= 1.04) return;
+      if (bookClosed || !currentPdfDoc || !pageFlip) return;
+      try {
+        if (pageFlip.getState && pageFlip.getState() !== 'read') return;
+      } catch (e) {}
       const mySeq = ++hdRenderSeq;
       const curIdx = pageFlip.getCurrentPageIndex();
+      if (curIdx <= 0 || curIdx >= flipPageCount - 1) return;
       const wrapW = bookWrap.offsetWidth, wrapH = bookWrap.offsetHeight;
       if (!wrapW || !wrapH) return;
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-      const safeMult = Math.min(zoomScale * dpr, 3200 / Math.max(wrapW, wrapH), 4.0);
+      const dpr = Math.min(window.devicePixelRatio || 1, 3.0);
+      const effectiveZoom = Math.max(1, zoomScale);
+      const safeMult = Math.min(effectiveZoom * dpr, 3200 / Math.max(wrapW, wrapH), 4.0);
       const cw = Math.max(1, Math.round(wrapW * safeMult));
       const ch = Math.max(1, Math.round(wrapH * safeMult));
 
       const off = document.createElement('canvas');
       off.width = cw; off.height = ch;
-      const octx = off.getContext('2d');
+      const octx = off.getContext('2d', { alpha: false });
       octx.fillStyle = '#faf6ec'; octx.fillRect(0, 0, cw, ch);
 
       try {
@@ -3113,8 +3126,12 @@
           const pdfPageNum = flipPageMap[curIdx];
           if (pdfPageNum > 0) {
             const pc = await renderPdfPageToCanvas(currentPdfDoc, pdfPageNum, cw, ch);
-            if (mySeq !== hdRenderSeq) return;
-            octx.drawImage(pc, 0, 0, cw, ch);
+            try {
+              if (mySeq !== hdRenderSeq) return;
+              octx.drawImage(pc, 0, 0, cw, ch);
+            } finally {
+              pc.width = 0; pc.height = 0;
+            }
           }
         } else {
           const leftIdx = curIdx % 2 === 1 ? curIdx : Math.max(1, curIdx - 1);
@@ -3122,23 +3139,37 @@
           const halfW = Math.floor(cw / 2);
           if (flipPageMap[leftIdx] > 0) {
             const lc = await renderPdfPageToCanvas(currentPdfDoc, flipPageMap[leftIdx], halfW, ch);
-            if (mySeq !== hdRenderSeq) return;
-            octx.drawImage(lc, 0, 0, halfW, ch);
+            try {
+              if (mySeq !== hdRenderSeq) return;
+              octx.drawImage(lc, 0, 0, halfW, ch);
+            } finally {
+              lc.width = 0; lc.height = 0;
+            }
           }
           if (flipPageMap[rightIdx] > 0) {
             const rc = await renderPdfPageToCanvas(currentPdfDoc, flipPageMap[rightIdx], cw - halfW, ch);
-            if (mySeq !== hdRenderSeq) return;
-            octx.drawImage(rc, halfW, 0, cw - halfW, ch);
+            try {
+              if (mySeq !== hdRenderSeq) return;
+              octx.drawImage(rc, halfW, 0, cw - halfW, ch);
+            } finally {
+              rc.width = 0; rc.height = 0;
+            }
           }
           const crease = octx.createLinearGradient(halfW - 18, 0, halfW + 18, 0);
           crease.addColorStop(0, 'rgba(0,0,0,0)'); crease.addColorStop(0.5, 'rgba(0,0,0,0.16)'); crease.addColorStop(1, 'rgba(0,0,0,0)');
           octx.fillStyle = crease; octx.fillRect(halfW - 18, 0, 36, ch);
         }
-        if (mySeq !== hdRenderSeq || zoomScale <= 1.04 || bookClosed) return;
+        if (mySeq !== hdRenderSeq || bookClosed) return;
+        try {
+          if (pageFlip.getState && pageFlip.getState() !== 'read') return;
+        } catch (e) {}
         hdZoomCanvas.width = cw; hdZoomCanvas.height = ch;
-        hdZoomCanvas.getContext('2d').drawImage(off, 0, 0);
+        hdZoomCanvas.getContext('2d', { alpha: false }).drawImage(off, 0, 0);
         hdZoomCanvas.classList.add('visible');
-      } catch (e) {}
+      } catch (e) {
+      } finally {
+        off.width = 0; off.height = 0;
+      }
     }
 
     /* =========================================================
@@ -3204,6 +3235,7 @@
         isTransitioning = false;
         updateUI();
         if (isPageFlipCanvasBlank()) recoverPageFlipCanvas(false);
+        if (!bookClosed) scheduleHDZoomRender(80);
       }, 150);
     }
 
@@ -3258,8 +3290,14 @@
       panY = Math.max(-maxY, Math.min(maxY, panY));
     }
     function applyZoomTransform(smooth = false, triggerHD = false) {
-      if (zoomScale <= 1.01) { zoomScale = 1; panX = 0; panY = 0; hideHDZoomCanvas(); }
-      else { clampPan(); if (triggerHD) scheduleHDZoomRender(); }
+      if (zoomScale <= 1.01) {
+        zoomScale = 1; panX = 0; panY = 0;
+        if (triggerHD && !bookClosed) scheduleHDZoomRender(100);
+        else if (bookClosed) hideHDZoomCanvas();
+      } else {
+        clampPan();
+        if (triggerHD) scheduleHDZoomRender(120);
+      }
       zoomLayer.style.transition = smooth ? 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
       zoomLayer.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${zoomScale})`;
       panOverlay.classList.toggle('active', zoomScale > 1.01);
