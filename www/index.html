@@ -562,7 +562,7 @@
     .book-wrap.single-mode::before { display: none; }
     .book-wrap.single-mode::after { width: 5px; right: -5px; }
 
-    /* Pita pembatas buku fisik (crimson silk ribbon) */
+    /* Pita pembatas buku fisik: HANYA muncul di halaman yang ditandai! */
     .bookmark-ribbon {
       position: absolute;
       top: -4px;
@@ -574,34 +574,77 @@
       border: none;
       background: transparent;
       padding: 0;
-      transform: translateY(-30px);
-      opacity: 0.52;
+      transform: translateY(-64px);
+      opacity: 0;
+      pointer-events: none;
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
     }
-    .bookmark-ribbon:hover { transform: translateY(-16px); opacity: 0.9; }
     .bookmark-ribbon.saved {
       transform: translateY(0px);
       opacity: 1;
+      pointer-events: auto;
     }
     .bookmark-ribbon svg {
       width: 100%; height: 100%;
       filter: drop-shadow(0 4px 6px rgba(0,0,0,0.42));
     }
+    .btn.bookmarked {
+      color: #ff8e8e;
+      background: rgba(201, 42, 55, 0.26);
+    }
+    .btn.bookmarked svg {
+      fill: rgba(201, 42, 55, 0.72);
+      stroke: #ff9c9c;
+    }
+    .btn-badge-wrap { position: relative; }
+    .bm-badge {
+      position: absolute;
+      top: 2px; right: 2px;
+      min-width: 14px; height: 14px;
+      padding: 0 3px;
+      border-radius: 99px;
+      background: #d9414e;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 14px;
+      text-align: center;
+      display: none;
+      pointer-events: none;
+    }
+    .bm-badge.show { display: block; }
+    .bm-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .bm-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(201, 42, 55, 0.20);
+      border: 1px solid rgba(255, 140, 148, 0.32);
+      color: #ffe8ea;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s, transform 0.14s;
+    }
+    .bm-chip:hover { background: rgba(201, 42, 55, 0.36); transform: translateY(-1px); }
+    .bm-chip-del {
+      opacity: 0.65;
+      font-size: 13px;
+      line-height: 1;
+      padding: 0 2px;
+    }
+    .bm-chip-del:hover { opacity: 1; color: #fff; }
 
     #book {
       width: 100%; height: 100%; border-radius: 4px; overflow: hidden;
       box-shadow: 0 22px 55px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.06);
       transition: filter 0.3s ease;
-    }
-    .pf-page {
-      width: 100%; height: 100%; background: #faf6ec; overflow: hidden;
-      position: relative; display: flex; align-items: center; justify-content: center;
-    }
-    .pf-page img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
-    .pf-placeholder {
-      position: absolute; inset: 0; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 8px;
-      color: rgba(60, 48, 36, 0.45); font-size: 13px; font-family: Georgia, serif; pointer-events: none;
     }
     .pf-page.loaded .pf-placeholder { display: none; }
 
@@ -883,8 +926,12 @@
           <svg id="toggleBookIcon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
           <span id="toggleBookLabel">Buka</span>
         </button>
-        <button class="btn icon-only" id="openNotesBtn" title="Pembatas & Catatan Halaman">
+        <button class="btn icon-only" id="bookmarkToggleBtn" title="Tandai / lepas bookmark halaman ini">
           <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <button class="btn icon-only btn-badge-wrap" id="openNotesBtn" title="Pintasan Bookmark & Catatan">
+          <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span class="bm-badge" id="bmBadge"></span>
         </button>
         <button class="btn icon-only" id="moodBtn" title="Suara Latar & Mode Kertas">
           <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
@@ -1599,14 +1646,25 @@
       return flipPageMap[cur] || Math.min(totalPDFPages, cur + 1);
     }
 
+    const bookmarkToggleBtn = $('bookmarkToggleBtn');
+    const bmBadge           = $('bmBadge');
+
     function updateBookmarkRibbonUI() {
+      const bms = (currentBookRecord && currentBookRecord.bookmarks) ? currentBookRecord.bookmarks : [];
+      bmBadge.textContent = bms.length > 0 ? String(bms.length) : '';
+      bmBadge.classList.toggle('show', bms.length > 0);
+
       if (!currentBookRecord || bookClosed) {
         bookmarkRibbon.classList.remove('saved');
+        bookmarkToggleBtn.classList.remove('bookmarked');
+        bookmarkToggleBtn.disabled = true;
         return;
       }
+      bookmarkToggleBtn.disabled = false;
       const p = getCurrentDisplayPdfPage();
-      const bms = currentBookRecord.bookmarks || [];
-      bookmarkRibbon.classList.toggle('saved', bms.includes(p));
+      const isMarked = bms.includes(p);
+      bookmarkRibbon.classList.toggle('saved', isMarked);
+      bookmarkToggleBtn.classList.toggle('bookmarked', isMarked);
     }
 
     async function toggleCurrentBookmark() {
@@ -1623,6 +1681,14 @@
       await dbPutBook(currentBookRecord);
       updateBookmarkRibbonUI();
       if (notesDrawer.classList.contains('open')) renderNotesDrawer();
+    }
+
+    async function removeBookmarkPage(pageNum) {
+      if (!currentBookRecord) return;
+      currentBookRecord.bookmarks = (currentBookRecord.bookmarks || []).filter(x => x !== pageNum);
+      await dbPutBook(currentBookRecord);
+      updateBookmarkRibbonUI();
+      renderNotesDrawer();
     }
 
     function openNotesDrawer() {
@@ -1648,15 +1714,26 @@
       const bms = currentBookRecord.bookmarks || [];
       bookmarksList.innerHTML = '';
       if (bms.length === 0) {
-        bookmarksList.innerHTML = '<div class="drawer-empty">Belum ada pita pembatas. Ketuk pita merah di pojok kanan atas buku.</div>';
+        bookmarksList.innerHTML = '<div class="drawer-empty">Belum ada bookmark. Ketuk ikon pita di toolbar atas untuk menandai halaman.</div>';
       } else {
+        const chipsWrap = document.createElement('div');
+        chipsWrap.className = 'bm-chips';
         bms.forEach((bp) => {
-          const btn = document.createElement('button');
-          btn.className = 'drawer-item';
-          btn.innerHTML = `<span>Halaman ${bp}</span><span style="opacity:.6">→</span>`;
-          btn.addEventListener('click', () => { closeNotesDrawer(); jumpToPage(bp); });
-          bookmarksList.appendChild(btn);
+          const chip = document.createElement('div');
+          chip.className = 'bm-chip';
+          chip.innerHTML = `<span>Hal ${bp}</span><span class="bm-chip-del" title="Hapus bookmark">×</span>`;
+          chip.addEventListener('click', (e) => {
+            if (e.target.closest('.bm-chip-del')) {
+              e.stopPropagation();
+              removeBookmarkPage(bp);
+            } else {
+              closeNotesDrawer();
+              jumpToPage(bp);
+            }
+          });
+          chipsWrap.appendChild(chip);
         });
+        bookmarksList.appendChild(chipsWrap);
       }
 
       const noteEntries = Object.entries(notesObj).filter(([, txt]) => txt && txt.trim());
@@ -1688,6 +1765,7 @@
       }, 280);
     });
 
+    bookmarkToggleBtn.addEventListener('click', toggleCurrentBookmark);
     bookmarkRibbon.addEventListener('click', (e) => { e.stopPropagation(); toggleCurrentBookmark(); });
     $('openNotesBtn').addEventListener('click', openNotesDrawer);
     $('closeDrawerBtn').addEventListener('click', closeNotesDrawer);
@@ -2038,7 +2116,29 @@
       return canvas;
     }
 
-    async function ensurePageRendered(pageNum, sessionId) {
+    let pendingImageSync = false;
+    let bgSyncCounter = 0;
+
+    function buildFlipImageUrls() {
+      return flipPageMap.map((pdfPageNum) => {
+        if (pdfPageNum > 0) return pageUrlMap.get(pdfPageNum) || endpaperUrl;
+        return endpaperUrl;
+      });
+    }
+
+    function syncPageFlipImages() {
+      if (!pageFlip || flipPageMap.length === 0) return;
+      try {
+        if (pageFlip.getState() !== 'read') {
+          pendingImageSync = true;
+          return;
+        }
+        pendingImageSync = false;
+        pageFlip.updateFromImages(buildFlipImageUrls());
+      } catch (e) {}
+    }
+
+    async function ensurePageRendered(pageNum, sessionId, syncNow = false) {
       if (sessionId !== renderSessionId || pageNum < 1 || pageNum > totalPDFPages) return null;
       if (pageUrlMap.has(pageNum)) return pageUrlMap.get(pageNum);
       if (renderingPages.has(pageNum) || !currentPdfDoc) return null;
@@ -2053,7 +2153,10 @@
         const url = URL.createObjectURL(blob);
         blobUrlsToRevoke.push(url);
         pageUrlMap.set(pageNum, url);
-        updateDomImageForPdfPage(pageNum, url);
+
+        if (pageNum === 1) frontCoverImg.src = url;
+        if (pageNum === totalPDFPages) backCoverImg.src = url;
+        if (syncNow) syncPageFlipImages();
         return url;
       } catch (e) {
         return null;
@@ -2062,22 +2165,17 @@
       }
     }
 
-    function updateDomImageForPdfPage(pageNum, url) {
-      bookEl.querySelectorAll(`.pf-page[data-pdf-page="${pageNum}"]`).forEach((el) => {
-        const img = el.querySelector('img');
-        if (img && img.src !== url) img.src = url;
-        el.classList.add('loaded');
-      });
-      if (pageNum === 1) frontCoverImg.src = url;
-      if (pageNum === totalPDFPages) backCoverImg.src = url;
-    }
-
     async function prioritizePagesNear(centerPdfPage, sessionId) {
       if (!currentPdfDoc || sessionId !== renderSessionId) return;
+      let renderedAny = false;
       for (const p of [centerPdfPage, centerPdfPage + 1, centerPdfPage - 1, centerPdfPage + 2, centerPdfPage - 2]) {
         if (sessionId !== renderSessionId) return;
-        if (p >= 1 && p <= totalPDFPages && !pageUrlMap.has(p)) await ensurePageRendered(p, sessionId);
+        if (p >= 1 && p <= totalPDFPages && !pageUrlMap.has(p)) {
+          const ok = await ensurePageRendered(p, sessionId, false);
+          if (ok) renderedAny = true;
+        }
       }
+      if (renderedAny && sessionId === renderSessionId) syncPageFlipImages();
     }
 
     async function runBackgroundCache(sessionId) {
@@ -2086,6 +2184,7 @@
         return;
       }
       cachePill.classList.add('visible');
+      bgSyncCounter = 0;
 
       while (sessionId === renderSessionId && pageUrlMap.size < totalPDFPages) {
         const curIdx = pageFlip ? pageFlip.getCurrentPageIndex() : lastReadPageIndex;
@@ -2099,11 +2198,17 @@
         }
         if (nextPage === -1) break;
         cachePill.textContent = `Menyimpan halaman offline (${pageUrlMap.size}/${totalPDFPages})`;
-        await ensurePageRendered(nextPage, sessionId);
+        await ensurePageRendered(nextPage, sessionId, false);
+        bgSyncCounter++;
+        // Update canvas PageFlip secara berkala agar halaman baru langsung tersedia tanpa flicker
+        if (bgSyncCounter % 6 === 0 || Math.abs(nextPage - centerPage) <= 2) {
+          syncPageFlipImages();
+        }
         await new Promise(r => setTimeout(r, 20));
       }
 
       if (sessionId === renderSessionId) {
+        syncPageFlipImages();
         cachePill.textContent = `Semua ${totalPDFPages} halaman tersimpan offline ✓`;
         setTimeout(() => { if (sessionId === renderSessionId) cachePill.classList.remove('visible'); }, 1800);
       }
@@ -2147,7 +2252,7 @@
         for (let i = 0; i < needInitial.length; i++) {
           if (sessionId !== renderSessionId) return;
           loadingText.textContent = `Menyiapkan tampilan awal (${i + 1}/${needInitial.length})...`;
-          await ensurePageRendered(needInitial[i], sessionId);
+          await ensurePageRendered(needInitial[i], sessionId, false);
         }
 
         const frontUrl = pageUrlMap.get(1) || record.coverThumb;
@@ -2180,7 +2285,7 @@
     }
 
     /* =========================================================
-       UKURAN RESPONSIVE & BUILD StPageFlip
+       UKURAN RESPONSIVE & BUILD StPageFlip (CANVAS MODE)
     ========================================================= */
     function isSinglePageLayout() { return window.innerWidth < 768 || window.innerHeight > window.innerWidth; }
 
@@ -2261,30 +2366,6 @@
       bookWrap.style.height = wrapH + 'px';
       bookWrap.classList.toggle('single-mode', single);
 
-      const frag = document.createDocumentFragment();
-      flipPageMap.forEach((pdfPageNum) => {
-        const div = document.createElement('div');
-        div.className = 'pf-page';
-        if (pdfPageNum > 0) {
-          div.dataset.pdfPage = String(pdfPageNum);
-          const url = pageUrlMap.get(pdfPageNum);
-          const img = document.createElement('img');
-          if (url) { img.src = url; div.classList.add('loaded'); }
-          div.appendChild(img);
-          const ph = document.createElement('div');
-          ph.className = 'pf-placeholder';
-          ph.textContent = `Halaman ${pdfPageNum}`;
-          div.appendChild(ph);
-        } else {
-          div.classList.add('loaded');
-          const img = document.createElement('img');
-          img.src = endpaperUrl;
-          div.appendChild(img);
-        }
-        frag.appendChild(div);
-      });
-      bookEl.appendChild(frag);
-
       pageFlip = new St.PageFlip(bookEl, {
         width: pageW, height: pageH, size: 'fixed',
         minWidth: pageW, maxWidth: pageW, minHeight: pageH, maxHeight: pageH,
@@ -2293,8 +2374,14 @@
         showCover: true, mobileScrollSupport: false, swipeDistance: 28
       });
 
-      pageFlip.loadFromHTML(bookEl.querySelectorAll('.pf-page'));
+      pageFlip.loadFromImages(buildFlipImageUrls());
       lastReadPageIndex = Math.max(1, Math.min(flipPageCount - 2, initialLastReadIdx));
+
+      pageFlip.on('changeState', (e) => {
+        if (e.data === 'read' && pendingImageSync) {
+          syncPageFlipImages();
+        }
+      });
 
       pageFlip.on('flip', (e) => {
         const idx = e.data;
@@ -2418,6 +2505,11 @@
         zoomViewport.classList.remove('hidden');
         zoomControls.style.display = 'inline-flex';
         hint.textContent = 'Geser untuk balik halaman · Cubit / ketuk 2× untuk zoom HD';
+        requestAnimationFrame(() => {
+          if (pageFlip && !bookClosed) {
+            try { pageFlip.update(); } catch (e) {}
+          }
+        });
       }
       updateUI();
       updateBookmarkRibbonUI();
