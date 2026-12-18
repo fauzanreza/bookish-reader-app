@@ -47,14 +47,8 @@
       background-image:
         radial-gradient(circle at 18% 28%, rgba(30,15,5,0.22) 0%, transparent 7%),
         radial-gradient(circle at 72% 62%, rgba(30,15,5,0.16) 0%, transparent 6%),
-        repeating-linear-gradient(90deg,
-          transparent 0px, transparent 2px,
-          rgba(35,20,8,0.13) 2px, rgba(35,20,8,0.13) 3px,
-          transparent 3px, transparent 9px),
-        repeating-linear-gradient(0deg,
-          transparent 0px, transparent 60px,
-          rgba(35,20,8,0.10) 60px, rgba(35,20,8,0.10) 62px,
-          transparent 62px, transparent 120px),
+        repeating-linear-gradient(90deg, transparent 0px, transparent 2px, rgba(35,20,8,0.13) 2px, rgba(35,20,8,0.13) 3px, transparent 3px, transparent 9px),
+        repeating-linear-gradient(0deg, transparent 0px, transparent 60px, rgba(35,20,8,0.10) 60px, rgba(35,20,8,0.10) 62px, transparent 62px, transparent 120px),
         radial-gradient(ellipse at 50% 12%, rgba(255,200,120,0.30) 0%, transparent 55%),
         radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(0,0,0,0.65) 100%),
         linear-gradient(135deg, #8b5a2b 0%, #6b4423 45%, #4a2f18 100%);
@@ -62,10 +56,7 @@
     body.bg-walnut {
       background-color: #24160d;
       background-image:
-        repeating-linear-gradient(90deg,
-          transparent 0px, transparent 3px,
-          rgba(10,5,2,0.22) 3px, rgba(10,5,2,0.22) 4px,
-          transparent 4px, transparent 11px),
+        repeating-linear-gradient(90deg, transparent 0px, transparent 3px, rgba(10,5,2,0.22) 3px, rgba(10,5,2,0.22) 4px, transparent 4px, transparent 11px),
         radial-gradient(ellipse at 50% 15%, rgba(255,190,130,0.14) 0%, transparent 55%),
         radial-gradient(ellipse at 50% 50%, transparent 25%, rgba(0,0,0,0.78) 100%),
         linear-gradient(145deg, #3c2415 0%, #26160c 50%, #150c06 100%);
@@ -106,6 +97,16 @@
       background-position: center;
     }
 
+    /* ===== EYE-CARE READING FILTERS (APPLIES TO BOOK & HD ZOOM CANVAS) ===== */
+    body.read-sepia #book,
+    body.read-sepia #hdZoomCanvas {
+      filter: sepia(0.36) brightness(0.95) contrast(0.96);
+    }
+    body.read-night #book,
+    body.read-night #hdZoomCanvas {
+      filter: invert(0.90) hue-rotate(180deg) brightness(0.92) contrast(0.95);
+    }
+
     /* ===== SHARED VIEWS ===== */
     .view {
       position: fixed;
@@ -116,11 +117,7 @@
       padding: max(12px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
       transition: opacity 0.28s ease, transform 0.28s ease;
     }
-    .view.hidden {
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(0.98);
-    }
+    .view.hidden { opacity: 0; pointer-events: none; transform: scale(0.98); }
 
     /* ===== SHARED MINIMALIST GLASS DOCK & BUTTONS ===== */
     .dock {
@@ -130,19 +127,16 @@
       gap: 4px;
       padding: 5px 6px;
       border-radius: 999px;
-      background: rgba(18, 14, 11, 0.54);
+      background: rgba(18, 14, 11, 0.56);
       border: 1px solid rgba(255, 245, 232, 0.14);
       backdrop-filter: blur(20px) saturate(140%);
       -webkit-backdrop-filter: blur(20px) saturate(140%);
-      box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.28),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       flex-shrink: 0;
       z-index: 30;
     }
     .dock-divider {
-      width: 1px;
-      height: 18px;
+      width: 1px; height: 18px;
       background: rgba(255, 245, 232, 0.14);
       margin: 0 2px;
     }
@@ -165,13 +159,9 @@
       white-space: nowrap;
     }
     .btn svg {
-      width: 15px;
-      height: 15px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      width: 15px; height: 15px;
+      stroke: currentColor; fill: none;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
       flex-shrink: 0;
     }
     .btn:hover { background: rgba(255, 248, 238, 0.13); color: #fff; }
@@ -181,373 +171,281 @@
     .btn.primary {
       background: rgba(245, 174, 72, 0.24);
       border-color: rgba(245, 186, 98, 0.38);
-      color: #fde8c4;
-      font-weight: 600;
+      color: #fde8c4; font-weight: 600;
     }
-    .btn.primary:hover {
-      background: rgba(245, 174, 72, 0.36);
-      border-color: rgba(245, 186, 98, 0.58);
-      color: #fff6e6;
+    .btn.primary:hover { background: rgba(245, 174, 72, 0.36); color: #fff6e6; }
+    .btn.active-dot {
+      color: #fcd38d;
+      background: rgba(245, 174, 72, 0.18);
     }
-    .btn.icon-only {
-      width: 32px;
-      height: 32px;
-      padding: 0;
-    }
+    .btn.icon-only { width: 32px; height: 32px; padding: 0; }
 
-    /* ===== BACKGROUND PICKER POPOVER ===== */
-    .bg-panel {
+    /* ===== FLOATING POPOVER PANELS (BG & COZY AUDIO/MODE) ===== */
+    .popover {
       position: fixed;
       top: calc(max(12px, env(safe-area-inset-top)) + 58px);
       left: 50%;
       transform: translateX(-50%) translateY(-8px) scale(0.97);
-      width: min(290px, calc(100vw - 28px));
+      width: min(304px, calc(100vw - 24px));
       padding: 14px;
       border-radius: 18px;
-      background: rgba(18, 14, 11, 0.88);
+      background: rgba(18, 14, 11, 0.90);
       border: 1px solid rgba(255, 245, 232, 0.16);
       backdrop-filter: blur(24px) saturate(140%);
       -webkit-backdrop-filter: blur(24px) saturate(140%);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.58);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.62);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 90;
     }
-    .bg-panel.open {
+    .popover.open {
       opacity: 1;
       pointer-events: auto;
       transform: translateX(-50%) translateY(0) scale(1);
     }
-    .bg-panel-title {
-      font-size: 10.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: rgba(255, 240, 220, 0.52);
-      margin-bottom: 10px;
-      padding-left: 2px;
+    .pop-title {
+      font-size: 10.5px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.12em; color: rgba(255, 240, 220, 0.52);
+      margin-bottom: 9px; padding-left: 2px;
     }
-    .bg-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
+    .pop-sep {
+      height: 1px;
+      background: rgba(255, 245, 232, 0.10);
+      margin: 12px 0;
     }
+
+    .bg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
     .bg-swatch {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      padding: 7px 4px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      background: rgba(255, 255, 255, 0.04);
-      color: rgba(255, 245, 232, 0.80);
-      font-size: 11px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.18s ease;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      padding: 7px 4px; border-radius: 12px; border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.04); color: rgba(255, 245, 232, 0.80);
+      font-size: 11px; font-weight: 500; cursor: pointer; transition: all 0.18s ease;
     }
     .bg-swatch:hover { background: rgba(255, 255, 255, 0.10); color: #fff; }
-    .bg-swatch.active {
-      border-color: rgba(245, 180, 80, 0.65);
-      background: rgba(245, 174, 72, 0.16);
-      color: #fde8c4;
-    }
-    .bg-swatch-dot {
-      width: 36px; height: 22px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
-    }
-    .bg-custom-row {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 245, 232, 0.10);
-    }
+    .bg-swatch.active { border-color: rgba(245, 180, 80, 0.65); background: rgba(245, 174, 72, 0.16); color: #fde8c4; }
+    .bg-swatch-dot { width: 36px; height: 22px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.20); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35); }
+    .bg-custom-row { display: flex; gap: 6px; align-items: center; padding-top: 10px; border-top: 1px solid rgba(255, 245, 232, 0.10); }
     .bg-color-label, .bg-img-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      flex: 1;
-      padding: 7px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 245, 232, 0.12);
-      background: rgba(255, 255, 255, 0.06);
-      color: rgba(255, 247, 236, 0.88);
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.18s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: 1;
+      padding: 7px 10px; border-radius: 999px; border: 1px solid rgba(255, 245, 232, 0.12);
+      background: rgba(255, 255, 255, 0.06); color: rgba(255, 247, 236, 0.88);
+      font-size: 12px; font-weight: 500; cursor: pointer; transition: background 0.18s;
     }
     .bg-color-label:hover, .bg-img-btn:hover { background: rgba(255, 255, 255, 0.14); }
-    .bg-color-label input[type="color"] {
-      width: 18px; height: 18px;
-      border: none; background: transparent;
-      cursor: pointer; padding: 0;
+    .bg-color-label input[type="color"] { width: 18px; height: 18px; border: none; background: transparent; cursor: pointer; padding: 0; }
+    .bg-img-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Cozy Audio & Eye-care pills */
+    .pill-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .pill-row.cols-4 { grid-template-columns: repeat(2, 1fr); }
+    .opt-pill {
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 8px 6px; border-radius: 12px;
+      border: 1px solid rgba(255, 245, 232, 0.10);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 245, 232, 0.84);
+      font-size: 11.5px; font-weight: 500; cursor: pointer;
+      transition: all 0.16s ease;
     }
-    .bg-img-btn svg {
-      width: 14px; height: 14px;
-      stroke: currentColor; fill: none;
-      stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+    .opt-pill:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    .opt-pill.active {
+      border-color: rgba(245, 180, 80, 0.70);
+      background: rgba(245, 174, 72, 0.20);
+      color: #fde8c4; font-weight: 600;
     }
+    .slider-row {
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 10px; font-size: 11.5px; color: rgba(255, 240, 220, 0.72);
+    }
+    .slider-row input[type="range"] {
+      flex: 1; accent-color: #f5b450; cursor: pointer;
+    }
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 10px; font-size: 12px; color: rgba(255, 245, 232, 0.86);
+    }
+    .switch {
+      position: relative; width: 38px; height: 22px;
+      background: rgba(255,255,255,0.16); border-radius: 99px;
+      cursor: pointer; transition: background 0.2s; border: none;
+    }
+    .switch::after {
+      content: ''; position: absolute; top: 3px; left: 3px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #fff; transition: transform 0.2s;
+    }
+    .switch.on { background: #d98a2b; }
+    .switch.on::after { transform: translateX(16px); }
 
     /* =========================================================
        VIEW 1: LIBRARY / RAK BUKU (HALAMAN UTAMA)
     ========================================================= */
     .lib-header {
-      width: 100%;
-      max-width: 960px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-      flex-shrink: 0;
+      width: 100%; max-width: 960px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 10px; flex-wrap: wrap; flex-shrink: 0;
     }
+    .lib-brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .lib-brand {
-      display: flex;
-      flex-direction: column;
-      padding: 4px 12px;
-      border-radius: 14px;
-      background: rgba(18, 14, 11, 0.36);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      display: flex; flex-direction: column; padding: 4px 12px; border-radius: 14px;
+      background: rgba(18, 14, 11, 0.40);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     }
     .lib-brand h1 {
       font-family: Georgia, 'Times New Roman', serif;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      color: #fff6e8;
-      line-height: 1.15;
+      font-size: 20px; font-weight: 700; letter-spacing: 0.02em; color: #fff6e8; line-height: 1.15;
     }
-    .lib-brand span {
-      font-size: 11px;
-      color: rgba(255, 240, 220, 0.65);
-      letter-spacing: 0.04em;
+    .lib-brand span { font-size: 11px; color: rgba(255, 240, 220, 0.68); letter-spacing: 0.03em; }
+
+    .streak-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 11px; border-radius: 999px;
+      background: rgba(245, 166, 45, 0.18);
+      border: 1px solid rgba(245, 186, 98, 0.30);
+      backdrop-filter: blur(12px);
+      font-size: 11.5px; font-weight: 600; color: #fde8c4;
     }
+    .streak-pill svg { width: 13px; height: 13px; stroke: #f5b450; fill: rgba(245,180,80,0.35); stroke-width: 1.8; }
+
+    /* Search & Sort bar di Rak Buku */
+    .lib-search-row {
+      width: 100%; max-width: 960px;
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 10px; flex-shrink: 0;
+    }
+    .lib-search-row.hidden { display: none; }
+    .search-box {
+      flex: 1; display: flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(18, 14, 11, 0.48);
+      border: 1px solid rgba(255, 245, 232, 0.14);
+      backdrop-filter: blur(14px);
+    }
+    .search-box svg { width: 14px; height: 14px; stroke: rgba(255,245,232,0.55); fill: none; stroke-width: 2; flex-shrink: 0; }
+    .search-box input {
+      width: 100%; border: none; background: transparent; outline: none;
+      color: #fff6ea; font-size: 12.5px;
+    }
+    .search-box input::placeholder { color: rgba(255, 240, 220, 0.45); }
+    .sort-select {
+      padding: 8px 12px; border-radius: 999px;
+      background: rgba(18, 14, 11, 0.56);
+      border: 1px solid rgba(255, 245, 232, 0.14);
+      color: #fff6ea; font-size: 12px; outline: none; cursor: pointer;
+    }
+    .sort-select option { background: #1e1611; color: #fff6ea; }
 
     .shelf-scroll {
-      width: 100%;
-      max-width: 960px;
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      overflow-x: hidden;
-      padding: 8px 4px 28px;
+      width: 100%; max-width: 960px; flex: 1; min-height: 0;
+      overflow-y: auto; overflow-x: hidden; padding: 6px 4px 28px;
       -webkit-overflow-scrolling: touch;
     }
     .shelf-scroll::-webkit-scrollbar { width: 5px; }
-    .shelf-scroll::-webkit-scrollbar-thumb {
-      background: rgba(255, 235, 210, 0.20);
-      border-radius: 99px;
-    }
+    .shelf-scroll::-webkit-scrollbar-thumb { background: rgba(255, 235, 210, 0.20); border-radius: 99px; }
 
-    .shelf-row {
-      position: relative;
-      margin-bottom: 34px;
-      padding: 0 12px;
-    }
+    .shelf-row { position: relative; margin-bottom: 34px; padding: 0 12px; }
     .shelf-books {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px 16px;
-      align-items: end;
-      padding: 6px 6px 0;
-      position: relative;
-      z-index: 2;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px 16px; align-items: end; padding: 6px 6px 0; position: relative; z-index: 2;
     }
     .shelf-plank {
-      position: relative;
-      height: 18px;
-      margin-top: -2px;
+      position: relative; height: 18px; margin-top: -2px;
       border-radius: 4px 4px 8px 8px;
-      background: linear-gradient(180deg,
-        #9b6b3e 0%,
-        #754c28 38%,
-        #4e3017 75%,
-        #331e0d 100%);
-      box-shadow:
-        0 14px 24px rgba(0, 0, 0, 0.55),
-        0 4px 8px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 225, 185, 0.30);
+      background: linear-gradient(180deg, #9b6b3e 0%, #754c28 38%, #4e3017 75%, #331e0d 100%);
+      box-shadow: 0 14px 24px rgba(0, 0, 0, 0.55), 0 4px 8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 225, 185, 0.30);
       z-index: 1;
     }
     .shelf-plank::after {
-      content: '';
-      position: absolute;
-      left: 8px; right: 8px; bottom: -10px;
-      height: 10px;
+      content: ''; position: absolute; left: 8px; right: 8px; bottom: -10px; height: 10px;
       background: radial-gradient(ellipse at 50% 0%, rgba(0,0,0,0.45) 0%, transparent 78%);
       pointer-events: none;
     }
 
     .shelf-book {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      cursor: pointer;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-      user-select: none;
+      position: relative; display: flex; flex-direction: column; align-items: center;
+      cursor: pointer; transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); user-select: none;
     }
     .shelf-book:hover { transform: translateY(-6px); }
     .shelf-book:active { transform: translateY(-2px) scale(0.98); }
 
     .shelf-cover-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 0.72;
-      border-radius: 3px 6px 6px 3px;
-      overflow: hidden;
-      background: #2b211a;
-      box-shadow:
-        -4px 0 0 var(--card-spine, #2a1a10),
-        0 10px 22px rgba(0, 0, 0, 0.55),
-        0 2px 4px rgba(0, 0, 0, 0.4);
+      position: relative; width: 100%; aspect-ratio: 0.72;
+      border-radius: 3px 6px 6px 3px; overflow: hidden; background: #2b211a;
+      box-shadow: -4px 0 0 var(--card-spine, #2a1a10), 0 10px 22px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.4);
     }
-    .shelf-cover-wrap img {
-      width: 100%; height: 100%;
-      object-fit: cover; display: block;
-    }
+    .shelf-cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .shelf-cover-wrap::after {
-      content: '';
-      position: absolute; inset: 0;
+      content: ''; position: absolute; inset: 0;
       background:
         linear-gradient(90deg, rgba(0,0,0,0.28) 0%, rgba(255,255,255,0.16) 4%, rgba(0,0,0,0.12) 7%, transparent 13%),
         linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 48%, rgba(0,0,0,0.18) 100%);
       pointer-events: none;
     }
-
-    .shelf-progress {
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 3.5px;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 3;
-    }
-    .shelf-progress-bar {
-      height: 100%;
-      background: linear-gradient(90deg, #f59e0b, #fde08d);
-      border-radius: 0 2px 2px 0;
-    }
+    .shelf-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3.5px; background: rgba(0, 0, 0, 0.45); z-index: 3; }
+    .shelf-progress-bar { height: 100%; background: linear-gradient(90deg, #f59e0b, #fde08d); border-radius: 0 2px 2px 0; }
     .shelf-badge {
-      position: absolute;
-      left: 6px; bottom: 8px;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: rgba(15, 11, 8, 0.72);
-      backdrop-filter: blur(6px);
-      font-size: 9.5px; font-weight: 600;
-      color: #f8ead6;
-      z-index: 3;
+      position: absolute; left: 6px; bottom: 8px; padding: 2px 6px; border-radius: 6px;
+      background: rgba(15, 11, 8, 0.72); backdrop-filter: blur(6px);
+      font-size: 9.5px; font-weight: 600; color: #f8ead6; z-index: 3;
     }
-    .shelf-del {
-      position: absolute;
-      top: 5px; right: 5px;
-      width: 24px; height: 24px;
-      border-radius: 50%;
+    .shelf-card-actions {
+      position: absolute; top: 5px; right: 5px; display: flex; gap: 4px; z-index: 4;
+    }
+    .shelf-mini-btn {
+      width: 24px; height: 24px; border-radius: 50%;
       border: 1px solid rgba(255,255,255,0.20);
-      background: rgba(18, 12, 10, 0.72);
-      color: rgba(255, 240, 225, 0.85);
+      background: rgba(18, 12, 10, 0.72); color: rgba(255, 240, 225, 0.88);
       display: flex; align-items: center; justify-content: center;
-      cursor: pointer; z-index: 4; opacity: 0.85;
-      transition: background 0.16s, transform 0.16s;
+      cursor: pointer; transition: background 0.16s, transform 0.16s;
     }
-    .shelf-del:hover { background: rgba(200, 45, 45, 0.88); color: #fff; transform: scale(1.08); }
-    .shelf-del svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+    .shelf-mini-btn:hover { background: rgba(245, 174, 72, 0.85); color: #1a120c; transform: scale(1.08); }
+    .shelf-mini-btn.del:hover { background: rgba(200, 45, 45, 0.90); color: #fff; }
+    .shelf-mini-btn svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
 
     .shelf-meta { width: 100%; margin-top: 8px; text-align: center; padding: 0 2px; }
     .shelf-title {
-      font-size: 11.5px; font-weight: 600;
-      color: #fff6ea;
+      font-size: 11.5px; font-weight: 600; color: #fff6ea;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      line-height: 1.25;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.25;
     }
 
     .empty-shelf {
-      margin: 36px auto 0;
-      max-width: 340px;
-      padding: 28px 22px;
-      border-radius: 22px;
-      background: rgba(18, 14, 11, 0.50);
-      border: 1px solid rgba(255, 245, 232, 0.14);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      text-align: center;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      margin: 30px auto 0; max-width: 340px; padding: 28px 22px; border-radius: 22px;
+      background: rgba(18, 14, 11, 0.52); border: 1px solid rgba(255, 245, 232, 0.14);
+      backdrop-filter: blur(18px); text-align: center; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
     }
-    .empty-shelf svg {
-      width: 44px; height: 44px;
-      stroke: #f5c372; fill: none; stroke-width: 1.4;
-      margin-bottom: 12px; opacity: 0.9;
-    }
+    .empty-shelf svg { width: 44px; height: 44px; stroke: #f5c372; fill: none; stroke-width: 1.4; margin-bottom: 12px; opacity: 0.9; }
     .empty-shelf h2 { font-family: Georgia, serif; font-size: 18px; color: #fff5e6; margin-bottom: 8px; }
     .empty-shelf p { font-size: 12.5px; line-height: 1.5; color: rgba(255, 240, 220, 0.72); margin-bottom: 18px; }
     .empty-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 
-    @media (min-width: 640px) {
-      .shelf-books { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 24px; }
-    }
-    @media (min-width: 900px) {
-      .shelf-books { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 28px; }
-    }
+    @media (min-width: 640px) { .shelf-books { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 24px; } }
+    @media (min-width: 900px) { .shelf-books { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 28px; } }
 
     /* =========================================================
        VIEW 2: INTERACTIVE 3D BOOK READER
     ========================================================= */
     .reader-top {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      margin-bottom: 10px;
-      flex-shrink: 0;
+      width: 100%; display: flex; align-items: center; justify-content: center;
+      position: relative; margin-bottom: 10px; flex-shrink: 0;
     }
-
     .cache-pill {
-      position: fixed;
-      top: calc(max(12px, env(safe-area-inset-top)) + 52px);
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(18, 14, 11, 0.68);
-      border: 1px solid rgba(255, 245, 232, 0.14);
-      backdrop-filter: blur(12px);
-      font-size: 10.5px;
-      color: rgba(253, 232, 196, 0.88);
-      z-index: 40;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
+      position: fixed; top: calc(max(12px, env(safe-area-inset-top)) + 52px); left: 50%;
+      transform: translateX(-50%); padding: 4px 12px; border-radius: 999px;
+      background: rgba(18, 14, 11, 0.70); border: 1px solid rgba(255, 245, 232, 0.14);
+      backdrop-filter: blur(12px); font-size: 10.5px; color: rgba(253, 232, 196, 0.90);
+      z-index: 40; opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
     }
     .cache-pill.visible { opacity: 1; }
 
     .book-stage {
-      width: 100%;
-      flex: 1;
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 0;
-      overflow: hidden;
+      width: 100%; flex: 1; position: relative;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 0; overflow: hidden;
     }
     .book-stage::after {
-      content: ''; position: absolute; bottom: 4px; left: 50%;
-      transform: translateX(-50%);
+      content: ''; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
       width: 78%; max-width: 760px; height: 54px;
       background: radial-gradient(ellipse, rgba(0,0,0,0.48) 0%, transparent 72%);
       filter: blur(14px); pointer-events: none; z-index: 0;
@@ -555,82 +453,57 @@
 
     /* ===== TRUE 3D CLOSED BOOK (6 FACES) ===== */
     .closed-book-wrap {
-      position: absolute; inset: 0;
-      display: flex; align-items: center; justify-content: center;
-      perspective: 2200px;
-      transition: opacity 0.38s ease, transform 0.38s ease;
-      z-index: 5;
-      cursor: grab;
-      user-select: none;
-      touch-action: none;
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      perspective: 2200px; transition: opacity 0.38s ease, transform 0.38s ease;
+      z-index: 5; cursor: grab; user-select: none; touch-action: none;
     }
     .closed-book-wrap.dragging { cursor: grabbing; }
     .closed-book-wrap.hidden { opacity: 0; pointer-events: none; transform: scale(0.88); }
 
     .closed-book {
-      position: relative;
-      width: var(--book-w);
-      height: var(--book-h);
-      transform-style: preserve-3d;
-      will-change: transform;
-      cursor: pointer;
+      position: relative; width: var(--book-w); height: var(--book-h);
+      transform-style: preserve-3d; will-change: transform; cursor: pointer;
       transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .closed-book.no-transition { transition: none; }
 
-    .book-face {
-      position: absolute; top: 0; left: 0;
-      backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    }
+    .book-face { position: absolute; top: 0; left: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
     .book-face-front {
       width: var(--book-w); height: var(--book-h);
       transform: translateZ(calc(var(--book-d) / 2));
-      border-radius: 2px 5px 5px 2px;
-      overflow: hidden; background: #fff;
+      border-radius: 2px 5px 5px 2px; overflow: hidden; background: #fff;
       box-shadow: inset 10px 0 18px rgba(0,0,0,0.22), 0 0 0 1px rgba(0,0,0,0.35);
     }
     .book-face-front::after {
       content: ''; position: absolute; inset: 0;
-      background:
-        linear-gradient(90deg, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.14) 2.5%, rgba(0,0,0,0.10) 4%, transparent 7%),
+      background: linear-gradient(90deg, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.14) 2.5%, rgba(0,0,0,0.10) 4%, transparent 7%),
         linear-gradient(135deg, rgba(255,255,255,0.14) 0%, transparent 45%, rgba(0,0,0,0.10) 100%);
       pointer-events: none;
     }
     .book-face-back {
       width: var(--book-w); height: var(--book-h);
       transform: rotateY(180deg) translateZ(calc(var(--book-d) / 2));
-      border-radius: 5px 2px 2px 5px;
-      overflow: hidden; background: #fff;
+      border-radius: 5px 2px 2px 5px; overflow: hidden; background: #fff;
       box-shadow: inset -10px 0 18px rgba(0,0,0,0.22), 0 0 0 1px rgba(0,0,0,0.35);
     }
     .book-face-back::after {
       content: ''; position: absolute; inset: 0;
-      background:
-        linear-gradient(270deg, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.12) 2.5%, rgba(0,0,0,0.08) 4%, transparent 7%),
+      background: linear-gradient(270deg, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.12) 2.5%, rgba(0,0,0,0.08) 4%, transparent 7%),
         linear-gradient(225deg, rgba(255,255,255,0.10) 0%, transparent 50%, rgba(0,0,0,0.12) 100%);
       pointer-events: none;
     }
-    .book-face-front img, .book-face-back img {
-      width: 100%; height: 100%;
-      object-fit: cover; display: block;
-      pointer-events: none; -webkit-user-drag: none;
-    }
+    .book-face-front img, .book-face-back img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }
     .book-face-spine {
       width: var(--book-d); height: var(--book-h);
       transform: translateX(calc(var(--book-d) / -2)) rotateY(-90deg);
-      background: linear-gradient(to right,
-        var(--spine-dark) 0%, var(--spine-light) 18%,
-        var(--spine-color) 50%, var(--spine-light) 82%, var(--spine-dark) 100%);
+      background: linear-gradient(to right, var(--spine-dark) 0%, var(--spine-light) 18%, var(--spine-color) 50%, var(--spine-light) 82%, var(--spine-dark) 100%);
       box-shadow: inset 0 8px 14px rgba(0,0,0,0.35), inset 0 -8px 14px rgba(0,0,0,0.45), 0 0 0 1px rgba(0,0,0,0.4);
-      border-radius: 2px;
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      border-radius: 2px; display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
     .spine-title {
-      writing-mode: vertical-rl; text-orientation: mixed;
-      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--spine-text);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      max-height: 82%; pointer-events: none;
+      writing-mode: vertical-rl; text-orientation: mixed; font-size: 10px;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--spine-text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 82%; pointer-events: none;
     }
     .book-face-right {
       width: var(--book-d); height: var(--book-h);
@@ -660,39 +533,28 @@
       box-shadow: inset 14px 0 18px rgba(0,0,0,0.28);
     }
 
-    /* ===== OPEN BOOK + HD VECTOR ZOOM + FLICK PAN ===== */
+    /* ===== OPEN BOOK + PHYSICAL BOOKMARK RIBBON + HD VECTOR ZOOM ===== */
     .zoom-viewport {
-      position: relative;
-      width: 100%; height: 100%;
+      position: relative; width: 100%; height: 100%;
       display: flex; align-items: center; justify-content: center;
-      z-index: 2;
-      transition: opacity 0.35s ease, transform 0.35s ease;
-      touch-action: none;
+      z-index: 2; transition: opacity 0.35s ease, transform 0.35s ease; touch-action: none;
     }
     .zoom-viewport.hidden { opacity: 0; pointer-events: none; transform: scale(0.95); }
-
-    .zoom-layer {
-      position: relative;
-      transform-origin: center center;
-      will-change: transform;
-    }
+    .zoom-layer { position: relative; transform-origin: center center; will-change: transform; }
 
     .book-wrap { position: relative; z-index: 2; }
     .book-wrap::before, .book-wrap::after {
-      content: ''; position: absolute; top: 6px; bottom: 6px;
-      z-index: 1; pointer-events: none;
+      content: ''; position: absolute; top: 6px; bottom: 6px; z-index: 1; pointer-events: none;
       transition: width 0.3s ease, left 0.3s ease, right 0.3s ease;
     }
     .book-wrap::before {
-      width: var(--open-left-thick); left: calc(var(--open-left-thick) * -1);
-      border-radius: 3px 0 0 3px;
+      width: var(--open-left-thick); left: calc(var(--open-left-thick) * -1); border-radius: 3px 0 0 3px;
       background: repeating-linear-gradient(to right, rgba(0,0,0,0.14) 0px, rgba(0,0,0,0.14) 1px, transparent 1px, transparent 3px),
         linear-gradient(to right, var(--edge-dark), var(--edge-light), var(--edge-base));
       box-shadow: inset 2px 0 5px rgba(0,0,0,0.18), -3px 3px 10px rgba(0,0,0,0.42);
     }
     .book-wrap::after {
-      width: var(--open-right-thick); right: calc(var(--open-right-thick) * -1);
-      border-radius: 0 3px 3px 0;
+      width: var(--open-right-thick); right: calc(var(--open-right-thick) * -1); border-radius: 0 3px 3px 0;
       background: repeating-linear-gradient(to left, rgba(0,0,0,0.14) 0px, rgba(0,0,0,0.14) 1px, transparent 1px, transparent 3px),
         linear-gradient(to left, var(--edge-dark), var(--edge-light), var(--edge-base));
       box-shadow: inset -2px 0 5px rgba(0,0,0,0.18), 3px 3px 10px rgba(0,0,0,0.42);
@@ -700,74 +562,105 @@
     .book-wrap.single-mode::before { display: none; }
     .book-wrap.single-mode::after { width: 5px; right: -5px; }
 
-    #book {
+    /* Pita pembatas buku fisik (crimson silk ribbon) */
+    .bookmark-ribbon {
+      position: absolute;
+      top: -4px;
+      right: 18px;
+      width: 24px;
+      height: 54px;
+      z-index: 12;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 0;
+      transform: translateY(-30px);
+      opacity: 0.52;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .bookmark-ribbon:hover { transform: translateY(-16px); opacity: 0.9; }
+    .bookmark-ribbon.saved {
+      transform: translateY(0px);
+      opacity: 1;
+    }
+    .bookmark-ribbon svg {
       width: 100%; height: 100%;
-      border-radius: 4px; overflow: hidden;
-      box-shadow: 0 22px 55px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.06);
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.42));
     }
 
-    /* DOM pages untuk StPageFlip HTML mode (progressive & cached!) */
+    #book {
+      width: 100%; height: 100%; border-radius: 4px; overflow: hidden;
+      box-shadow: 0 22px 55px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.06);
+      transition: filter 0.3s ease;
+    }
     .pf-page {
-      width: 100%;
-      height: 100%;
-      background: #faf6ec;
-      overflow: hidden;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 100%; height: 100%; background: #faf6ec; overflow: hidden;
+      position: relative; display: flex; align-items: center; justify-content: center;
     }
-    .pf-page img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      pointer-events: none;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
+    .pf-page img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
     .pf-placeholder {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      color: rgba(60, 48, 36, 0.45);
-      font-size: 13px;
-      font-family: Georgia, serif;
-      pointer-events: none;
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px;
+      color: rgba(60, 48, 36, 0.45); font-size: 13px; font-family: Georgia, serif; pointer-events: none;
     }
     .pf-page.loaded .pf-placeholder { display: none; }
 
-    /* HD Vector Canvas saat di-zoom (> 100%): teks 100% tajam tanpa blur! */
     #hdZoomCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 8;
-      pointer-events: none;
-      border-radius: 4px;
-      opacity: 0;
-      transition: opacity 0.14s ease;
+      position: absolute; inset: 0; width: 100%; height: 100%; z-index: 8;
+      pointer-events: none; border-radius: 4px; opacity: 0;
+      transition: opacity 0.14s ease, filter 0.3s ease;
     }
-    #hdZoomCanvas.visible {
-      opacity: 1;
-    }
+    #hdZoomCanvas.visible { opacity: 1; }
 
-    /* Overlay pan/flick aktif HANYA saat zoom > 1 */
-    .pan-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 15;
-      pointer-events: none;
-      cursor: grab;
-      touch-action: none;
-    }
+    .pan-overlay { position: absolute; inset: 0; z-index: 15; pointer-events: none; cursor: grab; touch-action: none; }
     .pan-overlay.active { pointer-events: auto; }
     .pan-overlay.panning { cursor: grabbing; }
+
+    /* ===== BOOKMARKS & STICKY NOTES DRAWER ===== */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px); z-index: 95;
+      opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .notes-drawer {
+      position: fixed; right: 0; top: 0; bottom: 0;
+      width: min(330px, 88vw);
+      padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+      background: rgba(20, 15, 12, 0.94);
+      border-left: 1px solid rgba(255, 245, 232, 0.14);
+      backdrop-filter: blur(24px);
+      z-index: 100;
+      display: flex; flex-direction: column; gap: 14px;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+    .notes-drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .drawer-head h3 { font-family: Georgia, serif; font-size: 16px; color: #fff5e6; }
+    .sticky-textarea {
+      width: 100%; min-height: 110px; padding: 12px;
+      border-radius: 12px; border: 1px solid rgba(245, 200, 110, 0.30);
+      background: rgba(255, 246, 214, 0.10);
+      color: #fff5e0; font-family: inherit; font-size: 13px; line-height: 1.5;
+      resize: vertical; outline: none;
+    }
+    .sticky-textarea:focus { border-color: #f5b450; background: rgba(255, 246, 214, 0.14); }
+    .drawer-list { display: flex; flex-direction: column; gap: 6px; }
+    .drawer-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 12px; border-radius: 11px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 245, 232, 0.08);
+      cursor: pointer; transition: background 0.16s;
+      text-align: left; color: #fff5e6; font-size: 12.5px;
+    }
+    .drawer-item:hover { background: rgba(245, 174, 72, 0.16); }
+    .drawer-item small { color: rgba(255, 240, 220, 0.55); font-size: 11px; display: block; margin-top: 2px; }
+    .drawer-empty { font-size: 12px; color: rgba(255, 240, 220, 0.45); font-style: italic; padding: 4px 2px; }
 
     /* ===== BOTTOM CONTROLS CAPSULE ===== */
     .controls-row {
@@ -784,19 +677,14 @@
       border-bottom: 1.5px solid rgba(255, 245, 232, 0.22);
       border-radius: 4px 4px 0 0; background: transparent;
       color: #fff8ee; font: inherit; font-weight: 600; text-align: center;
-      outline: none; transition: border-color 0.2s, background 0.2s;
-      -moz-appearance: textfield;
+      outline: none; transition: border-color 0.2s, background 0.2s; -moz-appearance: textfield;
     }
     .page-input:focus { border-bottom-color: #f5b450; background: rgba(245, 180, 80, 0.12); }
     .page-input::-webkit-outer-spin-button,
     .page-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     .page-input:disabled { opacity: 0.4; border-bottom-color: transparent; }
     .page-total { color: rgba(255, 245, 232, 0.55); user-select: none; white-space: nowrap; }
-
-    .zoom-badge {
-      min-width: 44px; padding: 5px 8px; font-size: 11.5px; font-weight: 600;
-      font-variant-numeric: tabular-nums; color: rgba(255, 245, 232, 0.85);
-    }
+    .zoom-badge { min-width: 44px; padding: 5px 8px; font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; color: rgba(255, 245, 232, 0.85); }
 
     .hint {
       margin-top: 7px; flex-shrink: 0; font-size: 11px; letter-spacing: 0.02em;
@@ -807,19 +695,14 @@
 
     /* ===== LOADING ===== */
     .loading {
-      position: fixed; inset: 0;
-      background: rgba(16, 11, 8, 0.88);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      display: none; align-items: center; justify-content: center;
-      flex-direction: column; gap: 16px;
-      z-index: 1000; font-size: 13px; letter-spacing: 0.02em; color: #f5e6d3;
+      position: fixed; inset: 0; background: rgba(16, 11, 8, 0.88);
+      backdrop-filter: blur(14px); display: none; align-items: center; justify-content: center;
+      flex-direction: column; gap: 16px; z-index: 1000; font-size: 13px; color: #f5e6d3;
     }
     .loading.active { display: flex; }
     .spinner {
-      width: 40px; height: 40px;
-      border: 2.5px solid rgba(255, 235, 210, 0.14);
-      border-top-color: #f5b450; border-radius: 50%;
-      animation: spin 0.85s linear infinite;
+      width: 40px; height: 40px; border: 2.5px solid rgba(255, 235, 210, 0.14);
+      border-top-color: #f5b450; border-radius: 50%; animation: spin 0.85s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -842,33 +725,27 @@
   <input type="file" id="fileInput" accept="application/pdf" multiple>
   <input type="file" id="bgImageInput" accept="image/*">
 
-  <!-- SHARED BACKGROUND SWITCHER POPOVER -->
-  <div class="bg-panel" id="bgPanel">
-    <div class="bg-panel-title">Suasana Meja</div>
+  <!-- POPOVER 1: BACKGROUND SWITCHER -->
+  <div class="popover" id="bgPanel">
+    <div class="pop-title">Suasana Meja</div>
     <div class="bg-grid" id="bgGrid">
       <button class="bg-swatch active" data-bg="bg-wood">
-        <span class="bg-swatch-dot" style="background: linear-gradient(135deg,#8b5a2b,#4a2f18);"></span>
-        <span>Kayu</span>
+        <span class="bg-swatch-dot" style="background: linear-gradient(135deg,#8b5a2b,#4a2f18);"></span><span>Kayu</span>
       </button>
       <button class="bg-swatch" data-bg="bg-walnut">
-        <span class="bg-swatch-dot" style="background: linear-gradient(135deg,#3c2415,#150c06);"></span>
-        <span>Walnut</span>
+        <span class="bg-swatch-dot" style="background: linear-gradient(135deg,#3c2415,#150c06);"></span><span>Walnut</span>
       </button>
       <button class="bg-swatch" data-bg="bg-library">
-        <span class="bg-swatch-dot" style="background: linear-gradient(135deg,#1f513b,#0b2218);"></span>
-        <span>Perpus</span>
+        <span class="bg-swatch-dot" style="background: linear-gradient(135deg,#1f513b,#0b2218);"></span><span>Perpus</span>
       </button>
       <button class="bg-swatch" data-bg="bg-marble">
-        <span class="bg-swatch-dot" style="background: linear-gradient(135deg,#f3f1ed,#d0cac0);"></span>
-        <span>Marmer</span>
+        <span class="bg-swatch-dot" style="background: linear-gradient(135deg,#f3f1ed,#d0cac0);"></span><span>Marmer</span>
       </button>
       <button class="bg-swatch" data-bg="bg-studio">
-        <span class="bg-swatch-dot" style="background: radial-gradient(#2c313c,#090a0d);"></span>
-        <span>Studio</span>
+        <span class="bg-swatch-dot" style="background: radial-gradient(#2c313c,#090a0d);"></span><span>Studio</span>
       </button>
       <button class="bg-swatch" data-bg="bg-midnight">
-        <span class="bg-swatch-dot" style="background: linear-gradient(135deg,#1d2b64,#080c1c);"></span>
-        <span>Malam</span>
+        <span class="bg-swatch-dot" style="background: linear-gradient(135deg,#1d2b64,#080c1c);"></span><span>Malam</span>
       </button>
     </div>
     <div class="bg-custom-row">
@@ -883,14 +760,81 @@
     </div>
   </div>
 
+  <!-- POPOVER 2: COZY AUDIO, EYE-CARE FILTER & HAPTICS -->
+  <div class="popover" id="moodPanel">
+    <div class="pop-title">Mode Kertas (Nyaman di Mata)</div>
+    <div class="pill-row" id="readModeGrid">
+      <button class="opt-pill active" data-mode="normal">Normal</button>
+      <button class="opt-pill" data-mode="sepia">Hangat</button>
+      <button class="opt-pill" data-mode="night">Malam</button>
+    </div>
+
+    <div class="pop-sep"></div>
+
+    <div class="pop-title">Suara Latar (100% Offline)</div>
+    <div class="pill-row cols-4" id="ambientGrid">
+      <button class="opt-pill active" data-amb="off">Mati</button>
+      <button class="opt-pill" data-amb="rain">Hujan</button>
+      <button class="opt-pill" data-amb="fire">Perapian</button>
+      <button class="opt-pill" data-amb="cafe">Fokus</button>
+    </div>
+    <div class="slider-row">
+      <span>Volume</span>
+      <input type="range" id="ambVolSlider" min="0" max="100" value="40">
+    </div>
+
+    <div class="pop-sep"></div>
+
+    <div class="toggle-row">
+      <span>Suara Balik Kertas</span>
+      <button class="switch on" id="sfxToggle" aria-label="Toggle suara balik kertas"></button>
+    </div>
+    <div class="toggle-row">
+      <span>Getaran Halus (Haptic)</span>
+      <button class="switch on" id="hapticToggle" aria-label="Toggle getaran halus"></button>
+    </div>
+  </div>
+
+  <!-- DRAWER: BOOKMARKS & STICKY NOTES -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="notes-drawer" id="notesDrawer">
+    <div class="drawer-head">
+      <h3>Pembatas & Catatan</h3>
+      <button class="btn icon-only" id="closeDrawerBtn" aria-label="Tutup">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div>
+      <div class="pop-title" id="notePageTitle">Catatan Halaman 1</div>
+      <textarea id="stickyNoteInput" class="sticky-textarea" placeholder="Tulis kutipan favorit atau catatan untuk halaman ini..."></textarea>
+    </div>
+
+    <div>
+      <div class="pop-title">Pita Pembatas (Bookmarks)</div>
+      <div class="drawer-list" id="bookmarksList"></div>
+    </div>
+
+    <div>
+      <div class="pop-title">Semua Catatan di Buku Ini</div>
+      <div class="drawer-list" id="notesList"></div>
+    </div>
+  </aside>
+
   <!-- =========================================================
        VIEW 1: LIBRARY / RAK BUKU (HALAMAN UTAMA)
   ========================================================= -->
   <section class="view" id="libraryView">
     <header class="lib-header">
-      <div class="lib-brand">
-        <h1>Bookish</h1>
-        <span id="libCount">Rak Buku Offline</span>
+      <div class="lib-brand-wrap">
+        <div class="lib-brand">
+          <h1>Bookish</h1>
+          <span id="libCount">Rak Buku Offline</span>
+        </div>
+        <div class="streak-pill" id="streakPill" title="Streak membaca harian">
+          <svg viewBox="0 0 24 24"><path d="M12 2c.5 4-2 6-2 9a4 4 0 0 0 8 0c0-3-2-5-2-9-1 2-2.5 3-4 0z"/><path d="M8 14a4 4 0 1 0 8 0"/></svg>
+          <span id="streakText">1 hari · 0 hal</span>
+        </div>
       </div>
 
       <div class="dock">
@@ -909,6 +853,18 @@
       </div>
     </header>
 
+    <div class="lib-search-row hidden" id="libSearchRow">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="libSearchInput" placeholder="Cari judul buku di rak...">
+      </div>
+      <select class="sort-select" id="libSortSelect" aria-label="Urutkan buku">
+        <option value="recent">Terakhir Dibaca</option>
+        <option value="newest">Baru Ditambah</option>
+        <option value="title">Judul A–Z</option>
+      </select>
+    </div>
+
     <div class="shelf-scroll" id="shelfContainer"></div>
   </section>
 
@@ -926,6 +882,12 @@
         <button class="btn" id="toggleBookBtn" disabled title="Buka atau tutup buku">
           <svg id="toggleBookIcon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
           <span id="toggleBookLabel">Buka</span>
+        </button>
+        <button class="btn icon-only" id="openNotesBtn" title="Pembatas & Catatan Halaman">
+          <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <button class="btn icon-only" id="moodBtn" title="Suara Latar & Mode Kertas">
+          <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         </button>
         <button class="btn icon-only" id="readerBgBtn" title="Ubah tema latar">
           <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
@@ -948,10 +910,23 @@
         </div>
       </div>
 
-      <!-- OPEN BOOK WITH HD VECTOR ZOOM & FLICK PAN -->
+      <!-- OPEN BOOK WITH BOOKMARK RIBBON + HD VECTOR ZOOM + FLICK PAN -->
       <div class="zoom-viewport hidden" id="zoomViewport">
         <div class="zoom-layer" id="zoomLayer">
           <div class="book-wrap" id="bookWrap">
+            <button class="bookmark-ribbon" id="bookmarkRibbon" title="Tandai halaman ini" aria-label="Pita pembatas buku">
+              <svg viewBox="0 0 28 64">
+                <defs>
+                  <linearGradient id="ribGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#8b1a24"/>
+                    <stop offset="50%" stop-color="#c92a37"/>
+                    <stop offset="100%" stop-color="#7a141d"/>
+                  </linearGradient>
+                </defs>
+                <path d="M2 0 H26 V60 L14 48 L2 60 Z" fill="url(#ribGrad)"/>
+                <path d="M6 0 V52 M22 0 V52" stroke="rgba(248,213,138,0.65)" stroke-width="1.2"/>
+              </svg>
+            </button>
             <div id="book"></div>
             <canvas id="hdZoomCanvas"></canvas>
           </div>
@@ -997,43 +972,55 @@
     pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.js';
 
     const $ = id => document.getElementById(id);
-    const rootStyle      = document.documentElement.style;
-    const libraryView    = $('libraryView');
-    const readerView     = $('readerView');
-    const shelfContainer = $('shelfContainer');
-    const libCount       = $('libCount');
-    const loading        = $('loading');
-    const loadingText    = $('loadingText');
-    const cachePill      = $('cachePill');
-    const closedBookWrap = $('closedBookWrap');
-    const closedBook     = $('closedBook');
-    const frontCoverImg  = $('frontCoverImg');
-    const backCoverImg   = $('backCoverImg');
-    const spineTitle     = $('spineTitle');
-    const zoomViewport   = $('zoomViewport');
-    const zoomLayer      = $('zoomLayer');
-    const panOverlay     = $('panOverlay');
-    const bookWrap       = $('bookWrap');
-    const bookEl         = $('book');
-    const hdZoomCanvas   = $('hdZoomCanvas');
-    const pageInput      = $('pageInput');
-    const pageTotal      = $('pageTotal');
-    const prevBtn        = $('prevBtn');
-    const nextBtn        = $('nextBtn');
-    const toggleBookBtn  = $('toggleBookBtn');
-    const zoomControls   = $('zoomControls');
-    const zoomResetBtn   = $('zoomResetBtn');
-    const hint           = $('hint');
-    const bgPanel        = $('bgPanel');
-    const bgGrid         = $('bgGrid');
-    const bgColorPicker  = $('bgColorPicker');
-    const bgImgBtn       = $('bgImgBtn');
-    const bgImageInput   = $('bgImageInput');
-    const fileInput      = $('fileInput');
+    const rootStyle       = document.documentElement.style;
+    const libraryView     = $('libraryView');
+    const readerView      = $('readerView');
+    const shelfContainer  = $('shelfContainer');
+    const libCount        = $('libCount');
+    const libSearchRow    = $('libSearchRow');
+    const libSearchInput  = $('libSearchInput');
+    const libSortSelect   = $('libSortSelect');
+    const streakText      = $('streakText');
+    const loading         = $('loading');
+    const loadingText     = $('loadingText');
+    const cachePill       = $('cachePill');
+    const closedBookWrap  = $('closedBookWrap');
+    const closedBook      = $('closedBook');
+    const frontCoverImg   = $('frontCoverImg');
+    const backCoverImg    = $('backCoverImg');
+    const spineTitle      = $('spineTitle');
+    const zoomViewport    = $('zoomViewport');
+    const zoomLayer       = $('zoomLayer');
+    const panOverlay      = $('panOverlay');
+    const bookWrap        = $('bookWrap');
+    const bookEl          = $('book');
+    const hdZoomCanvas    = $('hdZoomCanvas');
+    const bookmarkRibbon  = $('bookmarkRibbon');
+    const pageInput       = $('pageInput');
+    const pageTotal       = $('pageTotal');
+    const prevBtn         = $('prevBtn');
+    const nextBtn         = $('nextBtn');
+    const toggleBookBtn   = $('toggleBookBtn');
+    const zoomControls    = $('zoomControls');
+    const zoomResetBtn    = $('zoomResetBtn');
+    const hint            = $('hint');
+    const bgPanel         = $('bgPanel');
+    const moodPanel       = $('moodPanel');
+    const moodBtn         = $('moodBtn');
+    const bgGrid          = $('bgGrid');
+    const bgColorPicker   = $('bgColorPicker');
+    const bgImgBtn        = $('bgImgBtn');
+    const bgImageInput    = $('bgImageInput');
+    const fileInput       = $('fileInput');
+    const drawerBackdrop  = $('drawerBackdrop');
+    const notesDrawer     = $('notesDrawer');
+    const stickyNoteInput = $('stickyNoteInput');
+    const notePageTitle   = $('notePageTitle');
+    const bookmarksList   = $('bookmarksList');
+    const notesList       = $('notesList');
 
     /* =========================================================
-       INDEXEDDB v2: BOOKS + PERSISTENT PAGE IMAGE CACHE
-       (Halaman yang sudah dirender disimpan permanen di HP!)
+       INDEXEDDB v3: BOOKS + PAGE CACHE + SETTINGS
     ========================================================= */
     const DB_NAME        = 'BookishLibraryDB';
     const DB_VERSION     = 3;
@@ -1048,16 +1035,12 @@
         const req = indexedDB.open(DB_NAME, DB_VERSION);
         req.onupgradeneeded = (e) => {
           const db = e.target.result;
-          if (!db.objectStoreNames.contains(STORE_BOOKS)) {
-            db.createObjectStore(STORE_BOOKS, { keyPath: 'id' });
-          }
+          if (!db.objectStoreNames.contains(STORE_BOOKS)) db.createObjectStore(STORE_BOOKS, { keyPath: 'id' });
           if (!db.objectStoreNames.contains(STORE_PAGES)) {
             const pStore = db.createObjectStore(STORE_PAGES, { keyPath: 'key' });
             pStore.createIndex('by_book', 'bookId', { unique: false });
           }
-          if (!db.objectStoreNames.contains(STORE_SETTINGS)) {
-            db.createObjectStore(STORE_SETTINGS, { keyPath: 'key' });
-          }
+          if (!db.objectStoreNames.contains(STORE_SETTINGS)) db.createObjectStore(STORE_SETTINGS, { keyPath: 'key' });
         };
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
@@ -1068,13 +1051,11 @@
     async function dbGetSetting(key) {
       const db = await openDB();
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_SETTINGS, 'readonly');
-        const req = tx.objectStore(STORE_SETTINGS).get(key);
+        const req = db.transaction(STORE_SETTINGS, 'readonly').objectStore(STORE_SETTINGS).get(key);
         req.onsuccess = () => resolve(req.result ? req.result.value : null);
         req.onerror = () => reject(req.error);
       });
     }
-
     async function dbSetSetting(key, value) {
       const db = await openDB();
       return new Promise((resolve, reject) => {
@@ -1084,17 +1065,14 @@
         tx.onerror = () => reject(tx.error);
       });
     }
-
     async function dbGetAllBooks() {
       const db = await openDB();
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_BOOKS, 'readonly');
-        const req = tx.objectStore(STORE_BOOKS).getAll();
-        req.onsuccess = () => resolve((req.result || []).sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0)));
+        const req = db.transaction(STORE_BOOKS, 'readonly').objectStore(STORE_BOOKS).getAll();
+        req.onsuccess = () => resolve(req.result || []);
         req.onerror = () => reject(req.error);
       });
     }
-
     async function dbPutBook(book) {
       const db = await openDB();
       return new Promise((resolve, reject) => {
@@ -1104,81 +1082,269 @@
         tx.onerror = () => reject(tx.error);
       });
     }
-
     async function dbGetBook(id) {
       const db = await openDB();
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_BOOKS, 'readonly');
-        const req = tx.objectStore(STORE_BOOKS).get(id);
+        const req = db.transaction(STORE_BOOKS, 'readonly').objectStore(STORE_BOOKS).get(id);
         req.onsuccess = () => resolve(req.result || null);
         req.onerror = () => reject(req.error);
       });
     }
-
     async function dbDeleteBookAndCache(bookId) {
       const db = await openDB();
       return new Promise((resolve, reject) => {
         const tx = db.transaction([STORE_BOOKS, STORE_PAGES], 'readwrite');
         tx.objectStore(STORE_BOOKS).delete(bookId);
         const idx = tx.objectStore(STORE_PAGES).index('by_book');
-        const cursorReq = idx.openKeyCursor(IDBKeyRange.only(bookId));
-        cursorReq.onsuccess = (e) => {
+        const cReq = idx.openKeyCursor(IDBKeyRange.only(bookId));
+        cReq.onsuccess = (e) => {
           const cursor = e.target.result;
-          if (cursor) {
-            tx.objectStore(STORE_PAGES).delete(cursor.primaryKey);
-            cursor.continue();
-          }
+          if (cursor) { tx.objectStore(STORE_PAGES).delete(cursor.primaryKey); cursor.continue(); }
         };
         tx.oncomplete = () => resolve();
         tx.onerror = () => reject(tx.error);
       });
     }
-
     async function dbGetCachedPagesMap(bookId) {
       const db = await openDB();
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_PAGES, 'readonly');
-        const idx = tx.objectStore(STORE_PAGES).index('by_book');
-        const req = idx.getAll(IDBKeyRange.only(bookId));
+        const req = db.transaction(STORE_PAGES, 'readonly').objectStore(STORE_PAGES).index('by_book').getAll(IDBKeyRange.only(bookId));
         req.onsuccess = () => {
           const map = new Map();
-          for (const item of (req.result || [])) {
-            map.set(item.pageNum, item.blob);
-          }
+          for (const item of (req.result || [])) map.set(item.pageNum, item.blob);
           resolve(map);
         };
         req.onerror = () => reject(req.error);
       });
     }
-
     async function dbPutCachedPage(bookId, pageNum, blob) {
       const db = await openDB();
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_PAGES, 'readwrite');
-        tx.objectStore(STORE_PAGES).put({
-          key: `${bookId}_${pageNum}`,
-          bookId,
-          pageNum,
-          blob
-        });
+        tx.objectStore(STORE_PAGES).put({ key: `${bookId}_${pageNum}`, bookId, pageNum, blob });
         tx.oncomplete = () => resolve();
         tx.onerror = () => reject(tx.error);
       });
     }
 
     /* =========================================================
+       COZY AUDIO & HAPTIC ENGINE (100% OFFLINE WEB AUDIO API)
+    ========================================================= */
+    const CozyAudio = (() => {
+      let ctx = null;
+      let ambientNodes = null;
+      let ambientGain = null;
+      let crackleTimer = null;
+
+      let sfxEnabled = true;
+      let hapticEnabled = true;
+      let ambientMode = 'off';
+      let ambientVol = 0.4;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+        return ctx;
+      }
+
+      function createNoiseBuffer(audioCtx, seconds, color = 'white') {
+        const len = audioCtx.sampleRate * seconds;
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, lastOut = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          if (color === 'pink') {
+            b0 = 0.99765 * b0 + white * 0.0990460;
+            b1 = 0.96300 * b1 + white * 0.2965164;
+            b2 = 0.57000 * b2 + white * 1.0526913;
+            data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.11;
+          } else if (color === 'brown') {
+            lastOut = (lastOut + (0.02 * white)) / 1.02;
+            data[i] = lastOut * 2.8;
+          } else {
+            data[i] = white * 0.45;
+          }
+        }
+        return buf;
+      }
+
+      function vibrate(ms) {
+        if (hapticEnabled && navigator.vibrate) {
+          try { navigator.vibrate(ms); } catch (e) {}
+        }
+      }
+
+      /* Suara gesekan kertas saat balik halaman */
+      function playPageFlip() {
+        vibrate(10);
+        if (!sfxEnabled) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const src = c.createBufferSource();
+        src.buffer = createNoiseBuffer(c, 0.26, 'pink');
+
+        const filter = c.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1100, now);
+        filter.frequency.exponentialRampToValueAtTime(2700, now + 0.14);
+        filter.Q.value = 1.2;
+
+        const gain = c.createGain();
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.24, now + 0.045);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+
+        src.connect(filter).connect(gain).connect(c.destination);
+        src.start(now);
+        src.stop(now + 0.26);
+      }
+
+      /* Suara lembut saat buku ditutup/dibuka */
+      function playBookThud(closing = true) {
+        vibrate(closing ? 20 : 12);
+        if (!sfxEnabled) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+
+        const osc = c.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(closing ? 115 : 85, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.13);
+
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(closing ? 0.22 : 0.13, now + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+
+        osc.connect(g).connect(c.destination);
+        osc.start(now);
+        osc.stop(now + 0.16);
+      }
+
+      /* Denting lembut saat pasang bookmark */
+      function playBookmarkChime() {
+        vibrate(14);
+        if (!sfxEnabled) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const osc = c.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.exponentialRampToValueAtTime(990, now + 0.12);
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.11, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.connect(g).connect(c.destination);
+        osc.start(now);
+        osc.stop(now + 0.24);
+      }
+
+      function stopAmbient() {
+        if (crackleTimer) { clearInterval(crackleTimer); crackleTimer = null; }
+        if (ambientNodes) {
+          ambientNodes.forEach(n => { try { n.stop && n.stop(); n.disconnect && n.disconnect(); } catch (e) {} });
+          ambientNodes = null;
+        }
+        ambientGain = null;
+      }
+
+      function startAmbient(mode) {
+        stopAmbient();
+        ambientMode = mode;
+        if (mode === 'off') return;
+
+        const c = ensureCtx();
+        if (!c) return;
+
+        ambientGain = c.createGain();
+        ambientGain.gain.value = ambientVol * 0.45;
+        ambientGain.connect(c.destination);
+
+        const nodes = [];
+        if (mode === 'rain') {
+          const src = c.createBufferSource();
+          src.buffer = createNoiseBuffer(c, 4, 'pink');
+          src.loop = true;
+          const lp = c.createBiquadFilter();
+          lp.type = 'lowpass'; lp.frequency.value = 1850;
+          const hp = c.createBiquadFilter();
+          hp.type = 'highpass'; hp.frequency.value = 260;
+          src.connect(lp).connect(hp).connect(ambientGain);
+          src.start();
+          nodes.push(src, lp, hp);
+        } else if (mode === 'fire') {
+          const src = c.createBufferSource();
+          src.buffer = createNoiseBuffer(c, 4, 'brown');
+          src.loop = true;
+          const lp = c.createBiquadFilter();
+          lp.type = 'lowpass'; lp.frequency.value = 280;
+          src.connect(lp).connect(ambientGain);
+          src.start();
+          nodes.push(src, lp);
+
+          /* Percikan kayu halus */
+          crackleTimer = setInterval(() => {
+            if (!ctx || ambientMode !== 'fire' || Math.random() > 0.45) return;
+            const t = ctx.currentTime;
+            const pop = ctx.createBufferSource();
+            pop.buffer = createNoiseBuffer(ctx, 0.03, 'white');
+            const bp = ctx.createBiquadFilter();
+            bp.type = 'bandpass'; bp.frequency.value = 1800 + Math.random() * 2400;
+            const pg = ctx.createGain();
+            pg.gain.setValueAtTime(ambientVol * (0.08 + Math.random() * 0.12), t);
+            pg.gain.exponentialRampToValueAtTime(0.001, t + 0.028);
+            pop.connect(bp).connect(pg).connect(ctx.destination);
+            pop.start(t); pop.stop(t + 0.03);
+          }, 260);
+        } else if (mode === 'cafe') {
+          const src = c.createBufferSource();
+          src.buffer = createNoiseBuffer(c, 5, 'brown');
+          src.loop = true;
+          const lp = c.createBiquadFilter();
+          lp.type = 'lowpass'; lp.frequency.value = 620;
+          src.connect(lp).connect(ambientGain);
+          src.start();
+          nodes.push(src, lp);
+        }
+
+        ambientNodes = nodes;
+      }
+
+      function setVolume(v) {
+        ambientVol = v;
+        if (ambientGain && ctx) ambientGain.gain.setTargetAtTime(v * 0.45, ctx.currentTime, 0.06);
+      }
+
+      return {
+        playPageFlip, playBookThud, playBookmarkChime, startAmbient, stopAmbient, setVolume,
+        setSfx: v => { sfxEnabled = v; },
+        setHaptic: v => { hapticEnabled = v; },
+        getState: () => ({ sfxEnabled, hapticEnabled, ambientMode, ambientVol })
+      };
+    })();
+
+    /* =========================================================
        APP STATE
     ========================================================= */
     let activeView        = 'library';
     let currentBookId     = null;
+    let currentBookRecord = null;
     let currentPdfDoc     = null;
     let currentBookW      = 1000;
     let currentBookH      = 1400;
     let currentAR         = 0;
     let totalPDFPages     = 0;
     let flipPageCount     = 0;
-    let flipPageMap       = [];   // mapping flipIndex -> pdfPageNum (1..N) atau 0 untuk blank endpaper
-    let pageUrlMap        = new Map(); // pdfPageNum -> objectURL / dataURL
+    let flipPageMap       = [];
+    let pageUrlMap        = new Map();
     let blobUrlsToRevoke  = [];
     let renderSessionId   = 0;
     let renderingPages    = new Set();
@@ -1194,14 +1360,12 @@
     let isTransitioning   = false;
     let closeTimer        = null;
 
-    /* Closed 3D rotation */
     let rotY = -22, rotX = 12;
     let dragging3D = false;
     let pointerDownOnBook = false;
     let dragStart3D = { x: 0, y: 0, rotY: 0, rotX: 0 };
     let totalDrag3D = 0;
 
-    /* Zoom, Pan/Flick & HD Vector Re-render state */
     let zoomScale = 1;
     let panX = 0, panY = 0;
     let panVelX = 0, panVelY = 0;
@@ -1215,10 +1379,61 @@
     let hdRenderSeq = 0;
 
     /* =========================================================
-       BACKGROUND SWITCHER (TERSIMPAN PERMANEN DI INDEXEDDB)
+       READING STREAK & DAILY STATS (PERSISTENT IN INDEXEDDB)
+    ========================================================= */
+    let readingStats = { streakDays: 1, lastDate: '', todayPages: 0 };
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function updateStreakUI() {
+      streakText.textContent = `${readingStats.streakDays} hari · ${readingStats.todayPages} hal`;
+    }
+
+    async function loadReadingStats() {
+      const saved = await dbGetSetting('readingStats').catch(() => null);
+      const today = todayKey();
+      if (saved && saved.lastDate) {
+        const diffDays = Math.round((new Date(today) - new Date(saved.lastDate)) / 86400000);
+        if (diffDays === 0) {
+          readingStats = saved;
+        } else if (diffDays === 1) {
+          readingStats = { streakDays: (saved.streakDays || 1) + 1, lastDate: today, todayPages: 0 };
+          await dbSetSetting('readingStats', readingStats);
+        } else {
+          readingStats = { streakDays: 1, lastDate: today, todayPages: 0 };
+          await dbSetSetting('readingStats', readingStats);
+        }
+      } else {
+        readingStats = { streakDays: 1, lastDate: today, todayPages: 0 };
+        await dbSetSetting('readingStats', readingStats);
+      }
+      updateStreakUI();
+    }
+
+    function recordPageRead() {
+      const today = todayKey();
+      if (readingStats.lastDate !== today) {
+        readingStats.lastDate = today;
+        readingStats.todayPages = 0;
+      }
+      readingStats.todayPages++;
+      updateStreakUI();
+      dbSetSetting('readingStats', readingStats).catch(() => {});
+    }
+
+    /* =========================================================
+       BACKGROUND & COZY PREFERENCES (TERSIMPAN PERMANEN)
     ========================================================= */
     const BG_PRESETS = ['bg-wood', 'bg-walnut', 'bg-library', 'bg-marble', 'bg-studio', 'bg-midnight'];
     let currentBgBlobUrl = null;
+
+    function closeAllPopovers() {
+      bgPanel.classList.remove('open');
+      moodPanel.classList.remove('open');
+    }
 
     function clearBgClasses() {
       document.body.classList.remove(...BG_PRESETS, 'bg-custom');
@@ -1230,11 +1445,8 @@
     function persistBg(payload) {
       dbSetSetting('bg', payload).catch(() => {});
       try {
-        if (payload.type === 'preset' || payload.type === 'color') {
-          localStorage.setItem('bookish_bg', JSON.stringify(payload));
-        } else {
-          localStorage.removeItem('bookish_bg');
-        }
+        if (payload.type === 'preset' || payload.type === 'color') localStorage.setItem('bookish_bg', JSON.stringify(payload));
+        else localStorage.removeItem('bookish_bg');
       } catch (e) {}
     }
 
@@ -1259,10 +1471,7 @@
     function applyImageBg(sourceBlobOrUrl, save = true) {
       clearBgClasses();
       document.body.classList.add('bg-custom');
-      if (currentBgBlobUrl) {
-        try { URL.revokeObjectURL(currentBgBlobUrl); } catch (e) {}
-        currentBgBlobUrl = null;
-      }
+      if (currentBgBlobUrl) { try { URL.revokeObjectURL(currentBgBlobUrl); } catch (e) {} currentBgBlobUrl = null; }
       if (sourceBlobOrUrl instanceof Blob) {
         currentBgBlobUrl = URL.createObjectURL(sourceBlobOrUrl);
         document.body.style.backgroundImage = `url("${currentBgBlobUrl}")`;
@@ -1273,8 +1482,17 @@
       }
     }
 
-    /* Restore cepat dari localStorage + restore penuh (termasuk gambar custom) dari IndexedDB */
-    (async function restoreBg() {
+    /* Reading Mode (Normal / Sepia / Malam) */
+    function applyReadMode(mode, save = true) {
+      document.body.classList.remove('read-sepia', 'read-night');
+      if (mode === 'sepia') document.body.classList.add('read-sepia');
+      if (mode === 'night') document.body.classList.add('read-night');
+      $('readModeGrid').querySelectorAll('.opt-pill').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      if (save) dbSetSetting('readMode', mode).catch(() => {});
+    }
+
+    /* Restore semua preferensi saat aplikasi dibuka */
+    (async function restoreAllSettings() {
       try {
         const fast = JSON.parse(localStorage.getItem('bookish_bg') || 'null');
         if (fast && fast.type === 'preset' && BG_PRESETS.includes(fast.value)) applyPresetBg(fast.value, false);
@@ -1282,27 +1500,42 @@
       } catch (e) {}
 
       try {
-        const saved = await dbGetSetting('bg');
-        if (!saved) return;
-        if (saved.type === 'preset' && BG_PRESETS.includes(saved.value)) {
-          applyPresetBg(saved.value, false);
-        } else if (saved.type === 'color' && saved.value) {
-          bgColorPicker.value = saved.value;
-          applyColorBg(saved.value, false);
-        } else if (saved.type === 'image') {
-          if (saved.blob instanceof Blob) applyImageBg(saved.blob, false);
-          else if (saved.value) applyImageBg(saved.value, false);
+        const savedBg = await dbGetSetting('bg');
+        if (savedBg) {
+          if (savedBg.type === 'preset' && BG_PRESETS.includes(savedBg.value)) applyPresetBg(savedBg.value, false);
+          else if (savedBg.type === 'color' && savedBg.value) { bgColorPicker.value = savedBg.value; applyColorBg(savedBg.value, false); }
+          else if (savedBg.type === 'image') {
+            if (savedBg.blob instanceof Blob) applyImageBg(savedBg.blob, false);
+            else if (savedBg.value) applyImageBg(savedBg.value, false);
+          }
+        }
+        const savedMode = await dbGetSetting('readMode');
+        if (savedMode) applyReadMode(savedMode, false);
+
+        const audioPref = await dbGetSetting('audioPref');
+        if (audioPref) {
+          CozyAudio.setSfx(audioPref.sfx !== false);
+          CozyAudio.setHaptic(audioPref.haptic !== false);
+          $('sfxToggle').classList.toggle('on', audioPref.sfx !== false);
+          $('hapticToggle').classList.toggle('on', audioPref.haptic !== false);
+          if (typeof audioPref.vol === 'number') {
+            $('ambVolSlider').value = Math.round(audioPref.vol * 100);
+            CozyAudio.setVolume(audioPref.vol);
+          }
         }
       } catch (e) {}
     })();
 
-    function toggleBgPanel(e) { e.stopPropagation(); bgPanel.classList.toggle('open'); }
-    $('libBgBtn').addEventListener('click', toggleBgPanel);
-    $('readerBgBtn').addEventListener('click', toggleBgPanel);
-    bgGrid.addEventListener('click', (e) => {
-      const btn = e.target.closest('.bg-swatch');
-      if (btn) applyPresetBg(btn.dataset.bg, true);
-    });
+    function saveAudioPref() {
+      const st = CozyAudio.getState();
+      dbSetSetting('audioPref', { sfx: st.sfxEnabled, haptic: st.hapticEnabled, vol: st.ambientVol }).catch(() => {});
+    }
+
+    $('libBgBtn').addEventListener('click', (e) => { e.stopPropagation(); moodPanel.classList.remove('open'); bgPanel.classList.toggle('open'); });
+    $('readerBgBtn').addEventListener('click', (e) => { e.stopPropagation(); moodPanel.classList.remove('open'); bgPanel.classList.toggle('open'); });
+    moodBtn.addEventListener('click', (e) => { e.stopPropagation(); bgPanel.classList.remove('open'); moodPanel.classList.toggle('open'); });
+
+    bgGrid.addEventListener('click', (e) => { const btn = e.target.closest('.bg-swatch'); if (btn) applyPresetBg(btn.dataset.bg, true); });
     bgColorPicker.addEventListener('input', (e) => applyColorBg(e.target.value, true));
     bgImgBtn.addEventListener('click', () => bgImageInput.click());
     bgImageInput.addEventListener('change', async (e) => {
@@ -1310,42 +1543,174 @@
       if (!file) return;
       try {
         const buf = await file.arrayBuffer();
-        const blob = new Blob([buf], { type: file.type || 'image/jpeg' });
-        applyImageBg(blob, true);
-      } catch (err) {
-        applyImageBg(file, true);
-      }
+        applyImageBg(new Blob([buf], { type: file.type || 'image/jpeg' }), true);
+      } catch (err) { applyImageBg(file, true); }
       bgPanel.classList.remove('open');
       e.target.value = '';
     });
+
+    $('readModeGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.opt-pill');
+      if (btn) applyReadMode(btn.dataset.mode, true);
+    });
+    $('ambientGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.opt-pill');
+      if (!btn) return;
+      const amb = btn.dataset.amb;
+      $('ambientGrid').querySelectorAll('.opt-pill').forEach(b => b.classList.toggle('active', b === btn));
+      CozyAudio.startAmbient(amb);
+      moodBtn.classList.toggle('active-dot', amb !== 'off');
+    });
+    $('ambVolSlider').addEventListener('input', (e) => {
+      CozyAudio.setVolume(Number(e.target.value) / 100);
+      saveAudioPref();
+    });
+    $('sfxToggle').addEventListener('click', (e) => {
+      const on = !e.currentTarget.classList.contains('on');
+      e.currentTarget.classList.toggle('on', on);
+      CozyAudio.setSfx(on);
+      saveAudioPref();
+    });
+    $('hapticToggle').addEventListener('click', (e) => {
+      const on = !e.currentTarget.classList.contains('on');
+      e.currentTarget.classList.toggle('on', on);
+      CozyAudio.setHaptic(on);
+      saveAudioPref();
+    });
+
     document.addEventListener('click', (e) => {
-      if (!bgPanel.contains(e.target) && !e.target.closest('#libBgBtn') && !e.target.closest('#readerBgBtn')) {
-        bgPanel.classList.remove('open');
+      if (!bgPanel.contains(e.target) && !moodPanel.contains(e.target) &&
+          !e.target.closest('#libBgBtn') && !e.target.closest('#readerBgBtn') && !e.target.closest('#moodBtn')) {
+        closeAllPopovers();
       }
     });
+
+    /* =========================================================
+       BOOKMARKS & STICKY NOTES PER HALAMAN
+    ========================================================= */
+    function getCurrentDisplayPdfPage() {
+      if (totalPDFPages === 0) return 1;
+      if (bookClosed) {
+        const normY = ((rotY % 360) + 540) % 360 - 180;
+        return Math.abs(normY) > 90 ? totalPDFPages : 1;
+      }
+      if (!pageFlip) return 1;
+      const cur = pageFlip.getCurrentPageIndex();
+      return flipPageMap[cur] || Math.min(totalPDFPages, cur + 1);
+    }
+
+    function updateBookmarkRibbonUI() {
+      if (!currentBookRecord || bookClosed) {
+        bookmarkRibbon.classList.remove('saved');
+        return;
+      }
+      const p = getCurrentDisplayPdfPage();
+      const bms = currentBookRecord.bookmarks || [];
+      bookmarkRibbon.classList.toggle('saved', bms.includes(p));
+    }
+
+    async function toggleCurrentBookmark() {
+      if (!currentBookRecord || bookClosed) return;
+      const p = getCurrentDisplayPdfPage();
+      const bms = new Set(currentBookRecord.bookmarks || []);
+      if (bms.has(p)) {
+        bms.delete(p);
+      } else {
+        bms.add(p);
+        CozyAudio.playBookmarkChime();
+      }
+      currentBookRecord.bookmarks = [...bms].sort((a, b) => a - b);
+      await dbPutBook(currentBookRecord);
+      updateBookmarkRibbonUI();
+      if (notesDrawer.classList.contains('open')) renderNotesDrawer();
+    }
+
+    function openNotesDrawer() {
+      if (!currentBookRecord) return;
+      closeAllPopovers();
+      renderNotesDrawer();
+      drawerBackdrop.classList.add('open');
+      notesDrawer.classList.add('open');
+    }
+
+    function closeNotesDrawer() {
+      drawerBackdrop.classList.remove('open');
+      notesDrawer.classList.remove('open');
+    }
+
+    function renderNotesDrawer() {
+      if (!currentBookRecord) return;
+      const p = getCurrentDisplayPdfPage();
+      notePageTitle.textContent = `Catatan Halaman ${p}`;
+      const notesObj = currentBookRecord.notes || {};
+      stickyNoteInput.value = notesObj[p] || '';
+
+      const bms = currentBookRecord.bookmarks || [];
+      bookmarksList.innerHTML = '';
+      if (bms.length === 0) {
+        bookmarksList.innerHTML = '<div class="drawer-empty">Belum ada pita pembatas. Ketuk pita merah di pojok kanan atas buku.</div>';
+      } else {
+        bms.forEach((bp) => {
+          const btn = document.createElement('button');
+          btn.className = 'drawer-item';
+          btn.innerHTML = `<span>Halaman ${bp}</span><span style="opacity:.6">→</span>`;
+          btn.addEventListener('click', () => { closeNotesDrawer(); jumpToPage(bp); });
+          bookmarksList.appendChild(btn);
+        });
+      }
+
+      const noteEntries = Object.entries(notesObj).filter(([, txt]) => txt && txt.trim());
+      notesList.innerHTML = '';
+      if (noteEntries.length === 0) {
+        notesList.innerHTML = '<div class="drawer-empty">Belum ada catatan tersimpan di buku ini.</div>';
+      } else {
+        noteEntries.sort((a, b) => Number(a[0]) - Number(b[0])).forEach(([np, txt]) => {
+          const btn = document.createElement('button');
+          btn.className = 'drawer-item';
+          btn.innerHTML = `<div><strong>Halaman ${np}</strong><small>${escapeHtml(txt.slice(0, 68))}${txt.length > 68 ? '…' : ''}</small></div>`;
+          btn.addEventListener('click', () => { closeNotesDrawer(); jumpToPage(Number(np)); });
+          notesList.appendChild(btn);
+        });
+      }
+    }
+
+    let noteSaveTimer = null;
+    stickyNoteInput.addEventListener('input', () => {
+      if (!currentBookRecord) return;
+      const p = getCurrentDisplayPdfPage();
+      if (!currentBookRecord.notes) currentBookRecord.notes = {};
+      const val = stickyNoteInput.value;
+      if (val.trim()) currentBookRecord.notes[p] = val;
+      else delete currentBookRecord.notes[p];
+      clearTimeout(noteSaveTimer);
+      noteSaveTimer = setTimeout(() => {
+        dbPutBook(currentBookRecord).catch(() => {});
+      }, 280);
+    });
+
+    bookmarkRibbon.addEventListener('click', (e) => { e.stopPropagation(); toggleCurrentBookmark(); });
+    $('openNotesBtn').addEventListener('click', openNotesDrawer);
+    $('closeDrawerBtn').addEventListener('click', closeNotesDrawer);
+    drawerBackdrop.addEventListener('click', closeNotesDrawer);
 
     /* =========================================================
        CLEANUP & VIEW SWITCHING
     ========================================================= */
     function cleanupActiveBookResources() {
-      renderSessionId++; // hentikan background caching buku sebelumnya
+      renderSessionId++;
       cachePill.classList.remove('visible');
       hideHDZoomCanvas();
       renderingPages.clear();
-      for (const url of blobUrlsToRevoke) {
-        try { URL.revokeObjectURL(url); } catch (e) {}
-      }
+      for (const url of blobUrlsToRevoke) { try { URL.revokeObjectURL(url); } catch (e) {} }
       blobUrlsToRevoke = [];
       pageUrlMap.clear();
-      if (currentPdfDoc) {
-        try { currentPdfDoc.destroy(); } catch (e) {}
-        currentPdfDoc = null;
-      }
+      if (currentPdfDoc) { try { currentPdfDoc.destroy(); } catch (e) {} currentPdfDoc = null; }
     }
 
     function showView(name) {
       activeView = name;
-      bgPanel.classList.remove('open');
+      closeAllPopovers();
+      closeNotesDrawer();
       if (name === 'library') {
         resetZoom(false);
         cleanupActiveBookResources();
@@ -1373,7 +1738,6 @@
       const ctx = c.getContext('2d');
       ctx.drawImage(canvas, 0, 0, w, h);
       const data = ctx.getImageData(0, 0, w, h).data;
-
       const buckets = new Map();
       for (let i = 0; i < data.length; i += 4) {
         const pr = data[i], pg = data[i + 1], pb = data[i + 2];
@@ -1384,29 +1748,22 @@
       }
       let best = { r: 243, g: 234, b: 211, count: 1 };
       for (const entry of buckets.values()) if (entry.count > best.count) best = entry;
-      return {
-        r: Math.round(best.r / best.count),
-        g: Math.round(best.g / best.count),
-        b: Math.round(best.b / best.count)
-      };
+      return { r: Math.round(best.r / best.count), g: Math.round(best.g / best.count), b: Math.round(best.b / best.count) };
     }
 
     function applyPaletteRGB({ r, g, b }) {
       const lum = 0.299 * r + 0.587 * g + 0.114 * b;
       const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
       const rgb = (cr, cg, cb) => `rgb(${clamp(cr)}, ${clamp(cg)}, ${clamp(cb)})`;
-
       const spineR = r * 0.88, spineG = g * 0.88, spineB = b * 0.88;
       rootStyle.setProperty('--spine-color', rgb(spineR, spineG, spineB));
       rootStyle.setProperty('--spine-dark',  rgb(spineR * 0.58, spineG * 0.58, spineB * 0.58));
       rootStyle.setProperty('--spine-light', rgb(spineR + 28, spineG + 28, spineB + 28));
       rootStyle.setProperty('--spine-text',  lum > 165 ? 'rgba(20, 16, 12, 0.72)' : 'rgba(255, 245, 230, 0.80)');
-
       const lift = lum < 55 ? 26 : 14;
       const drop = lum > 215 ? 36 : 28;
       const edgeLightR = r + lift, edgeLightG = g + lift, edgeLightB = b + lift;
       const edgeDarkR  = r - drop, edgeDarkG  = g - drop, edgeDarkB  = b - drop;
-
       rootStyle.setProperty('--edge-base',         rgb(r, g, b));
       rootStyle.setProperty('--edge-light',        rgb(edgeLightR, edgeLightG, edgeLightB));
       rootStyle.setProperty('--edge-dark',         rgb(edgeDarkR, edgeDarkG, edgeDarkB));
@@ -1426,40 +1783,48 @@
     }
 
     /* =========================================================
-       RAK BUKU (RENDER, IMPORT PDF, BUKA, HAPUS)
+       RAK BUKU (SEARCH, SORT, RENAME, DELETE, IMPORT)
     ========================================================= */
     function getBooksPerShelf() {
       if (window.innerWidth >= 900) return 5;
       if (window.innerWidth >= 640) return 4;
       return 3;
     }
-
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
     }
 
     async function renderBookshelf() {
-      const books = await dbGetAllBooks();
-      libCount.textContent = books.length > 0
-        ? `${books.length} buku tersimpan offline`
-        : 'Rak Buku Offline';
+      let books = await dbGetAllBooks();
+      libCount.textContent = books.length > 0 ? `${books.length} buku tersimpan offline` : 'Rak Buku Offline';
+      libSearchRow.classList.toggle('hidden', books.length === 0);
+
+      const query = (libSearchInput.value || '').trim().toLowerCase();
+      if (query) books = books.filter(b => (b.title || '').toLowerCase().includes(query));
+
+      const sortBy = libSortSelect.value;
+      if (sortBy === 'title') books.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+      else if (sortBy === 'newest') books.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
+      else books.sort((a, b) => (b.lastOpenedAt || b.addedAt || 0) - (a.lastOpenedAt || a.addedAt || 0));
 
       shelfContainer.innerHTML = '';
 
       if (books.length === 0) {
-        shelfContainer.innerHTML = `
-          <div class="empty-shelf">
-            <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            <h2>Rak Buku Masih Kosong</h2>
-            <p>Tambahkan file PDF dari File Manager HP kamu. Semua buku & halaman tersimpan di perangkat agar buka berikutnya langsung instan.</p>
-            <div class="empty-actions">
-              <button class="btn primary" id="emptyAddBtn">Tambah PDF</button>
-              <button class="btn" id="emptyDemoBtn">Coba Buku Contoh</button>
-            </div>
-          </div>
-        `;
-        $('emptyAddBtn').addEventListener('click', () => fileInput.click());
-        $('emptyDemoBtn').addEventListener('click', openOrAddSampleBook);
+        shelfContainer.innerHTML = query
+          ? `<div class="empty-shelf"><h2>Tidak Ditemukan</h2><p>Tidak ada buku dengan judul "${escapeHtml(query)}" di rak kamu.</p></div>`
+          : `<div class="empty-shelf">
+              <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <h2>Rak Buku Masih Kosong</h2>
+              <p>Tambahkan PDF dari File Manager HP kamu, atau tap langsung file PDF di WhatsApp/File Manager lalu pilih <strong>Bookish Reader</strong>.</p>
+              <div class="empty-actions">
+                <button class="btn primary" id="emptyAddBtn">Tambah PDF</button>
+                <button class="btn" id="emptyDemoBtn">Coba Buku Contoh</button>
+              </div>
+            </div>`;
+        if (!query) {
+          $('emptyAddBtn').addEventListener('click', () => fileInput.click());
+          $('emptyDemoBtn').addEventListener('click', openOrAddSampleBook);
+        }
         return;
       }
 
@@ -1468,33 +1833,43 @@
         const slice = books.slice(i, i + perRow);
         const row = document.createElement('div');
         row.className = 'shelf-row';
-
         const grid = document.createElement('div');
         grid.className = 'shelf-books';
 
         slice.forEach((book) => {
           const card = document.createElement('div');
           card.className = 'shelf-book';
-          const pct = book.pageCount > 1
-            ? Math.min(100, Math.round(((book.lastPage || 1) / book.pageCount) * 100))
-            : 0;
+          const pct = book.pageCount > 1 ? Math.min(100, Math.round(((book.lastPage || 1) / book.pageCount) * 100)) : 0;
           const spineCol = book.spineColor || '#2a1a10';
 
           card.innerHTML = `
             <div class="shelf-cover-wrap" style="--card-spine:${spineCol}">
               <img src="${book.coverThumb}" alt="${escapeHtml(book.title)}">
               <span class="shelf-badge">${book.pageCount} hal</span>
-              <button class="shelf-del" title="Hapus dari rak" aria-label="Hapus buku">
-                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              </button>
+              <div class="shelf-card-actions">
+                <button class="shelf-mini-btn edit" title="Ganti judul" aria-label="Ganti judul">
+                  <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </button>
+                <button class="shelf-mini-btn del" title="Hapus buku" aria-label="Hapus buku">
+                  <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
               ${pct > 0 ? `<div class="shelf-progress"><div class="shelf-progress-bar" style="width:${pct}%"></div></div>` : ''}
             </div>
-            <div class="shelf-meta">
-              <div class="shelf-title">${escapeHtml(book.title)}</div>
-            </div>
+            <div class="shelf-meta"><div class="shelf-title">${escapeHtml(book.title)}</div></div>
           `;
 
-          card.querySelector('.shelf-del').addEventListener('click', async (e) => {
+          card.querySelector('.edit').addEventListener('click', async (e) => {
+            e.stopPropagation();
+            const newTitle = prompt('Ganti judul buku:', book.title);
+            if (newTitle && newTitle.trim()) {
+              book.title = newTitle.trim();
+              await dbPutBook(book);
+              renderBookshelf();
+            }
+          });
+
+          card.querySelector('.del').addEventListener('click', async (e) => {
             e.stopPropagation();
             if (confirm(`Hapus "${book.title}" beserta cache halamannya?`)) {
               await dbDeleteBookAndCache(book.id);
@@ -1514,52 +1889,63 @@
       }
     }
 
+    libSearchInput.addEventListener('input', () => renderBookshelf());
+    libSortSelect.addEventListener('change', () => renderBookshelf());
+
+    async function savePdfBufferToLibrary(buf, rawFileName) {
+      const pdf = await pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+      const pageCount = pdf.numPages;
+
+      const firstPage = await pdf.getPage(1);
+      const vp1 = firstPage.getViewport({ scale: 1 });
+      const isLand = vp1.width > vp1.height;
+      const ar = isLand ? vp1.height / vp1.width : vp1.width / vp1.height;
+
+      const thumbW = 320;
+      const thumbScale = thumbW / (isLand ? vp1.height : vp1.width);
+      const thumbVp = firstPage.getViewport({ scale: thumbScale, rotation: isLand ? 90 : 0 });
+
+      const tc = document.createElement('canvas');
+      tc.width = Math.round(thumbVp.width);
+      tc.height = Math.round(thumbVp.height);
+      const tctx = tc.getContext('2d');
+      tctx.fillStyle = '#fff';
+      tctx.fillRect(0, 0, tc.width, tc.height);
+      await firstPage.render({ canvasContext: tctx, viewport: thumbVp }).promise;
+
+      const dom = extractDominantRGBFromCanvas(tc);
+      const spineColor = `rgb(${Math.round(dom.r * 0.72)}, ${Math.round(dom.g * 0.72)}, ${Math.round(dom.b * 0.72)})`;
+      const coverThumb = tc.toDataURL('image/jpeg', 0.84);
+      try { pdf.destroy(); } catch (e) {}
+
+      const record = {
+        id: 'pdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        title: (rawFileName || 'Dokumen').replace(/\.pdf$/i, ''),
+        pdfData: buf,
+        isSample: false,
+        pageCount,
+        aspectRatio: ar,
+        coverThumb,
+        spineColor,
+        lastPage: 1,
+        bookmarks: [],
+        notes: {},
+        addedAt: Date.now(),
+        lastOpenedAt: Date.now()
+      };
+      await dbPutBook(record);
+      return record;
+    }
+
     async function importPDFsToLibrary(fileList) {
       if (!fileList || fileList.length === 0) return;
       loading.classList.add('active');
-
       try {
         for (let fIdx = 0; fIdx < fileList.length; fIdx++) {
           const file = fileList[fIdx];
           loadingText.textContent = `Menyimpan (${fIdx + 1}/${fileList.length}): ${file.name}`;
           const buf = await file.arrayBuffer();
-          const pdf = await pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
-          const pageCount = pdf.numPages;
-
-          const firstPage = await pdf.getPage(1);
-          const vp1 = firstPage.getViewport({ scale: 1 });
-          const isLand = vp1.width > vp1.height;
-          const ar = isLand ? vp1.height / vp1.width : vp1.width / vp1.height;
-
-          const thumbW = 320;
-          const thumbScale = thumbW / (isLand ? vp1.height : vp1.width);
-          const thumbVp = firstPage.getViewport({ scale: thumbScale, rotation: isLand ? 90 : 0 });
-
-          const tc = document.createElement('canvas');
-          tc.width = Math.round(thumbVp.width);
-          tc.height = Math.round(thumbVp.height);
-          const tctx = tc.getContext('2d');
-          tctx.fillStyle = '#fff';
-          tctx.fillRect(0, 0, tc.width, tc.height);
-          await firstPage.render({ canvasContext: tctx, viewport: thumbVp }).promise;
-
-          const dom = extractDominantRGBFromCanvas(tc);
-          const spineColor = `rgb(${Math.round(dom.r * 0.72)}, ${Math.round(dom.g * 0.72)}, ${Math.round(dom.b * 0.72)})`;
-          const coverThumb = tc.toDataURL('image/jpeg', 0.84);
-          try { pdf.destroy(); } catch (e) {}
-
-          await dbPutBook({
-            id: 'pdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-            title: file.name.replace(/\.pdf$/i, ''),
-            pdfData: buf,
-            isSample: false,
-            pageCount,
-            aspectRatio: ar,
-            coverThumb,
-            spineColor,
-            lastPage: 1,
-            addedAt: Date.now()
-          });
+          await savePdfBufferToLibrary(buf, file.name);
         }
         await renderBookshelf();
       } catch (err) {
@@ -1570,15 +1956,36 @@
       }
     }
 
-    async function saveCurrentReadingProgress() {
-      if (!currentBookId || totalPDFPages === 0) return;
+    /* Native Android "Buka dengan Bookish Reader" handler */
+    async function checkIncomingAndroidPdf() {
+      if (!window.AndroidPdfBridge || !window.AndroidPdfBridge.hasPendingPdf()) return;
+      loading.classList.add('active');
+      loadingText.textContent = 'Menerima PDF dari perangkat...';
       try {
-        const record = await dbGetBook(currentBookId);
-        if (!record) return;
+        const name = window.AndroidPdfBridge.getPendingPdfName();
+        const b64  = window.AndroidPdfBridge.consumePendingPdfBase64();
+        if (!b64) return;
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const record = await savePdfBufferToLibrary(bytes.buffer, name);
+        loading.classList.remove('active');
+        await openBookFromLibrary(record.id);
+      } catch (err) {
+        console.error(err);
+        loading.classList.remove('active');
+      }
+    }
+    window.onAndroidPdfReady = checkIncomingAndroidPdf;
+
+    async function saveCurrentReadingProgress() {
+      if (!currentBookId || !currentBookRecord || totalPDFPages === 0) return;
+      try {
         const idx = bookClosed ? lastReadPageIndex : (pageFlip ? pageFlip.getCurrentPageIndex() : lastReadPageIndex);
         const mapped = flipPageMap[idx] || Math.min(totalPDFPages, idx + 1);
-        record.lastPage = Math.max(1, Math.min(totalPDFPages, mapped));
-        await dbPutBook(record);
+        currentBookRecord.lastPage = Math.max(1, Math.min(totalPDFPages, mapped));
+        currentBookRecord.lastOpenedAt = Date.now();
+        await dbPutBook(currentBookRecord);
       } catch (e) {}
     }
 
@@ -1587,17 +1994,17 @@
       if (!record) return;
       cleanupActiveBookResources();
       currentBookId = record.id;
+      currentBookRecord = record;
+      currentBookRecord.lastOpenedAt = Date.now();
+      dbPutBook(currentBookRecord).catch(() => {});
       showView('reader');
 
-      if (record.isSample) {
-        loadOfflineSampleBook(record.lastPage || 1);
-      } else {
-        await openPDFWithPersistentCache(record);
-      }
+      if (record.isSample) loadOfflineSampleBook(record.lastPage || 1);
+      else await openPDFWithPersistentCache(record);
     }
 
     /* =========================================================
-       RENDER 1 HALAMAN PDF → BLOB + SIMPAN KE INDEXEDDB CACHE
+       RENDER 1 HALAMAN PDF → BLOB + PERSISTENT CACHE
     ========================================================= */
     function canvasToJpegBlob(canvas, quality = 0.88) {
       return new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
@@ -1610,7 +2017,6 @@
       const rotation = isLandscape ? 90 : 0;
       const rotW = isLandscape ? vp1.height : vp1.width;
       const rotH = isLandscape ? vp1.width  : vp1.height;
-
       const scale = Math.min(targetW / rotW, targetH / rotH);
       const viewport = page.getViewport({ scale, rotation });
 
@@ -1633,8 +2039,7 @@
     }
 
     async function ensurePageRendered(pageNum, sessionId) {
-      if (sessionId !== renderSessionId) return null;
-      if (pageNum < 1 || pageNum > totalPDFPages) return null;
+      if (sessionId !== renderSessionId || pageNum < 1 || pageNum > totalPDFPages) return null;
       if (pageUrlMap.has(pageNum)) return pageUrlMap.get(pageNum);
       if (renderingPages.has(pageNum) || !currentPdfDoc) return null;
 
@@ -1642,22 +2047,15 @@
       try {
         const canvas = await renderPdfPageToCanvas(currentPdfDoc, pageNum, currentBookW, currentBookH);
         if (sessionId !== renderSessionId) return null;
-
         const blob = await canvasToJpegBlob(canvas, 0.88);
         if (sessionId !== renderSessionId) return null;
-
-        // Simpan permanen ke IndexedDB agar buka berikutnya 100% instan!
         await dbPutCachedPage(currentBookId, pageNum, blob);
-
         const url = URL.createObjectURL(blob);
         blobUrlsToRevoke.push(url);
         pageUrlMap.set(pageNum, url);
-
-        // Update DOM page jika sudah terpasang
         updateDomImageForPdfPage(pageNum, url);
         return url;
       } catch (e) {
-        console.warn('Gagal render halaman', pageNum, e);
         return null;
       } finally {
         renderingPages.delete(pageNum);
@@ -1665,55 +2063,34 @@
     }
 
     function updateDomImageForPdfPage(pageNum, url) {
-      const els = bookEl.querySelectorAll(`.pf-page[data-pdf-page="${pageNum}"]`);
-      els.forEach((el) => {
+      bookEl.querySelectorAll(`.pf-page[data-pdf-page="${pageNum}"]`).forEach((el) => {
         const img = el.querySelector('img');
-        if (img && img.src !== url) {
-          img.src = url;
-        }
+        if (img && img.src !== url) img.src = url;
         el.classList.add('loaded');
       });
       if (pageNum === 1) frontCoverImg.src = url;
       if (pageNum === totalPDFPages) backCoverImg.src = url;
     }
 
-    /* Prioritaskan render halaman di sekitar posisi baca saat ini */
     async function prioritizePagesNear(centerPdfPage, sessionId) {
       if (!currentPdfDoc || sessionId !== renderSessionId) return;
-      const targets = [
-        centerPdfPage,
-        centerPdfPage + 1,
-        centerPdfPage - 1,
-        centerPdfPage + 2,
-        centerPdfPage - 2
-      ];
-      for (const p of targets) {
+      for (const p of [centerPdfPage, centerPdfPage + 1, centerPdfPage - 1, centerPdfPage + 2, centerPdfPage - 2]) {
         if (sessionId !== renderSessionId) return;
-        if (p >= 1 && p <= totalPDFPages && !pageUrlMap.has(p)) {
-          await ensurePageRendered(p, sessionId);
-        }
+        if (p >= 1 && p <= totalPDFPages && !pageUrlMap.has(p)) await ensurePageRendered(p, sessionId);
       }
     }
 
-    /* Background caching untuk sisa halaman yang belum tersimpan di device */
     async function runBackgroundCache(sessionId) {
-      if (!currentPdfDoc || sessionId !== renderSessionId) return;
-
-      const missingCount = () => totalPDFPages - pageUrlMap.size;
-      if (missingCount() <= 0) {
+      if (!currentPdfDoc || sessionId !== renderSessionId || pageUrlMap.size >= totalPDFPages) {
         cachePill.classList.remove('visible');
         return;
       }
-
       cachePill.classList.add('visible');
 
       while (sessionId === renderSessionId && pageUrlMap.size < totalPDFPages) {
-        // Pilih halaman terdekat dari posisi baca saat ini yang belum di-cache
         const curIdx = pageFlip ? pageFlip.getCurrentPageIndex() : lastReadPageIndex;
         const centerPage = flipPageMap[curIdx] || 1;
-        let nextPage = -1;
-        let bestDist = Infinity;
-
+        let nextPage = -1, bestDist = Infinity;
         for (let p = 1; p <= totalPDFPages; p++) {
           if (!pageUrlMap.has(p) && !renderingPages.has(p)) {
             const d = Math.abs(p - centerPage);
@@ -1721,24 +2098,17 @@
           }
         }
         if (nextPage === -1) break;
-
-        cachePill.textContent = `Menyimpan halaman ke perangkat (${pageUrlMap.size}/${totalPDFPages})`;
+        cachePill.textContent = `Menyimpan halaman offline (${pageUrlMap.size}/${totalPDFPages})`;
         await ensurePageRendered(nextPage, sessionId);
-        // Beri jeda singkat agar UI tetap 60fps
         await new Promise(r => setTimeout(r, 20));
       }
 
       if (sessionId === renderSessionId) {
         cachePill.textContent = `Semua ${totalPDFPages} halaman tersimpan offline ✓`;
-        setTimeout(() => {
-          if (sessionId === renderSessionId) cachePill.classList.remove('visible');
-        }, 1800);
+        setTimeout(() => { if (sessionId === renderSessionId) cachePill.classList.remove('visible'); }, 1800);
       }
     }
 
-    /* =========================================================
-       BUKA PDF DENGAN INSTANT CACHE + PROGRESSIVE LOAD
-    ========================================================= */
     async function openPDFWithPersistentCache(record) {
       const sessionId = ++renderSessionId;
       loading.classList.add('active');
@@ -1762,25 +2132,16 @@
         currentBookH = Math.round(currentBookW / bookAR);
         endpaperUrl = createEndpaperImage(currentBookW, currentBookH);
 
-        // 1. Ambil SEMUA halaman yang sudah pernah di-cache di device user (instan!)
         const cachedMap = await dbGetCachedPagesMap(record.id);
         if (sessionId !== renderSessionId) return;
-
         for (const [pNum, blob] of cachedMap.entries()) {
           const url = URL.createObjectURL(blob);
           blobUrlsToRevoke.push(url);
           pageUrlMap.set(pNum, url);
         }
 
-        // 2. Render HANYA halaman prioritas (cover depan, belakang, & halaman terakhir dibaca) jika belum di-cache
         const savedPage = Math.max(1, Math.min(totalPDFPages, record.lastPage || 1));
-        const prioritySet = new Set([
-          1,
-          totalPDFPages,
-          savedPage,
-          Math.min(totalPDFPages, savedPage + 1),
-          Math.max(1, savedPage - 1)
-        ]);
+        const prioritySet = new Set([1, totalPDFPages, savedPage, Math.min(totalPDFPages, savedPage + 1), Math.max(1, savedPage - 1)]);
         const needInitial = [...prioritySet].filter(p => !pageUrlMap.has(p));
 
         for (let i = 0; i < needInitial.length; i++) {
@@ -1795,11 +2156,10 @@
         backCoverImg.src  = backUrl;
         applySpinePaletteFromCover(frontUrl);
 
-        // 3. Susun pemetaan halaman untuk StPageFlip
         flipPageMap = [1];
         if (totalPDFPages > 2) {
           for (let p = 2; p <= totalPDFPages - 1; p++) flipPageMap.push(p);
-          if ((flipPageMap.length - 1) % 2 === 1) flipPageMap.push(0); // blank endpaper
+          if ((flipPageMap.length - 1) % 2 === 1) flipPageMap.push(0);
         } else {
           flipPageMap.push(0, 0);
         }
@@ -1809,10 +2169,7 @@
         const resumeIdx = Math.max(1, Math.min(flipPageCount - 2, savedPage - 1));
         buildPageFlip(bookAR, resumeIdx, true);
 
-        // 4. Lanjutkan cache sisa halaman diam-diam di background (sekali saja seumur hidup buku ini!)
-        if (pageUrlMap.size < totalPDFPages) {
-          runBackgroundCache(sessionId);
-        }
+        if (pageUrlMap.size < totalPDFPages) runBackgroundCache(sessionId);
       } catch (err) {
         console.error(err);
         alert('Gagal membuka PDF: ' + err.message);
@@ -1823,28 +2180,22 @@
     }
 
     /* =========================================================
-       UKURAN RESPONSIVE & BUILD StPageFlip (HTML MODE)
+       UKURAN RESPONSIVE & BUILD StPageFlip
     ========================================================= */
-    function isSinglePageLayout() {
-      return window.innerWidth < 768 || window.innerHeight > window.innerWidth;
-    }
+    function isSinglePageLayout() { return window.innerWidth < 768 || window.innerHeight > window.innerWidth; }
 
     function computeBookThickness(pages) {
       const sheets = Math.max(1, Math.ceil(pages / 2));
-      const coverThickness = 8;
-      const paperThickness = sheets <= 50
-        ? sheets * 0.85
-        : 42.5 + Math.sqrt(sheets - 50) * 4.2;
+      const paperThickness = sheets <= 50 ? sheets * 0.85 : 42.5 + Math.sqrt(sheets - 50) * 4.2;
       const scale = window.innerWidth < 640 ? 0.78 : 1;
-      return Math.round(Math.max(10, Math.min(92, (coverThickness + paperThickness) * scale)));
+      return Math.round(Math.max(10, Math.min(92, (8 + paperThickness) * scale)));
     }
 
     function computeClosedSize(ar) {
       const stage = $('bookStage').getBoundingClientRect();
       const availW = Math.max(200, (stage.width || window.innerWidth) - 56);
       const availH = Math.max(240, (stage.height || window.innerHeight - 170) - 36);
-      let w = Math.min(availW, 420);
-      let h = w / ar;
+      let w = Math.min(availW, 420), h = w / ar;
       if (h > availH) { h = availH; w = h * ar; }
       return { w: Math.round(w), h: Math.round(h) };
     }
@@ -1865,20 +2216,15 @@
       const stage = $('bookStage').getBoundingClientRect();
       const availW = Math.max(240, (stage.width || window.innerWidth) - (single ? 18 : 64));
       const availH = Math.max(260, (stage.height || window.innerHeight - 170) - 14);
-
       if (single) {
-        let pageW = Math.min(availW, 520);
-        let pageH = pageW / ar;
+        let pageW = Math.min(availW, 520), pageH = pageW / ar;
         if (pageH > availH) { pageH = availH; pageW = pageH * ar; }
-        pageW = Math.floor(pageW);
-        pageH = Math.floor(pageH);
+        pageW = Math.floor(pageW); pageH = Math.floor(pageH);
         return { single: true, pageW, pageH, wrapW: pageW, wrapH: pageH };
       } else {
-        let wrapW = Math.min(availW, 1080);
-        let pageH = wrapW / (2 * ar);
+        let wrapW = Math.min(availW, 1080), pageH = wrapW / (2 * ar);
         if (pageH > availH) { pageH = availH; wrapW = pageH * 2 * ar; }
-        const pageW = Math.floor(wrapW / 2);
-        pageH = Math.floor(pageH);
+        const pageW = Math.floor(wrapW / 2); pageH = Math.floor(pageH);
         return { single: false, pageW, pageH, wrapW: pageW * 2, wrapH: pageH };
       }
     }
@@ -1897,10 +2243,8 @@
       c.width = w; c.height = h;
       const ctx = c.getContext('2d');
       const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, '#faf6ec');
-      grad.addColorStop(1, '#efe7d4');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
+      grad.addColorStop(0, '#faf6ec'); grad.addColorStop(1, '#efe7d4');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
       return c.toDataURL('image/jpeg', 0.85);
     }
 
@@ -1913,12 +2257,10 @@
       applyClosedSize(ar);
       const { single, pageW, pageH, wrapW, wrapH } = computeOpenSize(ar);
       isSingleModeNow = single;
-
       bookWrap.style.width = wrapW + 'px';
       bookWrap.style.height = wrapH + 'px';
       bookWrap.classList.toggle('single-mode', single);
 
-      // Buat elemen DOM untuk setiap halaman (bisa di-update dinamis saat cache masuk!)
       const frag = document.createDocumentFragment();
       flipPageMap.forEach((pdfPageNum) => {
         const div = document.createElement('div');
@@ -1927,10 +2269,7 @@
           div.dataset.pdfPage = String(pdfPageNum);
           const url = pageUrlMap.get(pdfPageNum);
           const img = document.createElement('img');
-          if (url) {
-            img.src = url;
-            div.classList.add('loaded');
-          }
+          if (url) { img.src = url; div.classList.add('loaded'); }
           div.appendChild(img);
           const ph = document.createElement('div');
           ph.className = 'pf-placeholder';
@@ -1947,22 +2286,11 @@
       bookEl.appendChild(frag);
 
       pageFlip = new St.PageFlip(bookEl, {
-        width: pageW,
-        height: pageH,
-        size: 'fixed',
-        minWidth: pageW,
-        maxWidth: pageW,
-        minHeight: pageH,
-        maxHeight: pageH,
-        drawShadow: true,
-        flippingTime: 620,
-        usePortrait: true,
-        startZIndex: 0,
-        autoSize: false,
-        maxShadowOpacity: 0.45,
-        showCover: true,
-        mobileScrollSupport: false,
-        swipeDistance: 28
+        width: pageW, height: pageH, size: 'fixed',
+        minWidth: pageW, maxWidth: pageW, minHeight: pageH, maxHeight: pageH,
+        drawShadow: true, flippingTime: 620, usePortrait: true,
+        startZIndex: 0, autoSize: false, maxShadowOpacity: 0.45,
+        showCover: true, mobileScrollSupport: false, swipeDistance: 28
       });
 
       pageFlip.loadFromHTML(bookEl.querySelectorAll('.pf-page'));
@@ -1970,6 +2298,10 @@
 
       pageFlip.on('flip', (e) => {
         const idx = e.data;
+        if (!bookClosed && !isTransitioning) {
+          CozyAudio.playPageFlip();
+          recordPageRead();
+        }
         if (idx >= 1 && idx <= flipPageCount - 2) {
           lastReadPageIndex = idx;
           saveCurrentReadingProgress();
@@ -1979,104 +2311,79 @@
         resetZoom(false);
         updateUI();
         updateOpenEdgeThickness();
+        updateBookmarkRibbonUI();
 
         if (bookClosed || isTransitioning) return;
-
         if (idx === 0) scheduleAutoClose('front');
         else if (idx >= flipPageCount - 1) scheduleAutoClose('back');
       });
 
-      if (startClosed) setClosedState(true, 'front');
+      if (startClosed) setClosedState(true, 'front', false);
       else openBookToIndex(lastReadPageIndex);
     }
 
     /* =========================================================
-       HD VECTOR ZOOM RENDERER (TEKS TETAP TAJAM SAAT DI-ZOOM!)
+       HD VECTOR ZOOM RENDERER
     ========================================================= */
     function hideHDZoomCanvas() {
       if (hdZoomTimer) { clearTimeout(hdZoomTimer); hdZoomTimer = null; }
       hdRenderSeq++;
       hdZoomCanvas.classList.remove('visible');
     }
-
     function scheduleHDZoomRender() {
       if (hdZoomTimer) clearTimeout(hdZoomTimer);
-      if (bookClosed || !currentPdfDoc || zoomScale <= 1.04) {
-        hideHDZoomCanvas();
-        return;
-      }
+      if (bookClosed || !currentPdfDoc || zoomScale <= 1.04) { hideHDZoomCanvas(); return; }
       hdZoomTimer = setTimeout(() => renderHDZoomOverlay(), 150);
     }
 
     async function renderHDZoomOverlay() {
       if (bookClosed || !currentPdfDoc || !pageFlip || zoomScale <= 1.04) return;
       const mySeq = ++hdRenderSeq;
-
       const curIdx = pageFlip.getCurrentPageIndex();
-      const wrapW = bookWrap.offsetWidth;
-      const wrapH = bookWrap.offsetHeight;
+      const wrapW = bookWrap.offsetWidth, wrapH = bookWrap.offsetHeight;
       if (!wrapW || !wrapH) return;
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-      // Batasi dimensi maksimum agar tetap aman di memori GPU WebView Android
-      const maxDim = 3200;
-      const desiredMult = zoomScale * dpr;
-      const safeMult = Math.min(desiredMult, maxDim / Math.max(wrapW, wrapH), 4.0);
-
+      const safeMult = Math.min(zoomScale * dpr, 3200 / Math.max(wrapW, wrapH), 4.0);
       const cw = Math.max(1, Math.round(wrapW * safeMult));
       const ch = Math.max(1, Math.round(wrapH * safeMult));
 
       const off = document.createElement('canvas');
-      off.width = cw;
-      off.height = ch;
+      off.width = cw; off.height = ch;
       const octx = off.getContext('2d');
-      octx.fillStyle = '#faf6ec';
-      octx.fillRect(0, 0, cw, ch);
+      octx.fillStyle = '#faf6ec'; octx.fillRect(0, 0, cw, ch);
 
       try {
         if (isSingleModeNow) {
           const pdfPageNum = flipPageMap[curIdx];
           if (pdfPageNum > 0) {
-            const pageCanvas = await renderPdfPageToCanvas(currentPdfDoc, pdfPageNum, cw, ch);
+            const pc = await renderPdfPageToCanvas(currentPdfDoc, pdfPageNum, cw, ch);
             if (mySeq !== hdRenderSeq) return;
-            octx.drawImage(pageCanvas, 0, 0, cw, ch);
+            octx.drawImage(pc, 0, 0, cw, ch);
           }
         } else {
-          // Mode 2 halaman (spread): kiri = idx ganjil, kanan = idx + 1
           const leftIdx = curIdx % 2 === 1 ? curIdx : Math.max(1, curIdx - 1);
           const rightIdx = leftIdx + 1;
           const halfW = Math.floor(cw / 2);
-
-          const leftPdf = flipPageMap[leftIdx];
-          const rightPdf = flipPageMap[rightIdx];
-
-          if (leftPdf > 0) {
-            const lc = await renderPdfPageToCanvas(currentPdfDoc, leftPdf, halfW, ch);
+          if (flipPageMap[leftIdx] > 0) {
+            const lc = await renderPdfPageToCanvas(currentPdfDoc, flipPageMap[leftIdx], halfW, ch);
             if (mySeq !== hdRenderSeq) return;
             octx.drawImage(lc, 0, 0, halfW, ch);
           }
-          if (rightPdf > 0) {
-            const rc = await renderPdfPageToCanvas(currentPdfDoc, rightPdf, cw - halfW, ch);
+          if (flipPageMap[rightIdx] > 0) {
+            const rc = await renderPdfPageToCanvas(currentPdfDoc, flipPageMap[rightIdx], cw - halfW, ch);
             if (mySeq !== hdRenderSeq) return;
             octx.drawImage(rc, halfW, 0, cw - halfW, ch);
           }
-          // Garis lipatan tengah tipis agar tetap terasa seperti buku terbuka
           const crease = octx.createLinearGradient(halfW - 18, 0, halfW + 18, 0);
-          crease.addColorStop(0, 'rgba(0,0,0,0)');
-          crease.addColorStop(0.5, 'rgba(0,0,0,0.16)');
-          crease.addColorStop(1, 'rgba(0,0,0,0)');
-          octx.fillStyle = crease;
-          octx.fillRect(halfW - 18, 0, 36, ch);
+          crease.addColorStop(0, 'rgba(0,0,0,0)'); crease.addColorStop(0.5, 'rgba(0,0,0,0.16)'); crease.addColorStop(1, 'rgba(0,0,0,0)');
+          octx.fillStyle = crease; octx.fillRect(halfW - 18, 0, 36, ch);
         }
-
         if (mySeq !== hdRenderSeq || zoomScale <= 1.04 || bookClosed) return;
-        hdZoomCanvas.width = cw;
-        hdZoomCanvas.height = ch;
+        hdZoomCanvas.width = cw; hdZoomCanvas.height = ch;
         hdZoomCanvas.getContext('2d').drawImage(off, 0, 0);
         hdZoomCanvas.classList.add('visible');
-      } catch (e) {
-        console.warn('HD zoom render error:', e);
-      }
+      } catch (e) {}
     }
 
     /* =========================================================
@@ -2086,33 +2393,34 @@
       if (closeTimer) clearTimeout(closeTimer);
       isTransitioning = true;
       closeTimer = setTimeout(() => {
-        setClosedState(true, side);
+        setClosedState(true, side, true);
         isTransitioning = false;
       }, 260);
     }
 
-    function setClosedState(closed, side = 'front') {
+    function setClosedState(closed, side = 'front', playSound = true) {
+      const changed = bookClosed !== closed;
       bookClosed = closed;
       resetZoom(false);
+
+      if (playSound && changed) CozyAudio.playBookThud(closed);
 
       if (closed) {
         closedBookWrap.classList.remove('hidden');
         zoomViewport.classList.add('hidden');
         zoomControls.style.display = 'none';
         closedBook.classList.remove('no-transition');
-
-        rotX = 12;
-        rotY = side === 'back' ? 158 : -22;
+        rotX = 12; rotY = side === 'back' ? 158 : -22;
         closedBook.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
-
         hint.textContent = 'Seret untuk putar 3D · Ketuk buku untuk membaca';
       } else {
         closedBookWrap.classList.add('hidden');
         zoomViewport.classList.remove('hidden');
         zoomControls.style.display = 'inline-flex';
-        hint.textContent = 'Geser untuk balik halaman · Cubit / ketuk 2× untuk zoom HD & geser bebas';
+        hint.textContent = 'Geser untuk balik halaman · Cubit / ketuk 2× untuk zoom HD';
       }
       updateUI();
+      updateBookmarkRibbonUI();
     }
 
     function openBookToIndex(targetIndex) {
@@ -2120,28 +2428,21 @@
       const maxInterior = Math.max(1, flipPageCount - 2);
       const clampedIdx = Math.max(1, Math.min(maxInterior, targetIndex));
       lastReadPageIndex = clampedIdx;
-
       const pdfP = flipPageMap[clampedIdx];
       if (pdfP > 0) prioritizePagesNear(pdfP, renderSessionId);
 
       isTransitioning = true;
       resetZoom(false);
       try { pageFlip.turnToPage(clampedIdx); } catch (e) {}
-
-      if (bookClosed) setClosedState(false);
+      if (bookClosed) setClosedState(false, 'front', true);
       updateOpenEdgeThickness();
+      updateBookmarkRibbonUI();
       saveCurrentReadingProgress();
 
-      setTimeout(() => {
-        isTransitioning = false;
-        updateUI();
-      }, 120);
+      setTimeout(() => { isTransitioning = false; updateUI(); }, 120);
     }
 
-    function openBookToSide(side) {
-      openBookToIndex(side === 'back' ? Math.max(1, flipPageCount - 2) : 1);
-    }
-
+    function openBookToSide(side) { openBookToIndex(side === 'back' ? Math.max(1, flipPageCount - 2) : 1); }
     function openBookFromCurrentSide() {
       const normY = ((rotY % 360) + 540) % 360 - 180;
       openBookToSide(Math.abs(normY) > 90 ? 'back' : 'front');
@@ -2149,13 +2450,12 @@
 
     function toggleBook() {
       if (!pageFlip || isTransitioning || totalPDFPages === 0) return;
-      if (bookClosed) {
-        openBookToIndex(lastReadPageIndex);
-      } else {
+      if (bookClosed) openBookToIndex(lastReadPageIndex);
+      else {
         const cur = pageFlip.getCurrentPageIndex();
         if (cur >= 1 && cur <= flipPageCount - 2) lastReadPageIndex = cur;
         saveCurrentReadingProgress();
-        setClosedState(true, 'front');
+        setClosedState(true, 'front', true);
       }
     }
 
@@ -2164,125 +2464,82 @@
       const parsed = parseInt(rawVal, 10);
       if (Number.isNaN(parsed)) { updateUI(); return; }
       const targetPage = Math.max(1, Math.min(totalPDFPages, parsed));
-      if (targetPage === 1) setClosedState(true, 'front');
-      else if (targetPage === totalPDFPages && totalPDFPages > 1) setClosedState(true, 'back');
+      if (targetPage === 1) setClosedState(true, 'front', true);
+      else if (targetPage === totalPDFPages && totalPDFPages > 1) setClosedState(true, 'back', true);
       else openBookToIndex(targetPage - 1);
     }
 
     function navigatePrev() {
       if (!pageFlip || isTransitioning || totalPDFPages === 0) return;
       resetZoom(false);
-      if (bookClosed) openBookToSide('back');
-      else pageFlip.flipPrev();
+      if (bookClosed) openBookToSide('back'); else pageFlip.flipPrev();
     }
-
     function navigateNext() {
       if (!pageFlip || isTransitioning || totalPDFPages === 0) return;
       resetZoom(false);
-      if (bookClosed) openBookToSide('front');
-      else pageFlip.flipNext();
+      if (bookClosed) openBookToSide('front'); else pageFlip.flipNext();
     }
 
     /* =========================================================
        ZOOM, PAN & FLICK (MOMENTUM INERTIA)
     ========================================================= */
-    function stopInertia() {
-      if (inertiaRAF) { cancelAnimationFrame(inertiaRAF); inertiaRAF = null; }
-    }
-
+    function stopInertia() { if (inertiaRAF) { cancelAnimationFrame(inertiaRAF); inertiaRAF = null; } }
     function clampPan() {
-      const bw = bookWrap.offsetWidth || 300;
-      const bh = bookWrap.offsetHeight || 400;
+      const bw = bookWrap.offsetWidth || 300, bh = bookWrap.offsetHeight || 400;
       const stage = $('bookStage').getBoundingClientRect();
       const maxX = Math.max(0, (bw * zoomScale - stage.width) / 2 + 28);
       const maxY = Math.max(0, (bh * zoomScale - stage.height) / 2 + 28);
       panX = Math.max(-maxX, Math.min(maxX, panX));
       panY = Math.max(-maxY, Math.min(maxY, panY));
     }
-
     function applyZoomTransform(smooth = false, triggerHD = false) {
-      if (zoomScale <= 1.01) {
-        zoomScale = 1;
-        panX = 0;
-        panY = 0;
-        hideHDZoomCanvas();
-      } else {
-        clampPan();
-        if (triggerHD) scheduleHDZoomRender();
-      }
+      if (zoomScale <= 1.01) { zoomScale = 1; panX = 0; panY = 0; hideHDZoomCanvas(); }
+      else { clampPan(); if (triggerHD) scheduleHDZoomRender(); }
       zoomLayer.style.transition = smooth ? 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
       zoomLayer.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${zoomScale})`;
       panOverlay.classList.toggle('active', zoomScale > 1.01);
       zoomResetBtn.textContent = Math.round(zoomScale * 100) + '%';
     }
-
-    function setZoom(newScale, smooth = true) {
-      stopInertia();
-      zoomScale = Math.max(1, Math.min(3.5, newScale));
-      applyZoomTransform(smooth, true);
-    }
-
-    function resetZoom(smooth = true) {
-      stopInertia();
-      zoomScale = 1;
-      panX = 0;
-      panY = 0;
-      applyZoomTransform(smooth, false);
-    }
+    function setZoom(newScale, smooth = true) { stopInertia(); zoomScale = Math.max(1, Math.min(3.5, newScale)); applyZoomTransform(smooth, true); }
+    function resetZoom(smooth = true) { stopInertia(); zoomScale = 1; panX = 0; panY = 0; applyZoomTransform(smooth, false); }
 
     function runPanInertia() {
       stopInertia();
       const step = () => {
-        panX += panVelX;
-        panY += panVelY;
-        panVelX *= 0.92;
-        panVelY *= 0.92;
-        const prevX = panX, prevY = panY;
-        clampPan();
+        panX += panVelX; panY += panVelY; panVelX *= 0.92; panVelY *= 0.92;
+        const prevX = panX, prevY = panY; clampPan();
         if (panX !== prevX) panVelX *= 0.4;
         if (panY !== prevY) panVelY *= 0.4;
         applyZoomTransform(false, false);
-
-        if (Math.hypot(panVelX, panVelY) > 0.35) {
-          inertiaRAF = requestAnimationFrame(step);
-        } else {
-          inertiaRAF = null;
-        }
+        if (Math.hypot(panVelX, panVelY) > 0.35) inertiaRAF = requestAnimationFrame(step);
+        else inertiaRAF = null;
       };
       inertiaRAF = requestAnimationFrame(step);
     }
 
-    function getTouchDist(t1, t2) {
-      return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
-    }
+    function getTouchDist(t1, t2) { return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY); }
 
     zoomViewport.addEventListener('touchstart', (e) => {
-      if (bookClosed) return;
+      if (bookClosed || e.target.closest('#bookmarkRibbon')) return;
       stopInertia();
-
       if (e.touches.length === 2) {
         e.preventDefault();
         pinchStartDist = getTouchDist(e.touches[0], e.touches[1]);
         pinchStartScale = zoomScale;
         return;
       }
-
       if (e.touches.length === 1) {
         const now = Date.now();
         if (now - lastTapTime < 280) {
-          e.preventDefault();
-          lastTapTime = 0;
-          if (zoomScale > 1.1) resetZoom(true);
-          else setZoom(2.1, true);
+          e.preventDefault(); lastTapTime = 0;
+          if (zoomScale > 1.1) resetZoom(true); else setZoom(2.1, true);
           return;
         }
         lastTapTime = now;
-
         if (zoomScale > 1.01) {
           e.preventDefault();
           const t = e.touches[0];
-          isPanning = true;
-          panVelX = 0; panVelY = 0;
+          isPanning = true; panVelX = 0; panVelY = 0;
           panStart = { x: t.clientX, y: t.clientY, panX, panY, lastX: t.clientX, lastY: t.clientY, lastT: performance.now() };
         }
       }
@@ -2290,26 +2547,18 @@
 
     zoomViewport.addEventListener('touchmove', (e) => {
       if (bookClosed) return;
-
       if (e.touches.length === 2 && pinchStartDist > 0) {
         e.preventDefault();
-        const dist = getTouchDist(e.touches[0], e.touches[1]);
-        zoomScale = Math.max(1, Math.min(3.5, pinchStartScale * (dist / pinchStartDist)));
+        zoomScale = Math.max(1, Math.min(3.5, pinchStartScale * (getTouchDist(e.touches[0], e.touches[1]) / pinchStartDist)));
         applyZoomTransform(false, false);
         return;
       }
-
       if (isPanning && e.touches.length === 1) {
         e.preventDefault();
-        const t = e.touches[0];
-        const now = performance.now();
-        const dt = Math.max(8, now - panStart.lastT);
+        const t = e.touches[0], now = performance.now(), dt = Math.max(8, now - panStart.lastT);
         panVelX = (t.clientX - panStart.lastX) * (16 / dt);
         panVelY = (t.clientY - panStart.lastY) * (16 / dt);
-        panStart.lastX = t.clientX;
-        panStart.lastY = t.clientY;
-        panStart.lastT = now;
-
+        panStart.lastX = t.clientX; panStart.lastY = t.clientY; panStart.lastT = now;
         panX = panStart.panX + (t.clientX - panStart.x);
         panY = panStart.panY + (t.clientY - panStart.y);
         applyZoomTransform(false, false);
@@ -2329,43 +2578,29 @@
 
     panOverlay.addEventListener('mousedown', (e) => {
       if (zoomScale <= 1.01) return;
-      e.preventDefault();
-      stopInertia();
-      isPanning = true;
-      panOverlay.classList.add('panning');
+      e.preventDefault(); stopInertia(); isPanning = true; panOverlay.classList.add('panning');
       panVelX = 0; panVelY = 0;
       panStart = { x: e.clientX, y: e.clientY, panX, panY, lastX: e.clientX, lastY: e.clientY, lastT: performance.now() };
     });
-
     document.addEventListener('mousemove', (e) => {
       if (!isPanning) return;
-      const now = performance.now();
-      const dt = Math.max(8, now - panStart.lastT);
+      const now = performance.now(), dt = Math.max(8, now - panStart.lastT);
       panVelX = (e.clientX - panStart.lastX) * (16 / dt);
       panVelY = (e.clientY - panStart.lastY) * (16 / dt);
-      panStart.lastX = e.clientX;
-      panStart.lastY = e.clientY;
-      panStart.lastT = now;
-
+      panStart.lastX = e.clientX; panStart.lastY = e.clientY; panStart.lastT = now;
       panX = panStart.panX + (e.clientX - panStart.x);
       panY = panStart.panY + (e.clientY - panStart.y);
       applyZoomTransform(false, false);
     });
-
     document.addEventListener('mouseup', () => {
       if (!isPanning) return;
-      isPanning = false;
-      panOverlay.classList.remove('panning');
+      isPanning = false; panOverlay.classList.remove('panning');
       if (Math.hypot(panVelX, panVelY) > 1.2) runPanInertia();
     });
-
     panOverlay.addEventListener('dblclick', () => resetZoom(true));
-
     zoomViewport.addEventListener('wheel', (e) => {
       if (bookClosed) return;
-      e.preventDefault();
-      const delta = e.deltaY < 0 ? 0.22 : -0.22;
-      setZoom(zoomScale + delta, false);
+      e.preventDefault(); setZoom(zoomScale + (e.deltaY < 0 ? 0.22 : -0.22), false);
     }, { passive: false });
 
     $('zoomInBtn').addEventListener('click', () => setZoom(zoomScale + 0.35, true));
@@ -2373,41 +2608,30 @@
     zoomResetBtn.addEventListener('click', () => resetZoom(true));
 
     /* =========================================================
-       FREE-LOOK 3D ROTATION (SAAT BUKU TERTUTUP)
+       FREE-LOOK 3D ROTATION (SAAT TERTUTUP)
     ========================================================= */
     function getPoint(e) { return e.touches ? e.touches[0] : e; }
-
     function onDown3D(e) {
       if (!bookClosed || activeView !== 'reader') return;
-      if (e.target.closest('.bg-panel') || e.target.closest('.dock')) return;
-      e.preventDefault();
-      dragging3D = true;
-      totalDrag3D = 0;
+      if (e.target.closest('.popover') || e.target.closest('.dock') || e.target.closest('.notes-drawer')) return;
+      e.preventDefault(); dragging3D = true; totalDrag3D = 0;
       pointerDownOnBook = !!e.target.closest('#closedBook');
-      closedBookWrap.classList.add('dragging');
-      closedBook.classList.add('no-transition');
-      const p = getPoint(e);
-      dragStart3D = { x: p.clientX, y: p.clientY, rotY, rotX };
+      closedBookWrap.classList.add('dragging'); closedBook.classList.add('no-transition');
+      const p = getPoint(e); dragStart3D = { x: p.clientX, y: p.clientY, rotY, rotX };
     }
-
     function onMove3D(e) {
       if (!dragging3D || !bookClosed) return;
-      e.preventDefault();
-      const p = getPoint(e);
-      const dx = p.clientX - dragStart3D.x;
-      const dy = p.clientY - dragStart3D.y;
+      e.preventDefault(); const p = getPoint(e);
+      const dx = p.clientX - dragStart3D.x, dy = p.clientY - dragStart3D.y;
       totalDrag3D = Math.max(totalDrag3D, Math.hypot(dx, dy));
       rotY = dragStart3D.rotY + dx * 0.55;
       rotX = Math.max(-68, Math.min(68, dragStart3D.rotX - dy * 0.45));
       closedBook.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
       updateClosedLabel();
     }
-
     function onUp3D() {
       if (!dragging3D) return;
-      dragging3D = false;
-      closedBookWrap.classList.remove('dragging');
-      closedBook.classList.remove('no-transition');
+      dragging3D = false; closedBookWrap.classList.remove('dragging'); closedBook.classList.remove('no-transition');
       if (totalDrag3D < 8 && pointerDownOnBook && bookClosed) openBookFromCurrentSide();
       pointerDownOnBook = false;
     }
@@ -2432,25 +2656,15 @@
     }
 
     function updateUI() {
-      const toggleLabel = $('toggleBookLabel');
-      const toggleIcon  = $('toggleBookIcon');
-
+      const toggleLabel = $('toggleBookLabel'), toggleIcon = $('toggleBookIcon');
       if (totalPDFPages === 0) {
-        pageInput.value = '';
-        pageInput.disabled = true;
-        pageTotal.textContent = '/ –';
-        prevBtn.disabled = true;
-        nextBtn.disabled = true;
-        toggleBookBtn.disabled = true;
-        toggleLabel.textContent = 'Buka';
-        toggleIcon.innerHTML = ICON_BOOK_OPEN;
+        pageInput.value = ''; pageInput.disabled = true; pageTotal.textContent = '/ –';
+        prevBtn.disabled = true; nextBtn.disabled = true; toggleBookBtn.disabled = true;
+        toggleLabel.textContent = 'Buka'; toggleIcon.innerHTML = ICON_BOOK_OPEN;
         return;
       }
-
-      prevBtn.disabled = false;
-      nextBtn.disabled = false;
-      pageInput.disabled = false;
-      pageInput.max = totalPDFPages;
+      prevBtn.disabled = false; nextBtn.disabled = false;
+      pageInput.disabled = false; pageInput.max = totalPDFPages;
       pageTotal.textContent = `/ ${totalPDFPages}`;
       toggleBookBtn.disabled = false;
       toggleLabel.textContent = bookClosed ? 'Buka' : 'Tutup';
@@ -2458,12 +2672,9 @@
 
       if (bookClosed) { updateClosedLabel(); return; }
       if (!pageFlip) return;
-
       const cur = pageFlip.getCurrentPageIndex();
       const displayPage = flipPageMap[cur] || Math.min(totalPDFPages, cur + 1);
-      if (document.activeElement !== pageInput) {
-        pageInput.value = displayPage;
-      }
+      if (document.activeElement !== pageInput) pageInput.value = displayPage;
     }
 
     /* =========================================================
@@ -2472,32 +2683,31 @@
     function generateOfflineSamplePages() {
       const BOOK_W = 1200, BOOK_H = 1680;
       const pagesData = [
-        { type: 'cover', title: 'BOOKISH', subtitle: 'READER', footer: 'EDISI OFFLINE · HD ZOOM' },
-        { type: 'page', num: 2, title: 'Buka Instan Tanpa Render Ulang', lines: [
-          'Setiap halaman PDF yang sudah dirender',
-          'otomatis disimpan permanen di perangkat.',
-          '',
-          'Saat kamu membuka buku yang sama lagi,',
-          'semua halaman langsung tampil instan',
-          'tanpa menunggu proses render berulang.'
+        { type: 'cover', title: 'BOOKISH', subtitle: 'READER', footer: 'COZY OFFLINE EDITION' },
+        { type: 'page', num: 2, title: 'Suasana Membaca Cozy', lines: [
+          'Ketuk ikon nada (♪) di toolbar atas untuk:',
+          '• Menyalakan suara hujan, perapian,',
+          '  atau fokus perpustakaan (100% offline).',
+          '• Ganti filter kertas: Normal, Hangat',
+          '  (Sepia), atau Mode Malam.',
+          '• Atur suara balik kertas & getaran.'
         ]},
-        { type: 'page', num: 3, title: 'Zoom HD Tetap Tajam', lines: [
-          '• Cubit (pinch) 2 jari atau ketuk 2×',
-          '  untuk memperbesar teks hingga 350%.',
-          '• Mesin vektor PDF otomatis merender',
-          '  ulang halaman dalam resolusi HD',
-          '  agar huruf tetap tajam & enak dibaca.',
-          '• Seret / flick bebas saat sedang zoom.'
+        { type: 'page', num: 3, title: 'Pita Pembatas & Catatan', lines: [
+          '• Ketuk pita merah di pojok kanan atas',
+          '  halaman untuk menandai halaman favorit.',
+          '• Ketuk ikon bookmark di atas untuk',
+          '  menulis catatan tempel per halaman',
+          '  dan melihat semua daftar pembatas.'
         ]},
-        { type: 'page', num: 4, title: 'Rak Buku & Progres Baca', lines: [
-          'Tambahkan banyak file PDF sekaligus',
-          'dari File Manager HP kamu.',
-          '',
-          'Setiap buku tersimpan di Rak Buku',
-          'beserta progres halaman terakhir',
-          'yang sedang kamu baca.'
+        { type: 'page', num: 4, title: 'Zoom HD & Cache Instan', lines: [
+          '• Cubit 2 jari atau ketuk 2× untuk zoom',
+          '  vektor HD yang tetap tajam tanpa blur.',
+          '• Semua halaman PDF di-cache otomatis',
+          '  di HP agar buka berikutnya instan.',
+          '• Bisa langsung buka PDF dari WhatsApp',
+          '  atau File Manager → Bookish Reader!'
         ]},
-        { type: 'back', text: 'BOOKISH READER', sub: 'Offline 3D PDF Reader' }
+        { type: 'back', text: 'BOOKISH READER', sub: 'Selamat Membaca' }
       ];
 
       return pagesData.map((p) => {
@@ -2506,49 +2716,26 @@
         const ctx = c.getContext('2d');
         if (p.type === 'cover' || p.type === 'back') {
           const grad = ctx.createLinearGradient(0, 0, BOOK_W, BOOK_H);
-          grad.addColorStop(0, '#2c4a3e');
-          grad.addColorStop(1, '#182b24');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, BOOK_W, BOOK_H);
-          ctx.strokeStyle = 'rgba(236, 205, 148, 0.55)';
-          ctx.lineWidth = 8;
-          ctx.strokeRect(72, 72, BOOK_W - 144, BOOK_H - 144);
-          ctx.lineWidth = 3;
-          ctx.strokeRect(96, 96, BOOK_W - 192, BOOK_H - 192);
-          ctx.fillStyle = '#f3deb3';
-          ctx.textAlign = 'center';
+          grad.addColorStop(0, '#2c4a3e'); grad.addColorStop(1, '#182b24');
+          ctx.fillStyle = grad; ctx.fillRect(0, 0, BOOK_W, BOOK_H);
+          ctx.strokeStyle = 'rgba(236, 205, 148, 0.55)'; ctx.lineWidth = 8; ctx.strokeRect(72, 72, BOOK_W - 144, BOOK_H - 144);
+          ctx.lineWidth = 3; ctx.strokeRect(96, 96, BOOK_W - 192, BOOK_H - 192);
+          ctx.fillStyle = '#f3deb3'; ctx.textAlign = 'center';
           if (p.type === 'cover') {
-            ctx.font = 'bold 122px Georgia, serif';
-            ctx.fillText(p.title, BOOK_W / 2, 620);
-            ctx.font = '56px Georgia, serif';
-            ctx.fillStyle = 'rgba(243, 222, 179, 0.85)';
-            ctx.fillText(p.subtitle, BOOK_W / 2, 710);
-            ctx.font = '32px sans-serif';
-            ctx.fillStyle = 'rgba(243, 222, 179, 0.65)';
-            ctx.fillText(p.footer, BOOK_W / 2, BOOK_H - 170);
+            ctx.font = 'bold 122px Georgia, serif'; ctx.fillText(p.title, BOOK_W / 2, 620);
+            ctx.font = '56px Georgia, serif'; ctx.fillStyle = 'rgba(243, 222, 179, 0.85)'; ctx.fillText(p.subtitle, BOOK_W / 2, 710);
+            ctx.font = '32px sans-serif'; ctx.fillStyle = 'rgba(243, 222, 179, 0.65)'; ctx.fillText(p.footer, BOOK_W / 2, BOOK_H - 170);
           } else {
-            ctx.font = 'bold 54px Georgia, serif';
-            ctx.fillText(p.text, BOOK_W / 2, BOOK_H / 2 - 14);
-            ctx.font = '32px sans-serif';
-            ctx.fillStyle = 'rgba(243, 222, 179, 0.65)';
-            ctx.fillText(p.sub, BOOK_W / 2, BOOK_H / 2 + 52);
+            ctx.font = 'bold 54px Georgia, serif'; ctx.fillText(p.text, BOOK_W / 2, BOOK_H / 2 - 14);
+            ctx.font = '32px sans-serif'; ctx.fillStyle = 'rgba(243, 222, 179, 0.65)'; ctx.fillText(p.sub, BOOK_W / 2, BOOK_H / 2 + 52);
           }
         } else {
-          ctx.fillStyle = '#faf5e8';
-          ctx.fillRect(0, 0, BOOK_W, BOOK_H);
-          ctx.fillStyle = '#2a221c';
-          ctx.textAlign = 'left';
-          ctx.font = 'bold 60px Georgia, serif';
-          ctx.fillText(p.title, 124, 250);
-          ctx.fillStyle = 'rgba(42, 34, 28, 0.25)';
-          ctx.fillRect(124, 290, 180, 4);
-          ctx.fillStyle = '#3b322b';
-          ctx.font = '42px Georgia, serif';
+          ctx.fillStyle = '#faf5e8'; ctx.fillRect(0, 0, BOOK_W, BOOK_H);
+          ctx.fillStyle = '#2a221c'; ctx.textAlign = 'left'; ctx.font = 'bold 58px Georgia, serif'; ctx.fillText(p.title, 124, 250);
+          ctx.fillStyle = 'rgba(42, 34, 28, 0.25)'; ctx.fillRect(124, 290, 180, 4);
+          ctx.fillStyle = '#3b322b'; ctx.font = '42px Georgia, serif';
           p.lines.forEach((line, idx) => ctx.fillText(line, 124, 410 + idx * 78));
-          ctx.fillStyle = 'rgba(42, 34, 28, 0.45)';
-          ctx.textAlign = 'center';
-          ctx.font = '32px Georgia, serif';
-          ctx.fillText(String(p.num), BOOK_W / 2, BOOK_H - 100);
+          ctx.fillStyle = 'rgba(42, 34, 28, 0.45)'; ctx.textAlign = 'center'; ctx.font = '32px Georgia, serif'; ctx.fillText(String(p.num), BOOK_W / 2, BOOK_H - 100);
         }
         return c.toDataURL('image/jpeg', 0.92);
       });
@@ -2560,16 +2747,10 @@
       if (!existing) {
         const imgs = generateOfflineSamplePages();
         existing = {
-          id: sampleId,
-          title: 'Panduan Bookish',
-          pdfData: null,
-          isSample: true,
-          pageCount: imgs.length,
-          aspectRatio: 1200 / 1680,
-          coverThumb: imgs[0],
-          spineColor: '#1f382e',
-          lastPage: 1,
-          addedAt: Date.now()
+          id: sampleId, title: 'Panduan Bookish', pdfData: null, isSample: true,
+          pageCount: imgs.length, aspectRatio: 1200 / 1680, coverThumb: imgs[0],
+          spineColor: '#1f382e', lastPage: 1, bookmarks: [], notes: {},
+          addedAt: Date.now(), lastOpenedAt: Date.now()
         };
         await dbPutBook(existing);
       }
@@ -2579,39 +2760,25 @@
     function loadOfflineSampleBook(savedPage = 1) {
       const imgs = generateOfflineSamplePages();
       const ar = 1200 / 1680;
-      currentAR = ar;
-      totalPDFPages = imgs.length;
-      bookTitle = 'Panduan Bookish';
-      spineTitle.textContent = bookTitle;
+      currentAR = ar; totalPDFPages = imgs.length; bookTitle = 'Panduan Bookish'; spineTitle.textContent = bookTitle;
       endpaperUrl = createEndpaperImage(1200, 1680);
-
       imgs.forEach((url, idx) => pageUrlMap.set(idx + 1, url));
-
-      frontCoverImg.src = imgs[0];
-      backCoverImg.src  = imgs[imgs.length - 1];
+      frontCoverImg.src = imgs[0]; backCoverImg.src = imgs[imgs.length - 1];
       applySpinePaletteFromCover(imgs[0]);
-
       flipPageMap = [1];
       for (let p = 2; p <= totalPDFPages - 1; p++) flipPageMap.push(p);
       if ((flipPageMap.length - 1) % 2 === 1) flipPageMap.push(0);
       flipPageMap.push(totalPDFPages);
       flipPageCount = flipPageMap.length;
-
-      const resumeIdx = Math.max(1, Math.min(flipPageCount - 2, savedPage - 1));
-      buildPageFlip(ar, resumeIdx, true);
+      buildPageFlip(ar, Math.max(1, Math.min(flipPageCount - 2, savedPage - 1)), true);
     }
 
     /* =========================================================
-       EVENTS & RESIZE
+       EVENTS, RESIZE & INIT
     ========================================================= */
     $('addPdfBtn').addEventListener('click', () => fileInput.click());
     $('libDemoBtn').addEventListener('click', openOrAddSampleBook);
-
-    fileInput.addEventListener('change', async (e) => {
-      await importPDFsToLibrary(e.target.files);
-      e.target.value = '';
-    });
-
+    fileInput.addEventListener('change', async (e) => { await importPDFsToLibrary(e.target.files); e.target.value = ''; });
     toggleBookBtn.addEventListener('click', toggleBook);
     prevBtn.addEventListener('click', navigatePrev);
     nextBtn.addEventListener('click', navigateNext);
@@ -2624,8 +2791,8 @@
     pageInput.addEventListener('change', () => jumpToPage(pageInput.value));
 
     document.addEventListener('keydown', (e) => {
-      if (activeView !== 'reader' || document.activeElement === pageInput) return;
-      if (e.key === 'ArrowLeft')  navigatePrev();
+      if (activeView !== 'reader' || document.activeElement === pageInput || document.activeElement === stickyNoteInput) return;
+      if (e.key === 'ArrowLeft') navigatePrev();
       if (e.key === 'ArrowRight') navigateNext();
     });
 
@@ -2642,8 +2809,11 @@
       }, 220);
     });
 
-    /* Init Halaman Utama: Rak Buku */
-    renderBookshelf();
+    (async function boot() {
+      await loadReadingStats();
+      await renderBookshelf();
+      await checkIncomingAndroidPdf();
+    })();
   </script>
 </body>
 </html>
