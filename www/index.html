@@ -1179,11 +1179,12 @@
     const notesList       = $('notesList');
 
     /* =========================================================
-       INDEXEDDB v3: BOOKS + PAGE CACHE + SETTINGS
+       INDEXEDDB v4: LIGHTWEIGHT BOOKS + SEPARATE PDF BLOBS + PAGE CACHE + SETTINGS
     ========================================================= */
     const DB_NAME        = 'BookishLibraryDB';
-    const DB_VERSION     = 3;
+    const DB_VERSION     = 4;
     const STORE_BOOKS    = 'books';
+    const STORE_PDFS     = 'pdfBlobs';
     const STORE_PAGES    = 'pageCache';
     const STORE_SETTINGS = 'settings';
 
@@ -1195,6 +1196,7 @@
         req.onupgradeneeded = (e) => {
           const db = e.target.result;
           if (!db.objectStoreNames.contains(STORE_BOOKS)) db.createObjectStore(STORE_BOOKS, { keyPath: 'id' });
+          if (!db.objectStoreNames.contains(STORE_PDFS)) db.createObjectStore(STORE_PDFS, { keyPath: 'id' });
           if (!db.objectStoreNames.contains(STORE_PAGES)) {
             const pStore = db.createObjectStore(STORE_PAGES, { keyPath: 'key' });
             pStore.createIndex('by_book', 'bookId', { unique: false });
@@ -1249,11 +1251,29 @@
         req.onerror = () => reject(req.error);
       });
     }
+    async function dbPutPdfBlob(bookId, arrayBuffer) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_PDFS, 'readwrite');
+        tx.objectStore(STORE_PDFS).put({ id: bookId, data: arrayBuffer });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+    async function dbGetPdfBlob(bookId) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const req = db.transaction(STORE_PDFS, 'readonly').objectStore(STORE_PDFS).get(bookId);
+        req.onsuccess = () => resolve(req.result ? req.result.data : null);
+        req.onerror = () => reject(req.error);
+      });
+    }
     async function dbDeleteBookAndCache(bookId) {
       const db = await openDB();
       return new Promise((resolve, reject) => {
-        const tx = db.transaction([STORE_BOOKS, STORE_PAGES], 'readwrite');
+        const tx = db.transaction([STORE_BOOKS, STORE_PDFS, STORE_PAGES], 'readwrite');
         tx.objectStore(STORE_BOOKS).delete(bookId);
+        tx.objectStore(STORE_PDFS).delete(bookId);
         const idx = tx.objectStore(STORE_PAGES).index('by_book');
         const cReq = idx.openKeyCursor(IDBKeyRange.only(bookId));
         cReq.onsuccess = (e) => {
@@ -1264,16 +1284,21 @@
         tx.onerror = () => reject(tx.error);
       });
     }
-    async function dbGetCachedPagesMap(bookId) {
+    async function dbGetCachedPagesByNums(bookId, pageNums) {
+      const map = new Map();
+      if (!pageNums || pageNums.length === 0) return map;
       const db = await openDB();
       return new Promise((resolve, reject) => {
-        const req = db.transaction(STORE_PAGES, 'readonly').objectStore(STORE_PAGES).index('by_book').getAll(IDBKeyRange.only(bookId));
-        req.onsuccess = () => {
-          const map = new Map();
-          for (const item of (req.result || [])) map.set(item.pageNum, item.blob);
-          resolve(map);
-        };
-        req.onerror = () => reject(req.error);
+        const tx = db.transaction(STORE_PAGES, 'readonly');
+        const store = tx.objectStore(STORE_PAGES);
+        for (const pNum of pageNums) {
+          const req = store.get(`${bookId}_${pNum}`);
+          req.onsuccess = () => {
+            if (req.result && req.result.blob) map.set(pNum, req.result.blob);
+          };
+        }
+        tx.oncomplete = () => resolve(map);
+        tx.onerror = () => reject(tx.error);
       });
     }
     async function dbPutCachedPage(bookId, pageNum, blob) {
@@ -2182,10 +2207,33 @@
     /* =========================================================
        CLEANUP & VIEW SWITCHING
     ========================================================= */
+    const hdPageCache = new Map();
+    const HD_CACHE_MAX = 6;
+    function clearHdPageCache() {
+      for (const c of hdPageCache.values()) { try { c.width = 0; c.height = 0; } catch (e) {} }
+      hdPageCache.clear();
+    }
+    function putHdPageCache(key, canvas) {
+      if (hdPageCache.has(key)) {
+        const old = hdPageCache.get(key);
+        if (old !== canvas) { try { old.width = 0; old.height = 0; } catch (e) {} }
+        hdPageCache.delete(key);
+      }
+      hdPageCache.set(key, canvas);
+      while (hdPageCache.size > HD_CACHE_MAX) {
+        const oldestKey = hdPageCache.keys().next().value;
+        const oldestCanvas = hdPageCache.get(oldestKey);
+        try { oldestCanvas.width = 0; oldestCanvas.height = 0; } catch (e) {}
+        hdPageCache.delete(oldestKey);
+      }
+    }
+
     function cleanupActiveBookResources() {
       renderSessionId++;
+      if (saveProgressTimer) { clearTimeout(saveProgressTimer); saveProgressTimer = null; }
       cachePill.classList.remove('visible');
       hideHDZoomCanvas();
+      clearHdPageCache();
       renderingPages.clear();
       for (const url of blobUrlsToRevoke) { try { URL.revokeObjectURL(url); } catch (e) {} }
       blobUrlsToRevoke = [];
@@ -2402,12 +2450,14 @@
       const dom = extractDominantRGBFromCanvas(tc);
       const spineColor = `rgb(${Math.round(dom.r * 0.72)}, ${Math.round(dom.g * 0.72)}, ${Math.round(dom.b * 0.72)})`;
       const coverThumb = tc.toDataURL('image/jpeg', 0.84);
+      tc.width = 0; tc.height = 0;
+      try { firstPage.cleanup(); } catch (e) {}
       try { pdf.destroy(); } catch (e) {}
 
+      const id = 'pdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
       const record = {
-        id: 'pdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        id,
         title: (rawFileName || 'Dokumen').replace(/\.pdf$/i, ''),
-        pdfData: buf,
         isSample: false,
         pageCount,
         aspectRatio: ar,
@@ -2419,6 +2469,7 @@
         addedAt: Date.now(),
         lastOpenedAt: Date.now()
       };
+      await dbPutPdfBlob(id, buf);
       await dbPutBook(record);
       return record;
     }
@@ -2464,15 +2515,22 @@
     }
     window.onAndroidPdfReady = checkIncomingAndroidPdf;
 
-    async function saveCurrentReadingProgress() {
+    let saveProgressTimer = null;
+    function saveCurrentReadingProgress(immediate = false) {
       if (!currentBookId || !currentBookRecord || totalPDFPages === 0) return;
-      try {
-        const idx = bookClosed ? lastReadPageIndex : (pageFlip ? pageFlip.getCurrentPageIndex() : lastReadPageIndex);
-        const mapped = flipPageMap[idx] || Math.min(totalPDFPages, idx + 1);
-        currentBookRecord.lastPage = Math.max(1, Math.min(totalPDFPages, mapped));
-        currentBookRecord.lastOpenedAt = Date.now();
-        await dbPutBook(currentBookRecord);
-      } catch (e) {}
+      const idx = bookClosed ? lastReadPageIndex : (pageFlip ? pageFlip.getCurrentPageIndex() : lastReadPageIndex);
+      const mapped = flipPageMap[idx] || Math.min(totalPDFPages, idx + 1);
+      currentBookRecord.lastPage = Math.max(1, Math.min(totalPDFPages, mapped));
+      currentBookRecord.lastOpenedAt = Date.now();
+      const doWrite = () => {
+        if (!currentBookRecord) return;
+        const cleanMeta = { ...currentBookRecord };
+        delete cleanMeta.pdfData;
+        dbPutBook(cleanMeta).catch(() => {});
+      };
+      if (saveProgressTimer) clearTimeout(saveProgressTimer);
+      if (immediate) doWrite();
+      else saveProgressTimer = setTimeout(doWrite, 280);
     }
 
     async function openBookFromLibrary(bookId) {
@@ -2482,7 +2540,7 @@
       currentBookId = record.id;
       currentBookRecord = record;
       currentBookRecord.lastOpenedAt = Date.now();
-      dbPutBook(currentBookRecord).catch(() => {});
+      if (!record.pdfData) dbPutBook(currentBookRecord).catch(() => {});
       showView('reader');
 
       if (record.isSample) loadOfflineSampleBook(record.lastPage || 1);
@@ -2606,9 +2664,29 @@
       slidingWindowBusy = true;
       const workCanvas = document.createElement('canvas');
       try {
-        const targets = [centerPdfPage, centerPdfPage + 1, centerPdfPage + 2, centerPdfPage - 1, centerPdfPage + 3]
+        const candidatePages = [centerPdfPage, centerPdfPage + 1, centerPdfPage + 2, centerPdfPage - 1, centerPdfPage + 3]
           .filter((p, idx, arr) => p >= 1 && p <= totalPDFPages && arr.indexOf(p) === idx && !pageUrlMap.has(p) && !renderingPages.has(p));
 
+        if (candidatePages.length === 0) return;
+
+        // Cek IndexedDB dulu (0ms CPU kalau sudah pernah di-cache!)
+        let loadedFromDb = false;
+        try {
+          const cachedMap = await dbGetCachedPagesByNums(currentBookId, candidatePages);
+          if (sessionId !== renderSessionId) return;
+          for (const [pNum, blob] of cachedMap.entries()) {
+            if (!pageUrlMap.has(pNum)) {
+              const url = URL.createObjectURL(blob);
+              blobUrlsToRevoke.push(url);
+              pageUrlMap.set(pNum, url);
+              if (pNum === 1) frontCoverImg.src = url;
+              if (pNum === totalPDFPages) backCoverImg.src = url;
+              loadedFromDb = true;
+            }
+          }
+        } catch (e) {}
+
+        const targets = candidatePages.filter(p => !pageUrlMap.has(p) && !renderingPages.has(p));
         const batchToSave = [];
         for (const p of targets) {
           if (sessionId !== renderSessionId) return;
@@ -2628,11 +2706,13 @@
           } finally {
             renderingPages.delete(p);
           }
-          await new Promise(r => setTimeout(r, 10));
+          await new Promise(r => setTimeout(r, 8));
         }
 
-        if (batchToSave.length > 0 && sessionId === renderSessionId) {
-          try { await dbPutCachedPagesBatch(currentBookId, batchToSave); } catch (e) {}
+        if (sessionId === renderSessionId && (batchToSave.length > 0 || loadedFromDb)) {
+          if (batchToSave.length > 0) {
+            try { await dbPutCachedPagesBatch(currentBookId, batchToSave); } catch (e) {}
+          }
           syncPageFlipImages();
         }
       } finally {
@@ -2697,7 +2777,27 @@
 
       const workCanvas = document.createElement('canvas');
       try {
-        currentPdfDoc = await pdfjsLib.getDocument({ data: record.pdfData.slice(0) }).promise;
+        // Ambil PDF dari store terpisah (dan migrasi otomatis buku versi lama tanpa kehilangan data)
+        let pdfBuffer = await dbGetPdfBlob(record.id);
+        if (!pdfBuffer && record.pdfData) {
+          pdfBuffer = record.pdfData;
+          dbPutPdfBlob(record.id, pdfBuffer).then(() => {
+            const slim = { ...record };
+            delete slim.pdfData;
+            if (currentBookRecord && currentBookRecord.id === record.id) delete currentBookRecord.pdfData;
+            dbPutBook(slim).catch(() => {});
+          }).catch(() => {});
+        }
+        if (!pdfBuffer) throw new Error('File PDF tidak ditemukan di penyimpanan lokal.');
+        if (sessionId !== renderSessionId) return;
+
+        // Zero-copy Uint8Array langsung ke PDF.js (hemat 100MB+ RAM dibanding .slice(0))
+        currentPdfDoc = await pdfjsLib.getDocument({
+          data: new Uint8Array(pdfBuffer),
+          disableAutoFetch: true,
+          disableStream: true
+        }).promise;
+        pdfBuffer = null;
         if (sessionId !== renderSessionId) return;
 
         totalPDFPages = currentPdfDoc.numPages;
@@ -2711,13 +2811,16 @@
         try { firstPage.cleanup(); } catch (e) {}
         currentAR = bookAR;
 
-        // Resolusi optimal (620px HP / 780px tablet) -> 2.5x lebih cepat & ringan; zoom tetap HD Vector!
+        // Resolusi optimal (620px HP / 780px tablet) -> cepat & ringan; baca 100% & zoom pakai Retina HD Vector!
         currentBookW = window.innerWidth < 768 ? 620 : 780;
         currentBookH = Math.round(currentBookW / bookAR);
         endpaperUrl = createEndpaperImage(currentBookW, currentBookH);
 
-        loadingText.textContent = 'Memuat cache offline...';
-        const cachedMap = await dbGetCachedPagesMap(record.id);
+        const savedPage = Math.max(1, Math.min(totalPDFPages, record.lastPage || 1));
+
+        // Ambil dari cache HANYA 3 halaman kritis dulu (sampul depan, belakang, posisi terakhir) -> < 1 detik!
+        const criticalPages = [...new Set([1, totalPDFPages, savedPage])].filter(p => p >= 1 && p <= totalPDFPages);
+        const cachedMap = await dbGetCachedPagesByNums(record.id, criticalPages);
         if (sessionId !== renderSessionId) return;
         for (const [pNum, blob] of cachedMap.entries()) {
           const url = URL.createObjectURL(blob);
@@ -2725,25 +2828,15 @@
           pageUrlMap.set(pNum, url);
         }
 
-        const savedPage = Math.max(1, Math.min(totalPDFPages, record.lastPage || 1));
-
-        // Smart Sliding Window: hanya render 5-7 halaman penting di awal (~1-2 detik!)
-        const initialWindow = [...new Set([
-          1, totalPDFPages, savedPage,
-          Math.min(totalPDFPages, savedPage + 1),
-          Math.max(1, savedPage - 1),
-          Math.min(totalPDFPages, savedPage + 2),
-          Math.min(totalPDFPages, savedPage + 3)
-        ])].filter(p => p >= 1 && p <= totalPDFPages && !pageUrlMap.has(p));
-
-        if (initialWindow.length > 0) {
+        const missingCritical = criticalPages.filter(p => !pageUrlMap.has(p));
+        if (missingCritical.length > 0) {
           const batchToSave = [];
-          for (let i = 0; i < initialWindow.length; i++) {
+          for (let i = 0; i < missingCritical.length; i++) {
             if (sessionId !== renderSessionId) return;
-            const pNum = initialWindow[i];
-            const pct = Math.round(((i + 1) / initialWindow.length) * 90);
-            loadingText.textContent = `Menyiapkan buku (${i + 1}/${initialWindow.length})...`;
-            setLoadingProgress(pct, 'Halaman lain dimuat otomatis saat kamu membaca');
+            const pNum = missingCritical[i];
+            const pct = Math.round(((i + 1) / missingCritical.length) * 90);
+            loadingText.textContent = `Membuka buku (${i + 1}/${missingCritical.length})...`;
+            setLoadingProgress(pct, '');
             try {
               const blob = await renderPdfPageToBlob(currentPdfDoc, pNum, currentBookW, currentBookH, workCanvas);
               if (sessionId !== renderSessionId) return;
@@ -2763,7 +2856,7 @@
         if (sessionId !== renderSessionId) return;
         loadingSkipBtn.classList.remove('visible');
         loadingText.textContent = 'Menyiapkan tampilan buku 3D...';
-        setLoadingProgress(100, 'Hampir siap...');
+        setLoadingProgress(100, '');
 
         const frontUrl = pageUrlMap.get(1) || record.coverThumb;
         const backUrl  = pageUrlMap.get(totalPDFPages) || frontUrl;
@@ -2781,13 +2874,7 @@
         flipPageMap.push(totalPDFPages);
         flipPageCount = flipPageMap.length;
 
-        const preloadSet = new Set([
-          frontUrl, backUrl, endpaperUrl,
-          pageUrlMap.get(savedPage),
-          pageUrlMap.get(Math.min(totalPDFPages, savedPage + 1)),
-          pageUrlMap.get(Math.max(1, savedPage - 1)),
-          pageUrlMap.get(2)
-        ]);
+        const preloadSet = new Set([frontUrl, backUrl, endpaperUrl, pageUrlMap.get(savedPage)]);
         await Promise.all([...preloadSet].filter(Boolean).map(preloadImageUrl));
         if (sessionId !== renderSessionId) return;
 
@@ -2795,6 +2882,8 @@
         buildPageFlip(bookAR, resumeIdx, true);
 
         await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        // Siapkan 3 halaman tetangga secara senyap selagi sampul 3D tampil (bukan loop 320 halaman!)
+        prioritizePagesNear(savedPage, sessionId);
       } catch (err) {
         console.error(err);
         alert('Gagal membuka PDF: ' + err.message);
@@ -3061,6 +3150,20 @@
       const cw = Math.max(1, Math.round(wrapW * safeMult));
       const ch = Math.max(1, Math.round(wrapH * safeMult));
 
+      const getOrRenderHdPage = async (pdfPageNum, w, h) => {
+        const cacheKey = `${currentBookId}_${pdfPageNum}_${w}x${h}`;
+        if (hdPageCache.has(cacheKey)) {
+          const hit = hdPageCache.get(cacheKey);
+          // Refresh posisi LRU
+          hdPageCache.delete(cacheKey);
+          hdPageCache.set(cacheKey, hit);
+          return hit;
+        }
+        const rendered = await renderPdfPageToCanvas(currentPdfDoc, pdfPageNum, w, h);
+        putHdPageCache(cacheKey, rendered);
+        return rendered;
+      };
+
       const off = document.createElement('canvas');
       off.width = cw; off.height = ch;
       const octx = off.getContext('2d', { alpha: false });
@@ -3070,35 +3173,23 @@
         if (isSingleModeNow) {
           const pdfPageNum = flipPageMap[curIdx];
           if (pdfPageNum > 0) {
-            const pc = await renderPdfPageToCanvas(currentPdfDoc, pdfPageNum, cw, ch);
-            try {
-              if (mySeq !== hdRenderSeq) return;
-              octx.drawImage(pc, 0, 0, cw, ch);
-            } finally {
-              pc.width = 0; pc.height = 0;
-            }
+            const pc = await getOrRenderHdPage(pdfPageNum, cw, ch);
+            if (mySeq !== hdRenderSeq) return;
+            octx.drawImage(pc, 0, 0, cw, ch);
           }
         } else {
           const leftIdx = curIdx % 2 === 1 ? curIdx : Math.max(1, curIdx - 1);
           const rightIdx = leftIdx + 1;
           const halfW = Math.floor(cw / 2);
           if (flipPageMap[leftIdx] > 0) {
-            const lc = await renderPdfPageToCanvas(currentPdfDoc, flipPageMap[leftIdx], halfW, ch);
-            try {
-              if (mySeq !== hdRenderSeq) return;
-              octx.drawImage(lc, 0, 0, halfW, ch);
-            } finally {
-              lc.width = 0; lc.height = 0;
-            }
+            const lc = await getOrRenderHdPage(flipPageMap[leftIdx], halfW, ch);
+            if (mySeq !== hdRenderSeq) return;
+            octx.drawImage(lc, 0, 0, halfW, ch);
           }
           if (flipPageMap[rightIdx] > 0) {
-            const rc = await renderPdfPageToCanvas(currentPdfDoc, flipPageMap[rightIdx], cw - halfW, ch);
-            try {
-              if (mySeq !== hdRenderSeq) return;
-              octx.drawImage(rc, halfW, 0, cw - halfW, ch);
-            } finally {
-              rc.width = 0; rc.height = 0;
-            }
+            const rc = await getOrRenderHdPage(flipPageMap[rightIdx], cw - halfW, ch);
+            if (mySeq !== hdRenderSeq) return;
+            octx.drawImage(rc, halfW, 0, cw - halfW, ch);
           }
           const crease = octx.createLinearGradient(halfW - 18, 0, halfW + 18, 0);
           crease.addColorStop(0, 'rgba(0,0,0,0)'); crease.addColorStop(0.5, 'rgba(0,0,0,0.16)'); crease.addColorStop(1, 'rgba(0,0,0,0)');
