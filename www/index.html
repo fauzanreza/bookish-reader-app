@@ -2594,84 +2594,58 @@
       } catch (e) {}
     }
 
-    async function ensurePageRendered(pageNum, sessionId, syncNow = false) {
-      if (sessionId !== renderSessionId || pageNum < 1 || pageNum > totalPDFPages) return null;
-      if (pageUrlMap.has(pageNum)) return pageUrlMap.get(pageNum);
-      if (renderingPages.has(pageNum) || !currentPdfDoc) return null;
-
-      renderingPages.add(pageNum);
-      let canvas = null;
-      try {
-        canvas = await renderPdfPageToCanvas(currentPdfDoc, pageNum, currentBookW, currentBookH);
-        if (sessionId !== renderSessionId) return null;
-        const blob = await canvasToJpegBlob(canvas, 0.88);
-        canvas.width = 0;
-        canvas.height = 0;
-        canvas = null;
-        if (sessionId !== renderSessionId) return null;
-        await dbPutCachedPage(currentBookId, pageNum, blob);
-        const url = URL.createObjectURL(blob);
-        blobUrlsToRevoke.push(url);
-        pageUrlMap.set(pageNum, url);
-
-        if (pageNum === 1) frontCoverImg.src = url;
-        if (pageNum === totalPDFPages) backCoverImg.src = url;
-        if (syncNow) syncPageFlipImages();
-        return url;
-      } catch (e) {
-        return null;
-      } finally {
-        if (canvas) { canvas.width = 0; canvas.height = 0; }
-        renderingPages.delete(pageNum);
-      }
-    }
+    let slidingWindowBusy = false;
+    let queuedWindowTarget = null;
 
     async function prioritizePagesNear(centerPdfPage, sessionId) {
       if (!currentPdfDoc || sessionId !== renderSessionId) return;
-      let renderedAny = false;
-      for (const p of [centerPdfPage, centerPdfPage + 1, centerPdfPage - 1, centerPdfPage + 2, centerPdfPage - 2]) {
-        if (sessionId !== renderSessionId) return;
-        if (p >= 1 && p <= totalPDFPages && !pageUrlMap.has(p)) {
-          const ok = await ensurePageRendered(p, sessionId, false);
-          if (ok) renderedAny = true;
-        }
-      }
-      if (renderedAny && sessionId === renderSessionId) syncPageFlipImages();
-    }
-
-    async function runBackgroundCache(sessionId) {
-      if (!currentPdfDoc || sessionId !== renderSessionId || pageUrlMap.size >= totalPDFPages) {
-        cachePill.classList.remove('visible');
+      if (slidingWindowBusy) {
+        queuedWindowTarget = { centerPdfPage, sessionId };
         return;
       }
-      cachePill.classList.add('visible');
-      bgSyncCounter = 0;
+      slidingWindowBusy = true;
+      const workCanvas = document.createElement('canvas');
+      try {
+        const targets = [centerPdfPage, centerPdfPage + 1, centerPdfPage + 2, centerPdfPage - 1, centerPdfPage + 3]
+          .filter((p, idx, arr) => p >= 1 && p <= totalPDFPages && arr.indexOf(p) === idx && !pageUrlMap.has(p) && !renderingPages.has(p));
 
-      while (sessionId === renderSessionId && pageUrlMap.size < totalPDFPages) {
-        const curIdx = pageFlip ? pageFlip.getCurrentPageIndex() : lastReadPageIndex;
-        const centerPage = flipPageMap[curIdx] || 1;
-        let nextPage = -1, bestDist = Infinity;
-        for (let p = 1; p <= totalPDFPages; p++) {
-          if (!pageUrlMap.has(p) && !renderingPages.has(p)) {
-            const d = Math.abs(p - centerPage);
-            if (d < bestDist) { bestDist = d; nextPage = p; }
+        const batchToSave = [];
+        for (const p of targets) {
+          if (sessionId !== renderSessionId) return;
+          renderingPages.add(p);
+          try {
+            const blob = await renderPdfPageToBlob(currentPdfDoc, p, currentBookW, currentBookH, workCanvas);
+            if (sessionId !== renderSessionId) return;
+            if (blob) {
+              const url = URL.createObjectURL(blob);
+              blobUrlsToRevoke.push(url);
+              pageUrlMap.set(p, url);
+              if (p === 1) frontCoverImg.src = url;
+              if (p === totalPDFPages) backCoverImg.src = url;
+              batchToSave.push({ pageNum: p, blob });
+            }
+          } catch (e) {
+          } finally {
+            renderingPages.delete(p);
           }
+          await new Promise(r => setTimeout(r, 10));
         }
-        if (nextPage === -1) break;
-        cachePill.textContent = `Menyimpan halaman offline (${pageUrlMap.size}/${totalPDFPages})`;
-        await ensurePageRendered(nextPage, sessionId, false);
-        bgSyncCounter++;
-        // Update canvas PageFlip hanya saat dekat halaman aktif atau tiap 20 halaman agar GPU tidak terbebani
-        if (bgSyncCounter % 20 === 0 || Math.abs(nextPage - centerPage) <= 3) {
+
+        if (batchToSave.length > 0 && sessionId === renderSessionId) {
+          try { await dbPutCachedPagesBatch(currentBookId, batchToSave); } catch (e) {}
           syncPageFlipImages();
         }
-        await new Promise(r => setTimeout(r, 35));
-      }
-
-      if (sessionId === renderSessionId) {
-        syncPageFlipImages();
-        cachePill.textContent = `Semua ${totalPDFPages} halaman tersimpan offline ✓`;
-        setTimeout(() => { if (sessionId === renderSessionId) cachePill.classList.remove('visible'); }, 1800);
+      } finally {
+        workCanvas.width = 0;
+        workCanvas.height = 0;
+        slidingWindowBusy = false;
+        if (queuedWindowTarget && queuedWindowTarget.sessionId === renderSessionId) {
+          const next = queuedWindowTarget;
+          queuedWindowTarget = null;
+          prioritizePagesNear(next.centerPdfPage, next.sessionId);
+        } else {
+          queuedWindowTarget = null;
+        }
       }
     }
 
@@ -2753,46 +2727,23 @@
 
         const savedPage = Math.max(1, Math.min(totalPDFPages, record.lastPage || 1));
 
-        // Urutkan: sampul + halaman aktif dulu agar bisa langsung dibuka kapan saja
-        const priorityList = [...new Set([
+        // Smart Sliding Window: hanya render 5-7 halaman penting di awal (~1-2 detik!)
+        const initialWindow = [...new Set([
           1, totalPDFPages, savedPage,
           Math.min(totalPDFPages, savedPage + 1),
           Math.max(1, savedPage - 1),
           Math.min(totalPDFPages, savedPage + 2),
-          Math.max(1, savedPage - 2)
+          Math.min(totalPDFPages, savedPage + 3)
         ])].filter(p => p >= 1 && p <= totalPDFPages && !pageUrlMap.has(p));
 
-        const prioritySet = new Set(priorityList);
-        const restList = [];
-        for (let p = 1; p <= totalPDFPages; p++) {
-          if (!pageUrlMap.has(p) && !prioritySet.has(p)) restList.push(p);
-        }
-        const orderedMissing = [...priorityList, ...restList];
-
-        if (orderedMissing.length > 0) {
-          let pendingBatch = [];
-          const flushBatch = async () => {
-            if (pendingBatch.length === 0) return;
-            const batchToSave = pendingBatch;
-            pendingBatch = [];
-            try { await dbPutCachedPagesBatch(currentBookId, batchToSave); } catch (e) {}
-          };
-
-          for (let i = 0; i < orderedMissing.length; i++) {
+        if (initialWindow.length > 0) {
+          const batchToSave = [];
+          for (let i = 0; i < initialWindow.length; i++) {
             if (sessionId !== renderSessionId) return;
-            if (skipPreloadRequested && i >= priorityList.length) break;
-
-            // Tampilkan tombol "Buka Buku Sekarang" begitu halaman awal siap
-            if (i === priorityList.length && restList.length > 10) {
-              loadingSkipBtn.classList.add('visible');
-            }
-
-            const pNum = orderedMissing[i];
-            const doneCount = pageUrlMap.size;
-            const pct = Math.round((doneCount / totalPDFPages) * 100);
-            loadingText.textContent = `Menyiapkan halaman (${doneCount}/${totalPDFPages}) · ${pct}%`;
-            setLoadingProgress(pct, 'Disiapkan sekali di awal agar buka buku mulus (selanjutnya instan)');
-
+            const pNum = initialWindow[i];
+            const pct = Math.round(((i + 1) / initialWindow.length) * 90);
+            loadingText.textContent = `Menyiapkan buku (${i + 1}/${initialWindow.length})...`;
+            setLoadingProgress(pct, 'Halaman lain dimuat otomatis saat kamu membaca');
             try {
               const blob = await renderPdfPageToBlob(currentPdfDoc, pNum, currentBookW, currentBookH, workCanvas);
               if (sessionId !== renderSessionId) return;
@@ -2800,19 +2751,13 @@
                 const url = URL.createObjectURL(blob);
                 blobUrlsToRevoke.push(url);
                 pageUrlMap.set(pNum, url);
-                pendingBatch.push({ pageNum: pNum, blob });
+                batchToSave.push({ pageNum: pNum, blob });
               }
             } catch (e) {}
-
-            // Simpan ke IndexedDB per 16 halaman (jauh lebih cepat daripada 1 per 1!)
-            if (pendingBatch.length >= 16) {
-              await flushBatch();
-              await new Promise(r => setTimeout(r, 0));
-            } else if (i % 3 === 2) {
-              await new Promise(r => setTimeout(r, 0));
-            }
           }
-          await flushBatch();
+          if (batchToSave.length > 0 && sessionId === renderSessionId) {
+            try { await dbPutCachedPagesBatch(currentBookId, batchToSave); } catch (e) {}
+          }
         }
 
         if (sessionId !== renderSessionId) return;
